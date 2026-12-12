@@ -26,7 +26,7 @@ class StatusModel : Model {
         earnedCoins: Int,
         wastedCrystals: Int,
         earnedCrystals: Int,
-        timeInApp: Long
+        timeInApp: Long,
     ) : super(STATUS_ID) {
         this.idCounter = idCounter
         this.wastedCoins = wastedCoins

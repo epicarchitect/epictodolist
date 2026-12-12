@@ -90,7 +90,7 @@
     <string name="new_task">Nuovo compito.</string>
     <string name="privacy_policy">Politica sulla privacy</string>
 
-    <string name="analytics_consent_text">Aiutaci a migliorare l\'app: invia dati analitici e dati sugli arresti anomali in conformità con l\'&lt;u&gt;&lt;a href="https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html"&gt;informativa sulla privacy&lt;/a&gt;&lt;/u&gt;.</string>
+    <string name="analytics_consent_text">Aiutaci a migliorare l\'app: invia dati analitici e dati sugli arresti anomali in conformità con l\'&lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;informativa sulla privacy&lt;/a&gt;&lt;/u&gt;.</string>
     <string name="continue_action">Continua</string>
     <string name="watch">Guarda</string>
 
@@ -181,7 +181,7 @@
 
     <string name="allow_analytics">Analisi e rapporti sugli arresti anomali</string>
     <string name="allow_personalized_ads">Attiva la personalizzazione degli annunci</string>
-    <string name="personalized_ads_consent_text">Attiva la personalizzazione degli annunci. Usa il tuo ID pubblicitario. Facoltativo. &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html"&gt;Informativa sulla privacy&lt;/a&gt;&lt;/u&gt;</string>
+    <string name="personalized_ads_consent_text">Attiva la personalizzazione degli annunci. Usa il tuo ID pubblicitario. Facoltativo. &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;Informativa sulla privacy&lt;/a&gt;&lt;/u&gt;</string>
     <string name="watch_video">Guarda un video</string>
     <string name="watch_a_video_for_5_crystals">Guardare un video per 5 cristalli?</string>
     <string name="watch_video_for_100_coins">Guardare un video per 100 monete?</string>

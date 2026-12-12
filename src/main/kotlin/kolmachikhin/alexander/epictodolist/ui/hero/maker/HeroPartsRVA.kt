@@ -23,7 +23,7 @@ import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 class HeroPartsRVA(
     hero: HeroModel,
     type: Int,
-    var listener: Listener?
+    var listener: Listener?,
 ) : RecyclerView.Adapter<HeroPartsRVA.ViewHolder>() {
 
     private var list = ArrayList<Int>()
@@ -81,11 +81,17 @@ class HeroPartsRVA(
         }
     }
 
-    override fun onCreateViewHolder(viewGroup: ViewGroup, i: Int) = ViewHolder(
-        LayoutInflater.from(viewGroup.context).inflate(R.layout.hero_part_item, viewGroup, false)
+    override fun onCreateViewHolder(
+        viewGroup: ViewGroup,
+        i: Int,
+    ) = ViewHolder(
+        LayoutInflater.from(viewGroup.context).inflate(R.layout.hero_part_item, viewGroup, false),
     )
 
-    override fun onBindViewHolder(holder: ViewHolder, i: Int) {
+    override fun onBindViewHolder(
+        holder: ViewHolder,
+        i: Int,
+    ) {
         val position = holder.adapterPosition
         if (selectedPosition == position) {
             selectedMainLayout = holder.mainLayout
@@ -109,9 +115,7 @@ class HeroPartsRVA(
         }
     }
 
-    override fun getItemCount(): Int {
-        return list.size
-    }
+    override fun getItemCount(): Int = list.size
 
     fun interface Listener {
         fun onClick(position: Int)

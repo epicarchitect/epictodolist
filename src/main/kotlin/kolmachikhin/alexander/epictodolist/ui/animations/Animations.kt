@@ -5,6 +5,7 @@ import android.animation.AnimatorInflater
 import android.animation.AnimatorSet
 import android.animation.ValueAnimator
 import android.content.Context
+import android.util.Log
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import kolmachikhin.alexander.epictodolist.R
@@ -21,7 +22,7 @@ object Animations {
         view: View,
         currentHeight: Int,
         newHeight: Int,
-        onEnd: EndAnimationListener? = null
+        onEnd: EndAnimationListener? = null,
     ) {
         val slideAnimator = ValueAnimator
             .ofInt(currentHeight, newHeight)
@@ -47,7 +48,10 @@ object Animations {
         animationSet.start()
     }
 
-    fun showView(v: View, l: EndAnimationListener?) {
+    fun showView(
+        v: View,
+        l: EndAnimationListener?,
+    ) {
         try {
             val animator = AnimatorInflater.loadAnimator(v.context, R.animator.show) as AnimatorSet
             animator.setTarget(v)
@@ -61,12 +65,15 @@ object Animations {
                 override fun onAnimationRepeat(animation: Animator) {}
             })
             animator.start()
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
-    fun longShowView(v: View, l: EndAnimationListener?) {
+    fun longShowView(
+        v: View,
+        l: EndAnimationListener?,
+    ) {
         try {
             val animator =
                 AnimatorInflater.loadAnimator(v.context, R.animator.long_show) as AnimatorSet
@@ -81,12 +88,15 @@ object Animations {
                 override fun onAnimationRepeat(animation: Animator) {}
             })
             animator.start()
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
-    fun hideView(v: View, l: EndAnimationListener?) {
+    fun hideView(
+        v: View,
+        l: EndAnimationListener?,
+    ) {
         try {
             val animator = AnimatorInflater.loadAnimator(v.context, R.animator.hide) as AnimatorSet
             animator.setTarget(v)
@@ -100,8 +110,8 @@ object Animations {
                 override fun onAnimationRepeat(animation: Animator) {}
             })
             animator.start()
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 

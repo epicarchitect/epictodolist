@@ -88,8 +88,8 @@
     <string name="remind_in">Remind in:</string>
     <string name="new_task">New task</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="privacy_policy_url" translatable="false">https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html</string>
-    <string name="analytics_consent_text">Help us improve the app: send analytics and crash data in accordance with the &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html"&gt;privacy policy&lt;/a&gt;&lt;/u&gt;.</string>
+    <string name="privacy_policy_url" translatable="false">https://epicarchitect.github.io/epictodolist/privacy.html</string>
+    <string name="analytics_consent_text">Help us improve the app: send analytics and crash data in accordance with the &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;privacy policy&lt;/a&gt;&lt;/u&gt;.</string>
     <string name="continue_action">Continue</string>
     <string name="watch">Watch</string>
 
@@ -181,7 +181,7 @@
 
     <string name="allow_analytics">Analytics and crash reports</string>
     <string name="allow_personalized_ads">Enable ad personalization</string>
-    <string name="personalized_ads_consent_text">Enable ad personalization. Uses your advertising ID. Optional. &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html"&gt;Privacy policy&lt;/a&gt;&lt;/u&gt;</string>
+    <string name="personalized_ads_consent_text">Enable ad personalization. Uses your advertising ID. Optional. &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;Privacy policy&lt;/a&gt;&lt;/u&gt;</string>
     <string name="watch_video">Watch video</string>
     <string name="watch_a_video_for_5_crystals">Watch a video for 5 crystals?</string>
     <string name="watch_video_for_100_coins">Watch video for 100 coins?</string>

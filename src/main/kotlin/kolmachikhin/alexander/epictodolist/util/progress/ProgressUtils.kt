@@ -4,7 +4,7 @@ object ProgressUtils {
 
     private val levelUpPoint = intArrayOf(
         0, 100, 200, 300, 500, 700,
-        1000, 1300, 1600, 1900, 2400
+        1000, 1300, 1600, 1900, 2400,
     )
 
     fun getLevel(progress: Int): Int {
@@ -34,8 +34,7 @@ object ProgressUtils {
 
     fun getPointLevelUp(level: Int) = levelUpPoint[level]
 
-    fun getProgressPercent(progress: Int) =
-        getProgressOfLevel(progress) * 100 / levelUpPoint[getLevel(progress)]
+    fun getProgressPercent(progress: Int) = getProgressOfLevel(progress) * 100 / levelUpPoint[getLevel(progress)]
 
     val wholeNeedProgress: Int
         get() {

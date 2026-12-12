@@ -2,14 +2,14 @@ package kolmachikhin.alexander.epictodolist.ui.navigation.text
 
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.appcompat.R as AppCompatR
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import kolmachikhin.alexander.epictodolist.ui.navigation.NavButtonFragment
+import androidx.appcompat.R as AppCompatR
 
 class TextNavButtonFragment(
     private val text: String,
-    container: ViewGroup
+    container: ViewGroup,
 ) : NavButtonFragment(R.layout.text_nav_button_fragment, container) {
 
     private lateinit var tv: TextView

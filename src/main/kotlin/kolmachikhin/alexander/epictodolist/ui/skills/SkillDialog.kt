@@ -49,7 +49,7 @@ class SkillDialog : Dialog<SkillModel?>(R.layout.skill_dialog) {
             ui!!.getString(R.string.whole_progress) + ": " + model!!.progress + "/" + model!!.wholeNeedProgress()
 
         tvNumberCompletedTasks.text = ui!!.getString(R.string.count_completed_tasks) + ": " +
-                MainActivity.core!!.completedTasksLogic.getCountCompletedTasksBySkillId(model!!.id)
+            MainActivity.core!!.completedTasksLogic.getCountCompletedTasksBySkillId(model!!.id)
 
         ivIcon.setImageResource(model!!.iconRes())
         ivIcon.setBackgroundResource(model!!.frameRes())

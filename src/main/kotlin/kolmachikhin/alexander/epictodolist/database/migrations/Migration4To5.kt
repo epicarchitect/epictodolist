@@ -5,6 +5,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(db: SupportSQLiteDatabase) {
+        createHeroTable(db)
+        createCreatorTable(db)
+        createSettingsTable(db)
+        createStatusTable(db)
+    }
+
+    private fun createHeroTable(db: SupportSQLiteDatabase) {
         db.execSQL(
             """
                 CREATE TABLE IF NOT EXISTS `hero` (
@@ -31,8 +38,11 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
                     `id` INTEGER NOT NULL,
                     PRIMARY KEY(`id`)
                 )
-            """.trimIndent()
+            """.trimIndent(),
         )
+    }
+
+    private fun createCreatorTable(db: SupportSQLiteDatabase) {
         db.execSQL(
             """
                 CREATE TABLE IF NOT EXISTS `creator` (
@@ -40,8 +50,11 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
                     `id` INTEGER NOT NULL,
                     PRIMARY KEY(`id`)
                 )
-            """.trimIndent()
+            """.trimIndent(),
         )
+    }
+
+    private fun createSettingsTable(db: SupportSQLiteDatabase) {
         db.execSQL(
             """
                 CREATE TABLE IF NOT EXISTS `settings` (
@@ -52,8 +65,11 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
                     `id` INTEGER NOT NULL,
                     PRIMARY KEY(`id`)
                 )
-            """.trimIndent()
+            """.trimIndent(),
         )
+    }
+
+    private fun createStatusTable(db: SupportSQLiteDatabase) {
         db.execSQL(
             """
                 CREATE TABLE IF NOT EXISTS `status` (
@@ -66,7 +82,7 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
                     `id` INTEGER NOT NULL,
                     PRIMARY KEY(`id`)
                 )
-            """.trimIndent()
+            """.trimIndent(),
         )
     }
 }

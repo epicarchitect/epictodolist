@@ -9,12 +9,15 @@ interface RewardedVideoMaster {
 
     interface Callback {
         fun onReward()
-        fun onFailed(code: Int, message: String?)
+        fun onFailed(
+            code: Int,
+            message: String?,
+        )
     }
 
     enum class AdStatus {
         READY,
         LOADING,
-        NOT_READY
+        NOT_READY,
     }
 }

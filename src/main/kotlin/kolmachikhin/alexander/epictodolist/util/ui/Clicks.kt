@@ -4,11 +4,18 @@ import android.view.View
 
 object Clicks {
 
-    fun set(view: View, listener: View.OnClickListener) {
+    fun set(
+        view: View,
+        listener: View.OnClickListener,
+    ) {
         set(view, 1000, listener)
     }
 
-    fun set(view: View, delay: Long, listener: View.OnClickListener) {
+    fun set(
+        view: View,
+        delay: Long,
+        listener: View.OnClickListener,
+    ) {
         view.setOnClickListener(object : View.OnClickListener {
             var lastTimeClicked: Long = 0
             override fun onClick(v: View) {

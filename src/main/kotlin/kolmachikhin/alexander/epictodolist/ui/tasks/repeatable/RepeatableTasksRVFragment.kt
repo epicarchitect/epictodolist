@@ -18,12 +18,12 @@ import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class RepeatableTasksRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : SwipeRVFragment<RepeatableTaskModel, RepeatableTasksRVFragment.ViewHolder>(
     R.layout.repeatable_task_item,
     RecyclerView.VERTICAL,
     container,
-    MainActivity.ui!!.dp(80)
+    MainActivity.ui!!.dp(80),
 ) {
 
     init {

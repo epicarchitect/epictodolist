@@ -23,7 +23,7 @@ import kolmachikhin.alexander.epictodolist.ui.graphs.holo.HoloGraphAnimate
 class PieGraph @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyle: Int = 0
+    defStyle: Int = 0,
 ) : View(context, attrs, defStyle), HoloGraphAnimate {
 
     private var mPadding: Int
@@ -33,7 +33,6 @@ class PieGraph @JvmOverloads constructor(
     private var mSelectedIndex = -1
     private var mListener: OnSliceClickedListener? = null
     private var mDrawCompleted = false
-    private val mRectF = RectF()
     private var mBackgroundImage: Bitmap? = null
     private val mBackgroundImageAnchor = Point(0, 0)
     private var mBackgroundImageCenter = false
@@ -52,72 +51,87 @@ class PieGraph @JvmOverloads constructor(
     }
 
     public override fun onDraw(canvas: Canvas) {
-        var radius: Float
         canvas.drawColor(Color.TRANSPARENT)
         mPaint.reset()
         mPaint.isAntiAlias = true
-        if (mBackgroundImage != null) {
-            if (mBackgroundImageCenter) {
-                mBackgroundImageAnchor[width / 2 - mBackgroundImage!!.width / 2] =
-                    height / 2 - mBackgroundImage!!.height / 2
-            }
-            canvas.drawBitmap(
-                mBackgroundImage!!,
-                mBackgroundImageAnchor.x.toFloat(),
-                mBackgroundImageAnchor.y.toFloat(),
-                mPaint
-            )
-        }
-        var currentAngle = 270f
-        var currentSweep: Float
-        var totalValue = 0f
+        drawBackground(canvas)
         val midX = (width / 2).toFloat()
         val midY = (height / 2).toFloat()
-        radius = if (midX < midY) {
-            midX
-        } else {
-            midY
-        }
-        radius -= mPadding.toFloat()
+        val radius = minOf(midX, midY) - mPadding
         val innerRadius = radius * mInnerCircleRatio / 255
+        var totalValue = 0f
         for (slice in mSlices) {
             totalValue += slice.value
         }
+        val outerRect = RectF(midX - radius, midY - radius, midX + radius, midY + radius)
+        val innerRect = RectF(
+            midX - innerRadius,
+            midY - innerRadius,
+            midX + innerRadius,
+            midY + innerRadius,
+        )
+        var currentAngle = 270f
         for ((count, slice) in mSlices.withIndex()) {
-            val p = slice.path
-            p.reset()
-            if (mSelectedIndex == count && mListener != null) {
-                mPaint.color = slice.selectedColor
-            } else {
-                mPaint.color = slice.color
-            }
-            currentSweep = slice.value / totalValue * 360
-            mRectF[midX - radius, midY - radius, midX + radius] = midY + radius
-            createArc(
-                p,
-                mRectF,
-                currentSweep,
-                currentAngle + mPadding,
-                currentSweep - mPadding
+            currentAngle = drawSlice(
+                canvas,
+                slice,
+                count,
+                totalValue,
+                currentAngle,
+                outerRect,
+                innerRect,
             )
-            mRectF[midX - innerRadius, midY - innerRadius, midX + innerRadius] = midY + innerRadius
-            createArc(
-                p,
-                mRectF,
-                currentSweep,
-                currentAngle + mPadding + (currentSweep - mPadding),
-                -(currentSweep - mPadding)
-            )
-            p.close()
-
-            // Create selection region
-            val r = slice.region
-            r[(midX - radius).toInt(), (midY - radius).toInt(), (midX + radius).toInt()] =
-                (midY + radius).toInt()
-            canvas.drawPath(p, mPaint)
-            currentAngle += currentSweep
         }
         mDrawCompleted = true
+    }
+
+    private fun drawBackground(canvas: Canvas) {
+        val backgroundImage = mBackgroundImage ?: return
+        if (mBackgroundImageCenter) {
+            mBackgroundImageAnchor[width / 2 - backgroundImage.width / 2] =
+                height / 2 - backgroundImage.height / 2
+        }
+        canvas.drawBitmap(
+            backgroundImage,
+            mBackgroundImageAnchor.x.toFloat(),
+            mBackgroundImageAnchor.y.toFloat(),
+            mPaint,
+        )
+    }
+
+    private fun drawSlice(
+        canvas: Canvas,
+        slice: PieSlice,
+        count: Int,
+        totalValue: Float,
+        currentAngle: Float,
+        outerRect: RectF,
+        innerRect: RectF,
+    ): Float {
+        val p = slice.path
+        p.reset()
+        mPaint.color = if (mSelectedIndex == count && mListener != null) {
+            slice.selectedColor
+        } else {
+            slice.color
+        }
+        val currentSweep = slice.value / totalValue * 360
+        val nextAngle = currentAngle + mPadding
+        createArc(p, outerRect, currentSweep, nextAngle, currentSweep - mPadding)
+        createArc(
+            p,
+            innerRect,
+            currentSweep,
+            nextAngle + (currentSweep - mPadding),
+            -(currentSweep - mPadding),
+        )
+        p.close()
+
+        val r = slice.region
+        r[outerRect.left.toInt(), outerRect.top.toInt(), outerRect.right.toInt()] =
+            outerRect.bottom.toInt()
+        canvas.drawPath(p, mPaint)
+        return currentAngle + currentSweep
     }
 
     private fun createArc(
@@ -125,7 +139,7 @@ class PieGraph @JvmOverloads constructor(
         mRectF: RectF,
         currentSweep: Float,
         startAngle: Float,
-        sweepAngle: Float
+        sweepAngle: Float,
     ) {
         if (currentSweep == 360f) {
             p.addArc(mRectF, startAngle, sweepAngle)
@@ -136,30 +150,9 @@ class PieGraph @JvmOverloads constructor(
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        val point = Point(event.x.toInt(), event.y.toInt())
         if (mDrawCompleted) {
-            val point = Point()
-            point.x = event.x.toInt()
-            point.y = event.y.toInt()
-            val r = Region()
-            mSlices.forEachIndexed { count, slice ->
-                r.setPath(slice.path, slice.region)
-                when (event.action) {
-                    MotionEvent.ACTION_DOWN -> if (r.contains(point.x, point.y)) {
-                        mSelectedIndex = count
-                        postInvalidate()
-                    }
-
-                    MotionEvent.ACTION_UP -> if (count == mSelectedIndex && mListener != null && r.contains(
-                            point.x,
-                            point.y
-                        )
-                    ) {
-                        mListener!!.onClick(mSelectedIndex)
-                    }
-
-                    else -> {}
-                }
-            }
+            handleSliceTouch(event.action, point)
         }
         // Case we click somewhere else, also get feedback!
         if (MotionEvent.ACTION_UP == event.action && mSelectedIndex == -1 && mListener != null) {
@@ -175,6 +168,30 @@ class PieGraph @JvmOverloads constructor(
         return true
     }
 
+    private fun handleSliceTouch(
+        action: Int,
+        point: Point,
+    ) {
+        val r = Region()
+        mSlices.forEachIndexed { count, slice ->
+            r.setPath(slice.path, slice.region)
+            when (action) {
+                MotionEvent.ACTION_DOWN -> if (r.contains(point.x, point.y)) {
+                    mSelectedIndex = count
+                    postInvalidate()
+                }
+
+                MotionEvent.ACTION_UP -> if (count == mSelectedIndex && mListener != null && r.contains(
+                        point.x,
+                        point.y,
+                    )
+                ) {
+                    mListener!!.onClick(mSelectedIndex)
+                }
+            }
+        }
+    }
+
     var backgroundBitmap: Bitmap?
         get() = mBackgroundImage
         set(backgroundBitmap) {
@@ -183,7 +200,11 @@ class PieGraph @JvmOverloads constructor(
             postInvalidate()
         }
 
-    fun setBackgroundBitmap(backgroundBitmap: Bitmap?, posX: Int, posY: Int) {
+    fun setBackgroundBitmap(
+        backgroundBitmap: Bitmap?,
+        posX: Int,
+        posY: Int,
+    ) {
         mBackgroundImage = backgroundBitmap
         mBackgroundImageAnchor[posX] = posY
         postInvalidate()
@@ -210,9 +231,7 @@ class PieGraph @JvmOverloads constructor(
             postInvalidate()
         }
 
-    fun getSlice(index: Int): PieSlice {
-        return mSlices[index]
-    }
+    fun getSlice(index: Int): PieSlice = mSlices[index]
 
     fun addSlice(slice: PieSlice) {
         mSlices.add(slice)

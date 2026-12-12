@@ -7,9 +7,7 @@ import com.google.gson.reflect.TypeToken
 class IntListConverter {
 
     @TypeConverter
-    fun toJson(list: ArrayList<Int>): String {
-        return Gson().toJson(list)
-    }
+    fun toJson(list: ArrayList<Int>): String = Gson().toJson(list)
 
     @TypeConverter
     fun fromJson(json: String): ArrayList<Int> {

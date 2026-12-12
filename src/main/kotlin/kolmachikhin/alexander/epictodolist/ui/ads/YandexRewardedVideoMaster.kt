@@ -5,7 +5,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
-import kolmachikhin.alexander.epictodolist.BuildConfig
 import com.yandex.mobile.ads.common.AdError
 import com.yandex.mobile.ads.common.AdRequest
 import com.yandex.mobile.ads.common.AdRequestError
@@ -17,9 +16,10 @@ import com.yandex.mobile.ads.rewarded.RewardedAdEventListener
 import com.yandex.mobile.ads.rewarded.RewardedAdLoadListener
 import com.yandex.mobile.ads.rewarded.RewardedAdLoader
 import kolmachikhin.alexander.epictodolist.App
+import kolmachikhin.alexander.epictodolist.BuildConfig
 
 class YandexRewardedVideoMaster(
-    private val activity: Activity
+    private val activity: Activity,
 ) : RewardedVideoMaster {
     private var currentCallback: RewardedVideoMaster.Callback? = null
     private var isVideoRunning = false
@@ -122,7 +122,7 @@ class YandexRewardedVideoMaster(
         if (initialized || initializing) return
         initializing = true
         YandexAds.setUserConsent(App.adsConsent.personalizedAdsEnabled)
-        YandexAds.setAgeRestricted(false)
+        YandexAds.setAgeRestricted(true)
         YandexAds.setAppAdAnalyticsReporting(App.analytics.analyticsEnabled)
         YandexAds.initialize(activity.applicationContext) {
             initialized = true

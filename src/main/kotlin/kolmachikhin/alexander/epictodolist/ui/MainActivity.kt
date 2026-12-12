@@ -52,13 +52,16 @@ class MainActivity : AppCompatActivity() {
 
     fun requestPermissions(
         permissions: Array<String>,
-        callback: ActivityResultCallback<Map<String, Boolean>>
+        callback: ActivityResultCallback<Map<String, Boolean>>,
     ) {
         requestPermissionsLauncherCallbacks.add(callback)
         requestPermissionsLauncher.launch(permissions)
     }
 
-    fun launchGetContentActivity(input: String, callback: ActivityResultCallback<Uri?>) {
+    fun launchGetContentActivity(
+        input: String,
+        callback: ActivityResultCallback<Uri?>,
+    ) {
         getContentActivityLauncherCallbacks.add(callback)
         getContentActivityLauncher.launch(input)
     }
@@ -92,15 +95,18 @@ class MainActivity : AppCompatActivity() {
         MainNavigationFragment.init()
         initCore()
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (ui != null && ui!!.fragmentStackMaster.remove()) {
-                    return
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (ui != null && ui!!.fragmentStackMaster.remove()) {
+                        return
+                    }
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
                 }
-                isEnabled = false
-                onBackPressedDispatcher.onBackPressed()
-            }
-        })
+            },
+        )
     }
 
     private fun initCore() {
@@ -148,7 +154,7 @@ class MainActivity : AppCompatActivity() {
                 nav.select(HeroNav.INVENTORY)
                 ProductDialog.open(
                     core!!.productsLogic.getFeature(FeaturesStorage.TASK_LIST_WIDGET_ID),
-                    ProductDialog.FROM_INVENTORY
+                    ProductDialog.FROM_INVENTORY,
                 ) { _, _ ->
                     nav.select(HeroNav.INVENTORY)
                 }
@@ -170,14 +176,14 @@ class MainActivity : AppCompatActivity() {
         fun isPostNotificationsShouldBeRequested(): Boolean {
             val productsLogic = core!!.productsLogic
             return productsLogic.isNotificationsUnlocked ||
-                    productsLogic.isChallengesUnlocked ||
-                    productsLogic.isRepeatableTasksUnlocked
+                productsLogic.isChallengesUnlocked ||
+                productsLogic.isRepeatableTasksUnlocked
         }
 
         fun requestPostNotificationsPermission() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 activity!!.requestPermissions(
-                    arrayOf(Manifest.permission.POST_NOTIFICATIONS)
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
                 ) {
                 }
             }

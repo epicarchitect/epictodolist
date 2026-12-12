@@ -15,8 +15,6 @@ open class Model {
 
     companion object {
 
-        fun isVoid(m: Model): Boolean {
-            return m.id == -1
-        }
+        fun isVoid(m: Model): Boolean = m.id == -1
     }
 }

@@ -20,12 +20,12 @@ import kolmachikhin.alexander.epictodolist.util.icons.IconHelper.getIcon
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class SkillsRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : SwipeRVFragment<SkillModel, SkillsRVFragment.ViewHolder>(
     R.layout.skill_item,
     RecyclerView.VERTICAL,
     container,
-    MainActivity.ui!!.dp(80)
+    MainActivity.ui!!.dp(80),
 ) {
 
     init {
@@ -59,7 +59,7 @@ class SkillsRVFragment(
             swipeLayout.addDrag(SwipeLayout.DragEdge.Left, swipeLayout.findViewById(R.id.left_side))
             swipeLayout.addDrag(
                 SwipeLayout.DragEdge.Right,
-                swipeLayout.findViewById(R.id.right_side)
+                swipeLayout.findViewById(R.id.right_side),
             )
             bindSwipeView(this)
         }

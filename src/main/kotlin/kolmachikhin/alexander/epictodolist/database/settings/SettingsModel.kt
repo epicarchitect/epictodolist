@@ -20,7 +20,7 @@ class SettingsModel : Model {
         showTitleNav: Boolean,
         showNewTaskNotification: Boolean,
         lang: String,
-        showHeaddress: Boolean
+        showHeaddress: Boolean,
     ) : super(SETTINGS_ID) {
         this.showTitleNav = showTitleNav
         this.showNewTaskNotification = showNewTaskNotification
@@ -33,7 +33,7 @@ class SettingsModel : Model {
         s.showTitleNav,
         s.showNewTaskNotification,
         s.lang,
-        s.showHeaddress
+        s.showHeaddress,
     )
 
     constructor() : super(SETTINGS_ID)

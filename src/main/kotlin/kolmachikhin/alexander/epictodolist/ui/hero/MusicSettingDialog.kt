@@ -1,6 +1,7 @@
 package kolmachikhin.alexander.epictodolist.ui.hero
 
 import android.net.Uri
+import android.util.Log
 import android.widget.Button
 import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
@@ -31,7 +32,11 @@ class MusicSettingDialog : Dialog<Any?>(R.layout.music_settings_dialog) {
         tvTitle?.text = context.getString(R.string.music_settings_dialog_title)
         backgroundSoundSeekbar.max = 100
         backgroundSoundSeekbar.setOnSeekBarChangeListener(object : OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+            override fun onProgressChanged(
+                seekBar: SeekBar,
+                progress: Int,
+                fromUser: Boolean,
+            ) {
                 tvBackgroundVolume.text =
                     context.getString(R.string.music_settings_dialog_background_volume, progress)
                 MainActivity.core!!.soundLogic.updateBackgroundVolume(progress)
@@ -47,7 +52,7 @@ class MusicSettingDialog : Dialog<Any?>(R.layout.music_settings_dialog) {
         backgroundSoundSeekbar.progress = progress
         tvBackgroundVolume.text = context.getString(
             R.string.music_settings_dialog_background_volume,
-            progress
+            progress,
         )
     }
 
@@ -59,8 +64,8 @@ class MusicSettingDialog : Dialog<Any?>(R.layout.music_settings_dialog) {
                     runOnMainThread {
                         MessageFragment.show(context.getString(R.string.music_settings_dialog_file_loaded))
                     }
-                } catch (e: Exception) {
-                    e.printStackTrace()
+                } catch (expected: Exception) {
+                    Log.e("EpicTodoList", expected.message, expected)
                     runOnMainThread {
                         MessageFragment.show(context.getString(R.string.music_settings_dialog_file_not_loaded))
                     }

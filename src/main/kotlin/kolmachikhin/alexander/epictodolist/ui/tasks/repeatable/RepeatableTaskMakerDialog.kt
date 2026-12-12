@@ -37,7 +37,7 @@ class RepeatableTaskMakerDialog :
             checkThursday.isChecked,
             checkFriday.isChecked,
             checkSaturday.isChecked,
-            checkSunday.isChecked
+            checkSunday.isChecked,
         )
 
     override fun findViews() {
@@ -80,7 +80,10 @@ class RepeatableTaskMakerDialog :
     }
 
     @SuppressLint("SetTextI18n")
-    private fun setTvTime(h: Int, m: Int) {
+    private fun setTvTime(
+        h: Int,
+        m: Int,
+    ) {
         val timeMaster = TimeMaster()
         timeMaster.hour = h
         timeMaster.minute = m
@@ -111,7 +114,10 @@ class RepeatableTaskMakerDialog :
             CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.REPEATABLE_TASK_MAKER)
         }
 
-        fun open(task: RepeatableTaskModel?, onDoneListener: OnDoneListener<RepeatableTaskModel>) {
+        fun open(
+            task: RepeatableTaskModel?,
+            onDoneListener: OnDoneListener<RepeatableTaskModel>,
+        ) {
             val maker = RepeatableTaskMakerDialog()
             maker.setModeEdit()
             maker.onDoneListener = onDoneListener

@@ -35,7 +35,7 @@ object FeaturesStorage {
             TYPE,
             R.drawable.ic_notification,
             0,
-            2
+            2,
         )
 
         REPEATABLE_TASKS_ID -> ProductModel(
@@ -46,7 +46,7 @@ object FeaturesStorage {
             TYPE,
             R.drawable.ic_task_scheduler,
             0,
-            3
+            3,
         )
 
         TASK_LIST_WIDGET_ID -> ProductModel(
@@ -57,7 +57,7 @@ object FeaturesStorage {
             TYPE,
             R.drawable.ic_list,
             0,
-            3
+            3,
         )
 
         ATTRIBUTE_GRAPH_ID -> ProductModel(
@@ -68,7 +68,7 @@ object FeaturesStorage {
             TYPE,
             R.drawable.ic_pie_graph,
             0,
-            4
+            4,
         )
 
         CHALLENGES_ID -> ProductModel(
@@ -79,7 +79,7 @@ object FeaturesStorage {
             TYPE,
             R.drawable.icon_22,
             0,
-            4
+            4,
         )
 
         else -> ProductModel()

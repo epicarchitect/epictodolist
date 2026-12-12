@@ -36,7 +36,11 @@ class LockedProductFragment(container: ViewGroup) :
 
     companion object {
 
-        fun open(product: ProductModel, container: ViewGroup, listener: UnlockListener) {
+        fun open(
+            product: ProductModel,
+            container: ViewGroup,
+            listener: UnlockListener,
+        ) {
             val fragment = LockedProductFragment(container)
             fragment.product = product
             fragment.listener = listener

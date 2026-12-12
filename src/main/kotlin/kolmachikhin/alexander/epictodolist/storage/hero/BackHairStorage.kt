@@ -6,13 +6,17 @@ object BackHairStorage {
 
     fun getList(gender: Int): ArrayList<Int> {
         val l = ArrayList<Int>()
-        for (i in 0 until size()) l.add(BackHairStorage[gender, i])
+        for (i in 0 until SIZE) l.add(BackHairStorage[gender, i])
         return l
     }
 
-    fun size() = 6
+    const val SIZE = 6
 
-    operator fun get(gender: Int, id: Int) = when (gender) {
+    @Suppress("CyclomaticComplexMethod")
+    operator fun get(
+        gender: Int,
+        id: Int,
+    ) = when (gender) {
         0 -> when (id) {
             HairStorage.HAIR_0 -> R.drawable.man_back_hair_0
             HairStorage.HAIR_1 -> R.drawable.man_back_hair_1

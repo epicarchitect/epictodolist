@@ -46,7 +46,7 @@ class RepeatableTasksFragment(container: ViewGroup) :
             buttonCreate.visibility = View.GONE
             LockedProductFragment.open(
                 MainActivity.core!!.productsLogic.getFeature(FeaturesStorage.REPEATABLE_TASKS_ID),
-                unlockContainer
+                unlockContainer,
             ) {
                 if (MainActivity.core!!.productsLogic.isRepeatableTasksUnlocked) {
                     setTasks()

@@ -58,7 +58,10 @@ class RewardedVideoConsentDialog : Dialog<String>(R.layout.rewarded_video_consen
     }
 
     companion object {
-        fun open(message: String?, listener: Listener?) {
+        fun open(
+            message: String?,
+            listener: Listener?,
+        ) {
             if (!App.adsConsent.personalizedAdsEnabled) {
                 val dialog = RewardedVideoConsentDialog()
                 dialog.model = message

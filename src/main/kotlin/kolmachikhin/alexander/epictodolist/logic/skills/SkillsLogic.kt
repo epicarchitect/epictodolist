@@ -49,7 +49,10 @@ class SkillsLogic(core: Core) : Logic(core) {
 
     fun findById(id: Int) = findModel(skills, id) ?: SkillModel()
 
-    private fun improve(skill: SkillModel, reward: Reward): SkillModel {
+    private fun improve(
+        skill: SkillModel,
+        reward: Reward,
+    ): SkillModel {
         if (isVoid(skill)) return skill
 
         val oldLevel = skill.level()
@@ -62,7 +65,7 @@ class SkillsLogic(core: Core) : Logic(core) {
 
     private fun improve(task: CurrentTaskModel) = improve(
         findById(task.skillId),
-        task.reward()
+        task.reward(),
     )
 
     fun create(skill: SkillModel): SkillModel {

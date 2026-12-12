@@ -11,16 +11,26 @@ import kolmachikhin.alexander.epictodolist.R
 
 class CommonSpinnerAdapter(
     context: Context,
-    list: ArrayList<CommonSpinnerItem>
+    list: ArrayList<CommonSpinnerItem>,
 ) : ArrayAdapter<CommonSpinnerItem>(context, R.layout.common_spinner_item, list) {
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup) =
-        initView(position, convertView, parent)
+    override fun getView(
+        position: Int,
+        convertView: View?,
+        parent: ViewGroup,
+    ) = initView(position, convertView, parent)
 
-    override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup) =
-        initView(position, convertView, parent)
+    override fun getDropDownView(
+        position: Int,
+        convertView: View?,
+        parent: ViewGroup,
+    ) = initView(position, convertView, parent)
 
-    private fun initView(position: Int, convertView: View?, parent: ViewGroup): View {
+    private fun initView(
+        position: Int,
+        convertView: View?,
+        parent: ViewGroup,
+    ): View {
         var itemView = convertView
         if (itemView == null) {
             itemView =

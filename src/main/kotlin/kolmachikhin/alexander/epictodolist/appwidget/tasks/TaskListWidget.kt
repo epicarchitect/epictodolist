@@ -23,7 +23,11 @@ class TaskListWidget : AppWidgetProvider() {
     private lateinit var context: Context
     private lateinit var core: Core
 
-    override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
+    override fun onUpdate(
+        context: Context,
+        manager: AppWidgetManager,
+        appWidgetIds: IntArray,
+    ) {
         super.onUpdate(context, manager, appWidgetIds)
         Log.d("test", "onUpdate")
         this.context = context
@@ -34,7 +38,10 @@ class TaskListWidget : AppWidgetProvider() {
         }
     }
 
-    private fun updateWidget(appWidgetManager: AppWidgetManager, appWidgetId: Int) {
+    private fun updateWidget(
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+    ) {
         val rv = RemoteViews(context.packageName, R.layout.task_list_widget)
         setList(rv)
         appWidgetManager.updateAppWidget(appWidgetId, rv)
@@ -72,88 +79,82 @@ class TaskListWidget : AppWidgetProvider() {
 
     private fun setThemeColors(rv: RemoteViews) {
         when (ThemeMaster.getTheme(context)) {
-            ThemeStorage.IRON_THEME -> {
-                setTextColorStatus(rv, R.color.colorPrimaryDarkIronTheme)
-                setBackground(rv, R.color.colorPrimaryIronTheme)
-                setBorder(rv, R.color.colorPrimaryDarkIronTheme)
-                setColorsButtonUnlock(
-                    rv,
-                    R.color.colorPrimaryIronTheme,
-                    R.color.colorPrimaryDarkIronTheme
-                )
-            }
+            ThemeStorage.IRON_THEME -> applyThemeColors(
+                rv,
+                R.color.colorPrimaryIronTheme,
+                R.color.colorPrimaryDarkIronTheme,
+            )
 
-            ThemeStorage.PEACH_THEME -> {
-                setTextColorStatus(rv, R.color.colorPrimaryDarkPeachTheme)
-                setBackground(rv, R.color.colorPrimaryPeachTheme)
-                setBorder(rv, R.color.colorPrimaryDarkPeachTheme)
-                setColorsButtonUnlock(
-                    rv,
-                    R.color.colorPrimaryPeachTheme,
-                    R.color.colorPrimaryDarkPeachTheme
-                )
-            }
+            ThemeStorage.PEACH_THEME -> applyThemeColors(
+                rv,
+                R.color.colorPrimaryPeachTheme,
+                R.color.colorPrimaryDarkPeachTheme,
+            )
 
-            ThemeStorage.WOODY_THEME -> {
-                setTextColorStatus(rv, R.color.colorPrimaryDarkWoodyTheme)
-                setBackground(rv, R.color.colorPrimaryWoodyTheme)
-                setBorder(rv, R.color.colorPrimaryDarkWoodyTheme)
-                setColorsButtonUnlock(
-                    rv,
-                    R.color.colorPrimaryWoodyTheme,
-                    R.color.colorPrimaryDarkWoodyTheme
-                )
-            }
+            ThemeStorage.WOODY_THEME -> applyThemeColors(
+                rv,
+                R.color.colorPrimaryWoodyTheme,
+                R.color.colorPrimaryDarkWoodyTheme,
+            )
 
-            ThemeStorage.NIGHT_THEME -> {
-                setTextColorStatus(rv, R.color.colorPrimaryDarkNightTheme)
-                setBackground(rv, R.color.colorPrimaryNightTheme)
-                setBorder(rv, R.color.colorPrimaryDarkNightTheme)
-                setColorsButtonUnlock(
-                    rv,
-                    R.color.colorPrimaryNightTheme,
-                    R.color.colorPrimaryDarkNightTheme
-                )
-            }
+            ThemeStorage.NIGHT_THEME -> applyThemeColors(
+                rv,
+                R.color.colorPrimaryNightTheme,
+                R.color.colorPrimaryDarkNightTheme,
+            )
 
-            ThemeStorage.PINK_THEME -> {
-                setTextColorStatus(rv, R.color.colorPrimaryDarkPinkTheme)
-                setBackground(rv, R.color.colorPrimaryPinkTheme)
-                setBorder(rv, R.color.colorPrimaryDarkPinkTheme)
-                setColorsButtonUnlock(
-                    rv,
-                    R.color.colorPrimaryPinkTheme,
-                    R.color.colorPrimaryDarkPinkTheme
-                )
-            }
+            ThemeStorage.PINK_THEME -> applyThemeColors(
+                rv,
+                R.color.colorPrimaryPinkTheme,
+                R.color.colorPrimaryDarkPinkTheme,
+            )
 
-            else -> {
-                setTextColorStatus(rv, R.color.colorPrimaryDarkDefaultTheme)
-                setBackground(rv, R.color.colorPrimaryDefaultTheme)
-                setBorder(rv, R.color.colorPrimaryDarkDefaultTheme)
-                setColorsButtonUnlock(
-                    rv,
-                    R.color.colorPrimaryDefaultTheme,
-                    R.color.colorPrimaryDarkDefaultTheme
-                )
-            }
+            else -> applyThemeColors(
+                rv,
+                R.color.colorPrimaryDefaultTheme,
+                R.color.colorPrimaryDarkDefaultTheme,
+            )
         }
     }
 
-    private fun setTextColorStatus(rv: RemoteViews, color: Int) {
+    private fun applyThemeColors(
+        rv: RemoteViews,
+        primary: Int,
+        primaryDark: Int,
+    ) {
+        setTextColorStatus(rv, primaryDark)
+        setBackground(rv, primary)
+        setBorder(rv, primaryDark)
+        setColorsButtonUnlock(rv, primary, primaryDark)
+    }
+
+    private fun setTextColorStatus(
+        rv: RemoteViews,
+        color: Int,
+    ) {
         rv.setInt(R.id.status, "setTextColor", ContextCompat.getColor(context, color))
     }
 
-    private fun setBackground(rv: RemoteViews, color: Int) {
+    private fun setBackground(
+        rv: RemoteViews,
+        color: Int,
+    ) {
         rv.setInt(R.id.main_layout, "setBackgroundColor", ContextCompat.getColor(context, color))
     }
 
-    private fun setColorsButtonUnlock(rv: RemoteViews, color: Int, bg: Int) {
+    private fun setColorsButtonUnlock(
+        rv: RemoteViews,
+        color: Int,
+        bg: Int,
+    ) {
         rv.setInt(R.id.button_unlock, "setTextColor", ContextCompat.getColor(context, color))
         rv.setInt(R.id.button_unlock, "setBackgroundColor", ContextCompat.getColor(context, bg))
     }
 
-    private fun setBorder(rv: RemoteViews, color: Int) {
+    private fun setBorder(
+        rv: RemoteViews,
+        color: Int,
+    ) {
         rv.setInt(R.id.border_layout, "setBackgroundColor", ContextCompat.getColor(context, color))
     }
 
@@ -171,7 +172,7 @@ class TaskListWidget : AppWidgetProvider() {
 
     private fun buildItem(task: CurrentTaskModel) = RemoteViews(
         context.packageName,
-        R.layout.task_list_widget_item
+        R.layout.task_list_widget_item,
     ).apply {
         setTextViewText(R.id.content, task.content)
         setInt(R.id.content, "setTextColor", itemTextColor())
@@ -186,11 +187,17 @@ class TaskListWidget : AppWidgetProvider() {
         else -> ContextCompat.getColor(context, R.color.colorPrimaryDarkDefaultTheme)
     }
 
-    private fun updateAllWidgets(appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+    private fun updateAllWidgets(
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray,
+    ) {
         for (i in appWidgetIds) updateWidget(appWidgetManager, i)
     }
 
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
         super.onReceive(context, intent)
         this.context = context
         Core.with(context) { core ->

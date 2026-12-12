@@ -63,7 +63,10 @@ class HeroEditPaymentDialog : Dialog<HeroModel>(R.layout.hero_edit_payment_dialo
 
     companion object {
         const val HERO_EDIT_PRICE = 200
-        fun open(hero: HeroModel, l: Listener) {
+        fun open(
+            hero: HeroModel,
+            l: Listener,
+        ) {
             val dialog = HeroEditPaymentDialog()
             dialog.listener = l
             dialog.model = hero

@@ -1,6 +1,7 @@
 package kolmachikhin.alexander.epictodolist.logic.dataexport
 
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.core.app.ShareCompat.IntentBuilder
 import androidx.core.content.FileProvider
 import com.google.gson.GsonBuilder
@@ -44,14 +45,14 @@ class DataExportLogic(core: Core) : Logic(core) {
                 FileProvider.getUriForFile(
                     context,
                     "kolmachikhin.alexander.epictodolist.fileprovider",
-                    file
-                )
+                    file,
+                ),
             ).setType(URLConnection.guessContentTypeFromName(file.name)).startChooser()
 
             runOnMainThread { callback.onCompleted(file) }
-        } catch (throwable: Throwable) {
-            throwable.printStackTrace()
-            runOnMainThread { callback.onError(throwable) }
+        } catch (expected: Throwable) {
+            Log.e("EpicTodoList", expected.message, expected)
+            runOnMainThread { callback.onError(expected) }
         }
     }
 

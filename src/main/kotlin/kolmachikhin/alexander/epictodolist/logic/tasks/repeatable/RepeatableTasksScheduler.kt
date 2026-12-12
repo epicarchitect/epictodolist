@@ -10,7 +10,10 @@ import kolmachikhin.alexander.epictodolist.logic.Core
 
 class RepeatableTasksScheduler : BroadcastReceiver() {
 
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
         Core.with(context) { core ->
             val task = core.repeatableTasksLogic.findById(intent.getIntExtra(TASK_ID, -1))
 
@@ -33,8 +36,8 @@ class RepeatableTasksScheduler : BroadcastReceiver() {
                         System.currentTimeMillis().toInt(),
                         context.getString(R.string.new_task),
                         task.content!!,
-                        0
-                    )
+                        0,
+                    ),
                 )
             }
 

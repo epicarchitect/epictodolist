@@ -4,7 +4,7 @@ class LearnMessage(
     val id: Int,
     val message: String,
     val questions: Array<String>,
-    private val answers: Array<String>
+    private val answers: Array<String>,
 ) {
     fun getAnswer(i: Int) = if (i >= 0 && i < answers.size) answers[i] else "..."
 

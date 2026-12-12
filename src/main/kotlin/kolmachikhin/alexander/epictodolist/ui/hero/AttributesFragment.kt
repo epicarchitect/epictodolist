@@ -41,7 +41,7 @@ class AttributesFragment(container: ViewGroup) :
         } else {
             LockedProductFragment.open(
                 MainActivity.core!!.productsLogic.getFeature(FeaturesStorage.ATTRIBUTE_GRAPH_ID),
-                attributeGraphContainer
+                attributeGraphContainer,
             ) { product ->
                 if (isUnlocked(product)) {
                     AttributeGraphFragment(attributeGraphContainer).replace()

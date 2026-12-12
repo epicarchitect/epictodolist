@@ -16,7 +16,7 @@ class CreatorModel : Model {
     }
 
     constructor() : super(CREATOR_ID) {
-        for (i in 0 until LearnMessageStorage.size()) {
+        for (i in 0 until LearnMessageStorage.SIZE) {
             learnList.add(false)
         }
     }
@@ -28,7 +28,7 @@ class CreatorModel : Model {
 
     fun forgetAllLearnList() {
         ensureLearnListSize()
-        for (i in 0 until LearnMessageStorage.size()) {
+        for (i in 0 until LearnMessageStorage.SIZE) {
             learnList[i] = false
         }
     }
@@ -41,7 +41,7 @@ class CreatorModel : Model {
     }
 
     fun ensureLearnListSize() {
-        while (LearnMessageStorage.size() > learnList.size) {
+        while (LearnMessageStorage.SIZE > learnList.size) {
             learnList.add(false)
         }
     }

@@ -46,11 +46,11 @@ class SupportCreatorDialog : Dialog<Any?>(R.layout.support_creator_dialog) {
 
                     override fun onFailed(message: String) {
                         MessageFragment.show(
-                            message = MainActivity.ui!!.getString(R.string.error) + ":\n$message"
+                            message = MainActivity.ui!!.getString(R.string.error) + ":\n$message",
                         )
                     }
                 },
-                withoutGift = checkBoxWithoutGift.isChecked
+                withoutGift = checkBoxWithoutGift.isChecked,
             )
         }
     }

@@ -46,14 +46,14 @@ import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableT
         HeroModel::class,
         CreatorModel::class,
         SettingsModel::class,
-        StatusModel::class
+        StatusModel::class,
     ],
     version = 6,
-    exportSchema = false
+    exportSchema = false,
 )
 @TypeConverters(
     IntListConverter::class,
-    BoolListConverter::class
+    BoolListConverter::class,
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -79,7 +79,7 @@ abstract class AppDatabase : RoomDatabase() {
                     Room.databaseBuilder(
                         context.applicationContext,
                         AppDatabase::class.java,
-                        "epic_db"
+                        "epic_db",
                     )
                         .allowMainThreadQueries()
                         .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)

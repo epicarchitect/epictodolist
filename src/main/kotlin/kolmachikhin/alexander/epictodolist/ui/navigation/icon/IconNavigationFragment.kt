@@ -14,7 +14,7 @@ import kolmachikhin.alexander.epictodolist.ui.navigation.NavButtonFragment.OnSel
 
 class IconNavigationFragment(
     private val orientation: Int,
-    container: ViewGroup
+    container: ViewGroup,
 ) : UIFragment(R.layout.navigation_fragment, container) {
 
     private lateinit var buttonsContainer: LinearLayout
@@ -44,7 +44,11 @@ class IconNavigationFragment(
         }
     }
 
-    fun addButton(id: Int, iconRes: Int, onSelectListener: OnSelectListener) {
+    fun addButton(
+        id: Int,
+        iconRes: Int,
+        onSelectListener: OnSelectListener,
+    ) {
         val f = IconNavButtonFragment(iconRes, buttonsContainer)
         f.onSelectListener = OnSelectListener {
             for (key in buttonsMap.keys) {

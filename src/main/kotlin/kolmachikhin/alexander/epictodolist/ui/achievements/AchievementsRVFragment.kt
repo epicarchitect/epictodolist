@@ -15,12 +15,12 @@ import kolmachikhin.alexander.epictodolist.ui.recyclerview.RVViewHolder
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class AchievementsRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : RVFragment<AchievementModel, AchievementsRVFragment.ViewHolder>(
     R.layout.achievement_item,
     RecyclerView.VERTICAL,
     container,
-    MainActivity.ui!!.dp(80)
+    MainActivity.ui!!.dp(80),
 ) {
 
     override fun newViewHolder(v: View) = ViewHolder(v)

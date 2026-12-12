@@ -10,7 +10,10 @@ class ModelOrderManager<M : Model>(context: Context, tag: String) {
 
     private var preferences = context.getSharedPreferences(tag, Context.MODE_PRIVATE)
 
-    fun sorted(list: ArrayList<M>, newOnTop: Boolean = true): ArrayList<M> {
+    fun sorted(
+        list: ArrayList<M>,
+        newOnTop: Boolean = true,
+    ): ArrayList<M> {
         val sortedList = ArrayList<M>()
 
         for (id in savedOrderIdList) {
@@ -35,7 +38,10 @@ class ModelOrderManager<M : Model>(context: Context, tag: String) {
         return sortedList
     }
 
-    fun findById(id: Int, list: List<M>): M? {
+    fun findById(
+        id: Int,
+        list: List<M>,
+    ): M? {
         for (m in list) if (m.id == id) return m
         return null
     }

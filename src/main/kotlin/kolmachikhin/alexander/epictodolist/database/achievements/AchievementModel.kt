@@ -24,7 +24,7 @@ class AchievementModel : IncompleteAchievementModel {
         reward: Reward,
         needCount: Int,
         isAchieved: Boolean,
-        currentCountCalculator: CurrentCountGetter
+        currentCountCalculator: CurrentCountGetter,
     ) : super(id, isAchieved) {
         this.title = title
         this.description = description
@@ -37,8 +37,6 @@ class AchievementModel : IncompleteAchievementModel {
     constructor()
 
     companion object {
-        fun isTrue(a: AchievementModel): Boolean {
-            return a.currentCountCalculator.getCurrentCount() >= a.needCount
-        }
+        fun isTrue(a: AchievementModel): Boolean = a.currentCountCalculator.getCurrentCount() >= a.needCount
     }
 }

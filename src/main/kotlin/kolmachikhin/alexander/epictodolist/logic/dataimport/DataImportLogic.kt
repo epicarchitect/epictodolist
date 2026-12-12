@@ -12,7 +12,10 @@ import java.io.InputStreamReader
 
 class DataImportLogic(core: Core) : Logic(core) {
 
-    fun importData(uri: Uri, callback: ImportDataCallback) {
+    fun importData(
+        uri: Uri,
+        callback: ImportDataCallback,
+    ) {
         runOnBackgroundThread {
             try {
                 val stream = context.contentResolver.openInputStream(uri)
@@ -25,12 +28,12 @@ class DataImportLogic(core: Core) : Logic(core) {
                 }
 
                 core.appStateLogic.applyAppStateFromJson(
-                    Gson().fromJson(stringBuilder.toString(), JsonObject::class.java)
+                    Gson().fromJson(stringBuilder.toString(), JsonObject::class.java),
                 )
 
                 runOnMainThread { callback.onCompleted() }
-            } catch (throwable: Throwable) {
-                runOnMainThread { callback.onError(throwable) }
+            } catch (expected: Throwable) {
+                runOnMainThread { callback.onError(expected) }
             }
         }
     }

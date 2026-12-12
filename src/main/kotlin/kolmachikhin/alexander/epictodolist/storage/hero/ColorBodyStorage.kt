@@ -7,11 +7,11 @@ object ColorBodyStorage {
     val list: ArrayList<Int>
         get() {
             val l = ArrayList<Int>()
-            for (i in 0 until size()) l.add(ColorBodyStorage[i])
+            for (i in 0 until SIZE) l.add(ColorBodyStorage[i])
             return l
         }
 
-    fun size() = 6
+    const val SIZE = 6
 
     operator fun get(id: Int) = when (id) {
         0 -> R.color.colorBody0

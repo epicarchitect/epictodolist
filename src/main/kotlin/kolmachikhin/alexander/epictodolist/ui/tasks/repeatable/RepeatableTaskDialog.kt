@@ -31,42 +31,20 @@ class RepeatableTaskDialog : TaskDialog<RepeatableTaskModel>(R.layout.repeatable
 
     @SuppressLint("SetTextI18n")
     private fun setRepeatDays() {
-        var days = ""
-        val repeatDays = model!!.copyDays
-        var needN = false
-        if (repeatDays!![0]) {
-            days += MainActivity.ui!!.getString(R.string.monday)
-            needN = true
-        }
-        if (repeatDays[1]) {
-            if (needN) days += ", "
-            days += MainActivity.ui!!.getString(R.string.tuesday)
-            needN = true
-        }
-        if (repeatDays[2]) {
-            if (needN) days += ", "
-            days += MainActivity.ui!!.getString(R.string.wednesday)
-            needN = true
-        }
-        if (repeatDays[3]) {
-            if (needN) days += ", "
-            days += MainActivity.ui!!.getString(R.string.thursday)
-            needN = true
-        }
-        if (repeatDays[4]) {
-            if (needN) days += ", "
-            days += MainActivity.ui!!.getString(R.string.friday)
-            needN = true
-        }
-        if (repeatDays[5]) {
-            if (needN) days += ", "
-            days += MainActivity.ui!!.getString(R.string.saturday)
-            needN = true
-        }
-        if (repeatDays[6]) {
-            if (needN) days += ", "
-            days += MainActivity.ui!!.getString(R.string.sunday)
-        }
+        val repeatDays = model!!.copyDays!!
+        val dayResources = intArrayOf(
+            R.string.monday,
+            R.string.tuesday,
+            R.string.wednesday,
+            R.string.thursday,
+            R.string.friday,
+            R.string.saturday,
+            R.string.sunday,
+        )
+        val days = repeatDays.indices
+            .filter { repeatDays[it] }
+            .map { MainActivity.ui!!.getString(dayResources[it]) }
+            .joinToString(", ")
         tvRepeatDays.text =
             MainActivity.ui!!.getString(R.string.autocopy_days) + ": " + days.lowercase(Locale.getDefault())
     }

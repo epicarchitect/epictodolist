@@ -20,7 +20,7 @@ class CompletedTasksRVFragment(container: ViewGroup) :
         R.layout.completed_task_item,
         RecyclerView.VERTICAL,
         container,
-        MainActivity.ui!!.dp(80)
+        MainActivity.ui!!.dp(80),
     ) {
 
     init {

@@ -28,6 +28,7 @@ object ThemeStorage {
             return l
         }
 
+    @Suppress("LongMethod")
     operator fun get(i: Int) = when (i) {
         PEACH_THEME -> ProductModel(
             i,
@@ -37,7 +38,7 @@ object ThemeStorage {
             TYPE,
             R.drawable.ic_peach_theme,
             0,
-            5
+            5,
         )
 
         IRON_THEME -> ProductModel(
@@ -48,7 +49,7 @@ object ThemeStorage {
             TYPE,
             R.drawable.icon_5,
             0,
-            5
+            5,
         )
 
         WOODY_THEME -> ProductModel(
@@ -59,7 +60,7 @@ object ThemeStorage {
             TYPE,
             R.drawable.ic_woody_theme,
             0,
-            5
+            5,
         )
 
         NIGHT_THEME -> ProductModel(
@@ -70,7 +71,7 @@ object ThemeStorage {
             TYPE,
             R.drawable.ic_night_theme,
             0,
-            5
+            5,
         )
 
         PINK_THEME -> ProductModel(
@@ -81,7 +82,7 @@ object ThemeStorage {
             TYPE,
             R.drawable.ic_woody_theme,
             0,
-            5
+            5,
         )
 
         else -> ProductModel(
@@ -92,7 +93,7 @@ object ThemeStorage {
             TYPE,
             R.drawable.icon_18,
             1,
-            1
+            1,
         )
     }
 

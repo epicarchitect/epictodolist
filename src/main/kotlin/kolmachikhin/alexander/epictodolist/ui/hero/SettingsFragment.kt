@@ -74,13 +74,32 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
     override fun start() {
         checkAnalytics.isChecked = App.analytics.analyticsEnabled
         checkPersonalizedAds.isChecked = App.adsConsent.personalizedAdsEnabled
+        setupBackButton()
+        setupExportButton()
+        setupImportButton()
+        setupPrivacyPolicyButton()
+        setupDoneButton()
+        setupLearnedButtons()
+        setupRemoveHeroButton()
+        tvTitle.text = MainActivity.ui!!.getString(R.string.settings)
+        val settings = MainActivity.core!!.settingsLogic.getSettings()
+        checkPromptNav.isChecked = settings.showTitleNav
+        checkNewTaskNotification.isChecked = settings.showNewTaskNotification
+        fontScale = MainActivity.ui!!.fontMaster.fontScale
+        fontExample.setTextSize(TypedValue.COMPLEX_UNIT_PX, MainActivity.ui!!.dp(16) * fontScale)
+        setFontBarProgress()
+        setupFontBar()
+    }
 
+    private fun setupBackButton() {
         set(buttonBack) {
             Animations.hideView(mainLayout) {
                 this.remove()
             }
         }
+    }
 
+    private fun setupExportButton() {
         set(buttonExportData) {
             MainActivity.core!!.dataExportLogic.exportData(
                 object : ExportDataCallback {
@@ -91,13 +110,15 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
                     override fun onError(throwable: Throwable?) {
                         MessageFragment.show(
                             "${MainActivity.ui!!.getString(R.string.error)}:${throwable!!.message}".trimIndent(),
-                            10
+                            10,
                         )
                     }
-                }
+                },
             )
         }
+    }
 
+    private fun setupImportButton() {
         set(buttonImportData) {
             MainActivity.activity!!.launchGetContentActivity("application/json") { uri: Uri? ->
                 if (uri == null) return@launchGetContentActivity
@@ -117,25 +138,29 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
                                         MessageFragment.show(
                                             "${
                                                 MainActivity.ui!!.getString(
-                                                    R.string.error
+                                                    R.string.error,
                                                 )
                                             }: ${throwable.message}".trimIndent(),
-                                            10
+                                            10,
                                         )
                                     }
                                 }
-                            }
+                            },
                         )
                     } catch (ignored: Throwable) {
                     }
                 }
             }
         }
+    }
 
+    private fun setupPrivacyPolicyButton() {
         set(buttonPrivacyPolicy) {
             MainActivity.ui!!.goToPrivacyPolicy()
         }
+    }
 
+    private fun setupDoneButton() {
         set(buttonDone) {
             MainActivity.ui!!.fontMaster.saveFontScale(fontScale)
             val settings = MainActivity.core!!.settingsLogic.getSettings()
@@ -146,7 +171,9 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
             App.adsConsent.setPersonalizedAdsEnabled(checkPersonalizedAds.isChecked)
             MainActivity.ui!!.restart()
         }
+    }
 
+    private fun setupLearnedButtons() {
         set(buttonForgetLearned) {
             MainActivity.core!!.creatorLogic.forgetAllLearned()
             MessageFragment.show(MainActivity.ui!!.getString(R.string.learning_is_forgotten))
@@ -156,7 +183,9 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
             MainActivity.core!!.creatorLogic.skipAllLearned()
             MessageFragment.show(MainActivity.ui!!.getString(R.string.learning_missed))
         }
+    }
 
+    private fun setupRemoveHeroButton() {
         set(buttonRemoveHero) {
             ConfirmDialog.open { yes1 ->
                 if (yes1) {
@@ -172,44 +201,33 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
                 }
             }
         }
+    }
 
-        tvTitle.text = MainActivity.ui!!.getString(R.string.settings)
-
-
-        val settings = MainActivity.core!!.settingsLogic.getSettings()
-        checkPromptNav.isChecked = settings.showTitleNav
-        checkNewTaskNotification.isChecked = settings.showNewTaskNotification
-        fontScale = MainActivity.ui!!.fontMaster.fontScale
-        fontExample.setTextSize(TypedValue.COMPLEX_UNIT_PX, MainActivity.ui!!.dp(16) * fontScale)
-
+    private fun setFontBarProgress() {
         when (fontScale) {
-            FontMaster.FONT_SCALES[0] -> {
-                fontBar.progress = 0
-            }
-
-            FontMaster.FONT_SCALES[1] -> {
-                fontBar.progress = 1
-            }
-
-            FontMaster.FONT_SCALES[2] -> {
-                fontBar.progress = 2
-            }
-
-            FontMaster.FONT_SCALES[3] -> {
-                fontBar.progress = 3
-            }
+            FontMaster.FONT_SCALES[0] -> fontBar.progress = 0
+            FontMaster.FONT_SCALES[1] -> fontBar.progress = 1
+            FontMaster.FONT_SCALES[2] -> fontBar.progress = 2
+            FontMaster.FONT_SCALES[3] -> fontBar.progress = 3
         }
+    }
 
+    private fun setupFontBar() {
         fontBar.setOnSeekBarChangeListener(object : OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar, position: Int, fromUser: Boolean) {
+            override fun onProgressChanged(
+                seekBar: SeekBar,
+                position: Int,
+                fromUser: Boolean,
+            ) {
                 fontScale = FontMaster.FONT_SCALES[position]
                 fontExample.setTextSize(
                     TypedValue.COMPLEX_UNIT_PX,
-                    MainActivity.ui!!.dp(16) * fontScale
+                    MainActivity.ui!!.dp(16) * fontScale,
                 )
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar) {}
+
             override fun onStopTrackingTouch(seekBar: SeekBar) {}
         })
     }

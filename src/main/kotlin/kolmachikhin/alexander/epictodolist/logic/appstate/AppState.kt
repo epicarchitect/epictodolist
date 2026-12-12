@@ -30,5 +30,5 @@ class AppState(
     val currentTasksOrder: List<Int>,
     val repeatableTasksOrder: List<Int>,
     val challengesOrder: List<Int>,
-    val skillsOrder: List<Int>
+    val skillsOrder: List<Int>,
 )

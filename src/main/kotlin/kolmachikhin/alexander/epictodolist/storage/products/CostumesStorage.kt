@@ -19,7 +19,10 @@ object CostumesStorage {
     const val HERMIT = 4 + STEP
     const val ELF = 5 + STEP
 
-    private fun getIconRes(gender: Int, body: Int) = BodyStorage[gender, body]
+    private fun getIconRes(
+        gender: Int,
+        body: Int,
+    ) = BodyStorage[gender, body]
 
     val list: ArrayList<ProductModel>
         get() {
@@ -33,6 +36,7 @@ object CostumesStorage {
             return l
         }
 
+    @Suppress("LongMethod")
     operator fun get(i: Int): ProductModel {
         val core = with(context!!)
         val gender = core.heroLogic.hero.gender
@@ -46,7 +50,7 @@ object CostumesStorage {
                 TYPE,
                 getIconRes(gender, i),
                 0,
-                3
+                3,
             )
 
             LEATHER_SUIT -> ProductModel(
@@ -57,7 +61,7 @@ object CostumesStorage {
                 TYPE,
                 getIconRes(gender, i),
                 0,
-                2
+                2,
             )
 
             WARRIOR_OF_CHAOS -> ProductModel(
@@ -68,7 +72,7 @@ object CostumesStorage {
                 TYPE,
                 getIconRes(gender, i),
                 0,
-                4
+                4,
             )
 
             THE_HEALER -> ProductModel(
@@ -79,7 +83,7 @@ object CostumesStorage {
                 TYPE,
                 getIconRes(gender, i),
                 0,
-                4
+                4,
             )
 
             HERMIT -> ProductModel(
@@ -90,7 +94,7 @@ object CostumesStorage {
                 TYPE,
                 getIconRes(gender, i),
                 0,
-                4
+                4,
             )
 
             ELF -> ProductModel(
@@ -101,7 +105,7 @@ object CostumesStorage {
                 TYPE,
                 getIconRes(gender, i),
                 0,
-                5
+                5,
             )
 
             else -> ProductModel()

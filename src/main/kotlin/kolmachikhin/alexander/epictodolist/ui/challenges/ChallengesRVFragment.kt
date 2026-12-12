@@ -19,12 +19,12 @@ import kolmachikhin.alexander.epictodolist.util.icons.IconHelper.getFrame
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class ChallengesRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : SwipeRVFragment<ChallengeModel, ChallengesRVFragment.ViewHolder>(
     R.layout.challenge_item,
     RecyclerView.VERTICAL,
     container,
-    MainActivity.ui!!.dp(80)
+    MainActivity.ui!!.dp(80),
 ) {
 
     init {
@@ -71,13 +71,13 @@ class ChallengesRVFragment(
                             MainActivity.core!!.challengesLogic.fail(challenge)
                             updateItem(
                                 MainActivity.core!!.challengesLogic.findById(challenge.id),
-                                adapterPosition
+                                adapterPosition,
                             )
                         } else {
                             MainActivity.core!!.challengesLogic.restart(challenge)
                             updateItem(
                                 MainActivity.core!!.challengesLogic.findById(challenge.id),
-                                adapterPosition
+                                adapterPosition,
                             )
                         }
                     }
@@ -104,7 +104,7 @@ class ChallengesRVFragment(
             swipeLayout.addDrag(SwipeLayout.DragEdge.Left, swipeLayout.findViewById(R.id.left_side))
             swipeLayout.addDrag(
                 SwipeLayout.DragEdge.Right,
-                swipeLayout.findViewById(R.id.right_side)
+                swipeLayout.findViewById(R.id.right_side),
             )
             bindSwipeView(this)
         }

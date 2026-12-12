@@ -5,7 +5,10 @@ import kolmachikhin.alexander.epictodolist.storage.products.CostumesStorage
 
 object HeaddressStorage {
 
-    operator fun get(gender: Int, id: Int) = when (gender) {
+    operator fun get(
+        gender: Int,
+        id: Int,
+    ) = when (gender) {
         0 -> when (id) {
             CostumesStorage.WARRIOR_OF_CHAOS -> R.drawable.man_headdress_3
             CostumesStorage.THE_HEALER -> R.drawable.man_headdress_4

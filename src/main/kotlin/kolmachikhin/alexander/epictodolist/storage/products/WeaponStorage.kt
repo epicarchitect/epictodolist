@@ -36,7 +36,7 @@ object WeaponStorage {
             TYPE,
             R.drawable.back_weapon_0,
             0,
-            2
+            2,
         )
 
         MAGICIAN_STAFF -> ProductModel(
@@ -47,7 +47,7 @@ object WeaponStorage {
             TYPE,
             R.drawable.back_weapon_1,
             0,
-            3
+            3,
         )
 
         BLADES_OF_FURY -> ProductModel(
@@ -58,7 +58,7 @@ object WeaponStorage {
             TYPE,
             R.drawable.back_weapon_2,
             0,
-            3
+            3,
         )
 
         CHAOS_AXES -> ProductModel(
@@ -69,7 +69,7 @@ object WeaponStorage {
             TYPE,
             R.drawable.back_weapon_3,
             0,
-            3
+            3,
         )
 
         ELVEN_BOW -> ProductModel(
@@ -80,7 +80,7 @@ object WeaponStorage {
             TYPE,
             R.drawable.back_weapon_4,
             0,
-            3
+            3,
         )
 
         else -> ProductModel()

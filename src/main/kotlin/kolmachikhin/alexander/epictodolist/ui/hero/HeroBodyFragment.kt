@@ -120,13 +120,19 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
                 11,
                 3,
                 5,
-                3
-            )
+                3,
+            ),
         )
         hideHeaddress()
     }
 
     fun setParts(hero: HeroModel) {
+        setPartImages(hero)
+        setHeaddress(hero)
+        setPartColors(hero)
+    }
+
+    private fun setPartImages(hero: HeroModel) {
         location.setImageResource(LocationsStorage[hero.location].iconRes)
         backWeapon.setImageResource(BackWeaponStorage[hero.backWeapon])
         backHair.setImageResource(BackHairStorage[hero.gender, hero.hair])
@@ -138,6 +144,9 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
         eyes.setImageResource(EyesStorage[hero.gender, hero.eyes])
         brows.setImageResource(BrowsStorage[hero.gender, hero.brows])
         hair.setImageResource(HairStorage[hero.gender, hero.hair])
+    }
+
+    private fun setHeaddress(hero: HeroModel) {
         val headdressRes = HeaddressStorage[hero.gender, hero.body]
         headdress.setImageResource(headdressRes)
         if (headdressRes != R.drawable.ic_void) {
@@ -151,39 +160,34 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
             isHaveHeaddress = false
             hideHeaddress()
         }
+    }
+
+    private fun setPartColors(hero: HeroModel) {
         val colorBody = MainActivity.ui!!.getColor(ColorBodyStorage[hero.colorBody])
         val colorHair = MainActivity.ui!!.getColor(ColorHairStorage[hero.colorHair])
-        try {
-            setColorEars(EarsStorage[hero.gender, hero.ears], colorBody)
-        } catch (ignored: Exception) {
-        }
-        try {
-            setColorBody(BodyStorage[hero.gender, hero.body], colorBody)
-        } catch (ignored: Exception) {
-        }
-        try {
-            setColorBrows(BrowsStorage[hero.gender, hero.brows], colorHair)
-        } catch (ignored: Exception) {
-        }
+        trySetColor { setColorEars(EarsStorage[hero.gender, hero.ears], colorBody) }
+        trySetColor { setColorBody(BodyStorage[hero.gender, hero.body], colorBody) }
+        trySetColor { setColorBrows(BrowsStorage[hero.gender, hero.brows], colorHair) }
         if (hero.beard != BeardStorage.WITHOUT_BEARD) {
-            try {
-                setColorBeard(BeardStorage[hero.gender, hero.beard], colorHair)
-            } catch (ignored: Exception) {
-            }
+            trySetColor { setColorBeard(BeardStorage[hero.gender, hero.beard], colorHair) }
         }
         if (hero.hair != HairStorage.WITHOUT_HAIR) {
-            try {
-                setColorHair(HairStorage[hero.gender, hero.hair], colorHair)
-            } catch (ignored: Exception) {
-            }
-            try {
-                setColorBackHair(BackHairStorage[hero.gender, hero.hair], colorHair)
-            } catch (ignored: Exception) {
-            }
+            trySetColor { setColorHair(HairStorage[hero.gender, hero.hair], colorHair) }
+            trySetColor { setColorBackHair(BackHairStorage[hero.gender, hero.hair], colorHair) }
         }
     }
 
-    private fun setColorBody(res: Int, color: Int) {
+    private inline fun trySetColor(block: () -> Unit) {
+        try {
+            block()
+        } catch (ignored: Exception) {
+        }
+    }
+
+    private fun setColorBody(
+        res: Int,
+        color: Int,
+    ) {
         val vector = VectorChildFinder(context, res, body)
         val pBody = vector.findPathByName("body")
         pBody.fillColor = color
@@ -196,7 +200,10 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
         body.invalidate()
     }
 
-    private fun setColorHair(res: Int, color: Int) {
+    private fun setColorHair(
+        res: Int,
+        color: Int,
+    ) {
         val vector = VectorChildFinder(context, res, hair)
         val pHair = vector.findPathByName("hair")
         pHair.fillColor = color
@@ -208,7 +215,10 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
         hair.invalidate()
     }
 
-    private fun setColorBrows(res: Int, color: Int) {
+    private fun setColorBrows(
+        res: Int,
+        color: Int,
+    ) {
         val vector = VectorChildFinder(context, res, brows)
         val pBrow1 = vector.findPathByName("brow1")
         pBrow1.fillColor = color
@@ -217,7 +227,10 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
         brows.invalidate()
     }
 
-    private fun setColorBeard(res: Int, color: Int) {
+    private fun setColorBeard(
+        res: Int,
+        color: Int,
+    ) {
         val vector = VectorChildFinder(context, res, beard)
         val pBeard = vector.findPathByName("beard")
         pBeard.fillColor = color
@@ -229,14 +242,20 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
         beard.invalidate()
     }
 
-    private fun setColorBackHair(res: Int, color: Int) {
+    private fun setColorBackHair(
+        res: Int,
+        color: Int,
+    ) {
         val vector = VectorChildFinder(context, res, backHair)
         val pBackHair = vector.findPathByName("back_hair")
         pBackHair.fillColor = color
         backHair.invalidate()
     }
 
-    private fun setColorEars(res: Int, color: Int) {
+    private fun setColorEars(
+        res: Int,
+        color: Int,
+    ) {
         val vector = VectorChildFinder(context, res, ears)
         val pEar1 = vector.findPathByName("ear1")
         pEar1.fillColor = color
@@ -257,7 +276,7 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
 
         val needHeight: Int
             get() = MainActivity.ui!!.displayMaster.screenWidth - MainActivity.ui!!.dp(43) - MainActivity.ui!!.dp(
-                43
+                43,
             ) // 43 is hero_frame margins
     }
 }

@@ -51,10 +51,13 @@ class RestartLogic(core: Core) : Logic(core) {
         }
     }
 
-    private fun isAlarmExists(id: Int, cls: Class<*>?) = PendingIntent.getBroadcast(
+    private fun isAlarmExists(
+        id: Int,
+        cls: Class<*>?,
+    ) = PendingIntent.getBroadcast(
         context,
         id,
         Intent(context, cls),
-        PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
     ) != null
 }

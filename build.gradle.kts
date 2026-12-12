@@ -1,3 +1,5 @@
+import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.extensions.FailOnSeverity
 import io.appmetrica.analytics.gradle.agp8.appmetrica
 import java.util.Properties
 
@@ -20,6 +22,7 @@ plugins {
     id("com.android.application") version "9.4.1"
     id("com.google.devtools.ksp") version "2.3.12"
     id("io.appmetrica.analytics") version "2.1.0"
+    id("dev.detekt") version "2.0.0-alpha.7"
 }
 
 kotlin {
@@ -79,11 +82,10 @@ android {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
             appmetrica {
-                // TODO: enable mapping upload after AppMetrica leaves special mode.
-                enable.set(false)
+                enable.set(true)
                 enableAnalytics.set(false)
                 postApiKey.set(appMetricaPostApiKey)
             }
@@ -102,6 +104,26 @@ dependencies {
     implementation("com.github.devsideal:VectorChildFinder:1.0.0")
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
     implementation("com.daimajia.swipelayout:library:1.2.0")
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
+}
+
+tasks.withType<Detekt>().configureEach {
+    buildUponDefaultConfig = true
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    basePath = rootProject.projectDir.absolutePath
+    jvmTarget = "21"
+    failOnSeverity = FailOnSeverity.Warning
+    parallel = true
+}
+
+tasks.named<Detekt>("detekt") {
+    source = fileTree(projectDir) {
+        include("src/**/*.kt")
+    }
+}
+
+tasks.named("check") {
+    dependsOn("detekt")
 }
 
 configurations.configureEach {

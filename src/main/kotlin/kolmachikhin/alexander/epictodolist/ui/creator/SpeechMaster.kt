@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.ui.creator
 
+import android.util.Log
 import android.widget.TextView
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import java.util.Timer
@@ -12,7 +13,10 @@ class SpeechMaster(private val tv: TextView) {
     private var onEndListener: OnEndListener? = null
     private var message = ""
 
-    fun start(message: String, onEndListener: OnEndListener?) {
+    fun start(
+        message: String,
+        onEndListener: OnEndListener?,
+    ) {
         this.message = message
         this.onEndListener = onEndListener
 
@@ -39,13 +43,14 @@ class SpeechMaster(private val tv: TextView) {
                                 stop()
                             }
                         }
-                    } catch (e: Exception) {
+                    } catch (expected: Exception) {
+                        Log.e("EpicTodoList", expected.message, expected)
                         MainActivity.activity!!.runOnUiThread { stop() }
                     }
                 }
             },
             0,
-            PERIOD.toLong()
+            PERIOD.toLong(),
         )
     }
 

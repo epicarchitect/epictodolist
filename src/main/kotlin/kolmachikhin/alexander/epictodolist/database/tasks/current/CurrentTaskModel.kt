@@ -17,7 +17,7 @@ class CurrentTaskModel : TaskModel {
         content: String,
         difficulty: Int,
         skillId: Int,
-        notificationIds: ArrayList<Int>
+        notificationIds: ArrayList<Int>,
     ) : super(id, content, difficulty, skillId) {
         this.notificationIds = notificationIds
     }

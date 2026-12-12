@@ -1,6 +1,7 @@
 package kolmachikhin.alexander.epictodolist.ui.challenges
 
 import android.annotation.SuppressLint
+import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -53,8 +54,8 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
                     ChallengeTaskModel(
                         0,
                         task,
-                        false
-                    )
+                        false,
+                    ),
                 )
             }.hideNotifications()
         }
@@ -71,8 +72,8 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
         var countDays = 0
         try {
             countDays = etCountDays.text.toString().toInt()
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
         model!!.needDays = countDays
         model!!.tasks = challengesTasksRVFragment.list
@@ -88,7 +89,7 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
             MainActivity.core!!.challengesLogic.update(model!!)
         } else {
             MainActivity.core!!.challengesLogic.create(
-                model!!
+                model!!,
             )
         }
     }
@@ -108,7 +109,10 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
             openIfNotLearned(LearnMessageStorage.CHALLENGE_MAKER)
         }
 
-        fun open(challenge: ChallengeModel, onDoneListener: OnDoneListener<ChallengeModel>) {
+        fun open(
+            challenge: ChallengeModel,
+            onDoneListener: OnDoneListener<ChallengeModel>,
+        ) {
             val maker = ChallengeMakerDialog()
             maker.setModeEdit()
             maker.onDoneListener = onDoneListener

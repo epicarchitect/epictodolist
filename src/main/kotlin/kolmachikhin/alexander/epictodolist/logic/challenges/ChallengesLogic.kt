@@ -14,8 +14,8 @@ import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.logic.Observer
 import kolmachikhin.alexander.epictodolist.logic.tasks.current.CurrentTasksLogic
-import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 import kolmachikhin.alexander.epictodolist.util.alarm.setExactOrInexact
+import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 
 class ChallengesLogic(core: Core) : Logic(core) {
 
@@ -106,7 +106,7 @@ class ChallengesLogic(core: Core) : Logic(core) {
             context,
             challenge.id,
             intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         manager.setExactOrInexact(AlarmManager.RTC_WAKEUP, nextCheckTime, pendingIntent)
         core.currentTasksLogic.createChallengeTasks(challenge)
@@ -120,7 +120,7 @@ class ChallengesLogic(core: Core) : Logic(core) {
             context,
             challenge.id,
             intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
         )
 
         if (pendingIntent != null) {
@@ -160,8 +160,8 @@ class ChallengesLogic(core: Core) : Logic(core) {
                 challenge.id,
                 challenge.title!!,
                 getString(R.string.the_day_is_completed_successfully),
-                0
-            )
+                0,
+            ),
         )
     }
 
@@ -178,8 +178,8 @@ class ChallengesLogic(core: Core) : Logic(core) {
                 challenge.id,
                 challenge.title!!,
                 getString(R.string.challenge_completed_successfully),
-                0
-            )
+                0,
+            ),
         )
     }
 
@@ -196,8 +196,8 @@ class ChallengesLogic(core: Core) : Logic(core) {
                 challenge.id,
                 challenge.title!!,
                 getString(R.string.the_challenge_is_a_failure),
-                0
-            )
+                0,
+            ),
         )
         cancelChallengeChecker(challenge)
     }

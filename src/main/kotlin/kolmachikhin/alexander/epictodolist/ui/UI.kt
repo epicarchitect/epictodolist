@@ -3,7 +3,7 @@ package kolmachikhin.alexander.epictodolist.ui
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import androidx.appcompat.R as AppCompatR
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.net.toUri
@@ -16,6 +16,7 @@ import kolmachikhin.alexander.epictodolist.ui.masters.FragmentStackMaster
 import kolmachikhin.alexander.epictodolist.ui.masters.ResourceMaster
 import kolmachikhin.alexander.epictodolist.ui.masters.SoundMaster
 import kolmachikhin.alexander.epictodolist.ui.masters.ThemeMaster
+import androidx.appcompat.R as AppCompatR
 
 @SuppressLint("StaticFieldLeak")
 class UI(a: AppCompatActivity) {
@@ -54,21 +55,21 @@ class UI(a: AppCompatActivity) {
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "market://details?id=$name".toUri()
-                )
+                    "market://details?id=$name".toUri(),
+                ),
             )
         } catch (e: ActivityNotFoundException) {
+            Log.w("EpicTodoList", e.message, e)
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "https://play.google.com/store/apps/details?id=$name".toUri()
-                )
+                    "https://play.google.com/store/apps/details?id=$name".toUri(),
+                ),
             )
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
-
 
     fun goToAppInStore() {
         val name = activity.packageName
@@ -76,18 +77,19 @@ class UI(a: AppCompatActivity) {
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "market://details?id=$name".toUri()
-                )
+                    "market://details?id=$name".toUri(),
+                ),
             )
         } catch (e: ActivityNotFoundException) {
+            Log.w("EpicTodoList", e.message, e)
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "https://play.google.com/store/apps/details?id=$name".toUri()
-                )
+                    "https://play.google.com/store/apps/details?id=$name".toUri(),
+                ),
             )
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
@@ -96,11 +98,11 @@ class UI(a: AppCompatActivity) {
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    activity.getString(R.string.privacy_policy_url).toUri()
-                )
+                    activity.getString(R.string.privacy_policy_url).toUri(),
+                ),
             )
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
@@ -109,11 +111,11 @@ class UI(a: AppCompatActivity) {
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "https://github.com/epicarchitect/epictodolist".toUri()
-                )
+                    "https://github.com/epicarchitect/epictodolist".toUri(),
+                ),
             )
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 

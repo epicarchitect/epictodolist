@@ -21,7 +21,7 @@ import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class HeroTopBarFragment : UIFragment(
     layoutRes = R.layout.hero_top_bar_fragment,
-    container = MainActivity.heroTopBarContainer!!
+    container = MainActivity.heroTopBarContainer!!,
 ) {
     private lateinit var tvLevel: TextView
     private lateinit var tvCoins: TextView
@@ -38,7 +38,7 @@ class HeroTopBarFragment : UIFragment(
 
         set(buttonAddCrystals) {
             RewardedVideoConsentDialog.open(
-                MainActivity.ui!!.getString(R.string.watch_a_video_for_5_crystals)
+                MainActivity.ui!!.getString(R.string.watch_a_video_for_5_crystals),
             ) {
                 MainActivity.core!!.adLogic.showRewardedVideoAdForCrystals()
             }

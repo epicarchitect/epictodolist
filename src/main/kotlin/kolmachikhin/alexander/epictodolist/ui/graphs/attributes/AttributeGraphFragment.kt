@@ -51,11 +51,17 @@ class AttributeGraphFragment(container: ViewGroup) :
         graph = find(R.id.pie_graph)
     }
 
-    private fun addSlice(value: Float, color: Int) {
+    private fun addSlice(
+        value: Float,
+        color: Int,
+    ) {
         graph.addSlice(buildSlice(value, color))
     }
 
-    private fun buildSlice(value: Float, color: Int): PieSlice {
+    private fun buildSlice(
+        value: Float,
+        color: Int,
+    ): PieSlice {
         val slice = PieSlice()
         slice.color = MainActivity.ui!!.getColor(color)
         slice.value = 0.1f

@@ -8,5 +8,5 @@ class ChallengeTaskModel(
 
     var currentTask: CurrentTaskModel,
 
-    var isCompleted: Boolean
+    var isCompleted: Boolean,
 ) : Model(id)

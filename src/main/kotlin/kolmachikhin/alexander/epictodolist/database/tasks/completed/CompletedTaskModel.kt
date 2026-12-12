@@ -19,12 +19,12 @@ class CompletedTaskModel : TaskModel {
         difficulty: Int,
         skillId: Int,
         completionDate: Long,
-        isDeleted: Boolean
+        isDeleted: Boolean,
     ) : super(
         id,
         content,
         difficulty,
-        skillId
+        skillId,
     ) {
         this.completionDate = completionDate
         this.isDeleted = isDeleted
@@ -36,7 +36,7 @@ class CompletedTaskModel : TaskModel {
         content: String,
         difficulty: Int,
         skillId: Int,
-        completionDate: Long
+        completionDate: Long,
     ) : super(id, content, difficulty, skillId) {
         this.completionDate = completionDate
     }

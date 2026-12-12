@@ -7,7 +7,7 @@ import android.view.ViewGroup
 abstract class UIFragment(
     layoutRes: Int,
 
-    protected var container: ViewGroup
+    protected var container: ViewGroup,
 ) {
 
     protected var context = container.context!!

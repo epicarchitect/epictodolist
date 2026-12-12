@@ -4,7 +4,10 @@ class Observer<M> {
 
     private val listeners = HashMap<Int, ArrayList<Listener<M>>>()
 
-    fun addListener(event: Int, l: Listener<M>): Observer<M> {
+    fun addListener(
+        event: Int,
+        l: Listener<M>,
+    ): Observer<M> {
         var list = listeners[event]
         if (list == null) {
             list = ArrayList()
@@ -20,7 +23,10 @@ class Observer<M> {
         return list ?: ArrayList()
     }
 
-    fun notify(event: Int, m: M) {
+    fun notify(
+        event: Int,
+        m: M,
+    ) {
         for (l in getListeners(event)) l.notify(m)
     }
 

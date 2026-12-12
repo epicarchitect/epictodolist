@@ -18,7 +18,7 @@ class SkillModel : ImprovableModel {
         title: String,
         attribute: Int,
         iconId: Int,
-        progress: Int
+        progress: Int,
     ) : super(id, progress) {
         this.title = title
         this.attribute = attribute

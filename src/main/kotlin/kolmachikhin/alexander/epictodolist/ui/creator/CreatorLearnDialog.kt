@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.ui.creator
 
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -81,7 +82,10 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
         setTvMessage(text, null)
     }
 
-    fun setTvMessage(text: String?, listener: OnEndListener?) {
+    fun setTvMessage(
+        text: String?,
+        listener: OnEndListener?,
+    ) {
         speechMaster!!.start(text!!, listener)
         ui!!.hideKeyboard()
     }
@@ -115,10 +119,9 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
         }
     }
 
-    fun isShouldRequestPostNotifications() =
-        model!!.id == LearnMessageStorage.UNLOCK_NOTIFICATION_FEATURE ||
-                model!!.id == LearnMessageStorage.UNLOCK_REPEATABLE_TASKS_FEATURE ||
-                model!!.id == LearnMessageStorage.CHALLENGE_MAKER
+    fun isShouldRequestPostNotifications() = model!!.id == LearnMessageStorage.UNLOCK_NOTIFICATION_FEATURE ||
+        model!!.id == LearnMessageStorage.UNLOCK_REPEATABLE_TASKS_FEATURE ||
+        model!!.id == LearnMessageStorage.CHALLENGE_MAKER
 
     fun interface OnDoneListener {
         fun onDone()
@@ -126,7 +129,10 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
 
     companion object {
 
-        fun open(messageId: Int, listener: OnDoneListener? = null) {
+        fun open(
+            messageId: Int,
+            listener: OnDoneListener? = null,
+        ) {
             val dialog = CreatorLearnDialog()
             dialog.model = LearnMessageStorage[messageId]
             dialog.listener = listener
@@ -144,8 +150,8 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
                 } else {
                     open(messageId)
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
+            } catch (expected: Exception) {
+                Log.e("EpicTodoList", expected.message, expected)
             }
         }
     }

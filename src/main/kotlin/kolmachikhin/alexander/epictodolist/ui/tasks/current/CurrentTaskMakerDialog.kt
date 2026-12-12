@@ -57,7 +57,7 @@ class CurrentTaskMakerDialog :
             buttonAddNotification.visibility = View.GONE
             LockedProductFragment.open(
                 MainActivity.core!!.productsLogic.getFeature(FeaturesStorage.NOTIFICATIONS_ID),
-                rvContainer
+                rvContainer,
             ) { product ->
                 if (isUnlocked(product)) {
                     buttonAddNotification.visibility = View.VISIBLE
@@ -85,8 +85,8 @@ class CurrentTaskMakerDialog :
         for (id in model!!.notificationIds!!) {
             MainActivity.core!!.notificationsLogic.delete(
                 MainActivity.core!!.notificationsLogic.findById(
-                    id
-                )
+                    id,
+                ),
             )
         }
         model!!.notificationIds = ArrayList()
@@ -95,7 +95,7 @@ class CurrentTaskMakerDialog :
             notification.content = model!!.content
 
             if (notification.title.isNullOrEmpty() || notification.title == MainActivity.ui!!.getString(
-                    R.string.skill_none
+                    R.string.skill_none,
                 )
             ) {
                 notification.title = DEFAULT_TITLE
@@ -131,7 +131,7 @@ class CurrentTaskMakerDialog :
 
         fun open(
             task: CurrentTaskModel?,
-            onDoneListener: OnDoneListener<CurrentTaskModel>
+            onDoneListener: OnDoneListener<CurrentTaskModel>,
         ): CurrentTaskMakerDialog {
             val maker = CurrentTaskMakerDialog()
             maker.setModeEdit()

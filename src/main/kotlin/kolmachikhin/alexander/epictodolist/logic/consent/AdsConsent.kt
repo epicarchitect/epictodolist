@@ -15,8 +15,11 @@ class AdsConsent(application: Application) {
 
     fun setPersonalizedAdsEnabled(enabled: Boolean) {
         prefs.edit(commit = true) {
-            if (enabled) putLong(CONSENT_TIME, System.currentTimeMillis())
-            else remove(CONSENT_TIME)
+            if (enabled) {
+                putLong(CONSENT_TIME, System.currentTimeMillis())
+            } else {
+                remove(CONSENT_TIME)
+            }
         }
     }
 

@@ -7,12 +7,13 @@ object ColorHairStorage {
     val list: ArrayList<Int>
         get() {
             val l = ArrayList<Int>()
-            for (i in 0 until size()) l.add(ColorHairStorage[i])
+            for (i in 0 until SIZE) l.add(ColorHairStorage[i])
             return l
         }
 
-    fun size() = 14
+    const val SIZE = 14
 
+    @Suppress("CyclomaticComplexMethod")
     operator fun get(id: Int) = when (id) {
         0 -> R.color.colorHair0
         1 -> R.color.colorHair1

@@ -6,7 +6,6 @@ import android.widget.AdapterView
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Spinner
-import androidx.appcompat.R as AppCompatR
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.Description
 import com.github.mikephil.charting.data.Entry
@@ -22,6 +21,7 @@ import kolmachikhin.alexander.epictodolist.ui.spinner.CommonSpinnerItem
 import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 import kolmachikhin.alexander.epictodolist.util.time.TimeMaster.Companion.calculateDaysInMonth
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
+import androidx.appcompat.R as AppCompatR
 
 class ProgressGraphFragment(container: ViewGroup) :
     UIFragment(R.layout.progress_graph_fragment, container) {
@@ -49,7 +49,7 @@ class ProgressGraphFragment(container: ViewGroup) :
             years[spinnerYear1.selectedItemPosition],
             spinnerDay2.selectedItemPosition + 1,
             spinnerMonth2.selectedItemPosition,
-            years[spinnerYear2.selectedItemPosition]
+            years[spinnerYear2.selectedItemPosition],
         )
 
     override fun findViews() {
@@ -80,7 +80,7 @@ class ProgressGraphFragment(container: ViewGroup) :
             currentYear,
             lastDayOfWeek,
             currentMonth,
-            currentYear
+            currentYear,
         )
         for (i in years.indices) {
             if (currentYear == years[i]) {
@@ -105,11 +105,11 @@ class ProgressGraphFragment(container: ViewGroup) :
         initSpinnerMonth2()
         initSpinnerDay1(
             spinnerMonth1.selectedItemPosition,
-            years[spinnerYear1.selectedItemPosition]
+            years[spinnerYear1.selectedItemPosition],
         )
         initSpinnerDay2(
             spinnerMonth2.selectedItemPosition,
-            years[spinnerYear2.selectedItemPosition]
+            years[spinnerYear2.selectedItemPosition],
         )
         setFirstValues()
         customIntervalLayoutHeight = MainActivity.ui!!.dp(210)
@@ -139,7 +139,10 @@ class ProgressGraphFragment(container: ViewGroup) :
         chart.setBorderColor(MainActivity.ui!!.getAttrColor(AppCompatR.attr.colorPrimaryDark))
     }
 
-    fun initSpinnerDay1(month: Int, year: Int) {
+    fun initSpinnerDay1(
+        month: Int,
+        year: Int,
+    ) {
         val list = ArrayList<CommonSpinnerItem>()
         for (i in 1..calculateDaysInMonth(month, year)) {
             list.add(CommonSpinnerItem(i.toString() + ""))
@@ -150,7 +153,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 selectedDay1 = position
             }
@@ -163,7 +166,10 @@ class ProgressGraphFragment(container: ViewGroup) :
         spinnerDay2.setSelection(selectedDay1)
     }
 
-    fun initSpinnerDay2(month: Int, year: Int) {
+    fun initSpinnerDay2(
+        month: Int,
+        year: Int,
+    ) {
         val list = ArrayList<CommonSpinnerItem>()
         for (i in 1..calculateDaysInMonth(month, year)) {
             list.add(CommonSpinnerItem(i.toString() + ""))
@@ -174,7 +180,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 selectedDay2 = position
             }
@@ -198,7 +204,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 initSpinnerDay1(position, years[spinnerYear1.selectedItemPosition])
             }
@@ -218,7 +224,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 initSpinnerDay2(position, years[spinnerYear2.selectedItemPosition])
             }
@@ -238,7 +244,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 initSpinnerDay1(spinnerMonth1.selectedItemPosition, years[position])
             }
@@ -258,7 +264,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 initSpinnerDay2(spinnerMonth2.selectedItemPosition, years[position])
             }
@@ -278,14 +284,14 @@ class ProgressGraphFragment(container: ViewGroup) :
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 if (position == 2) {
                     if (!isCustomShowed) {
                         Animations.slideView(
                             customIntervalLayout,
                             0,
-                            customIntervalLayoutHeight
+                            customIntervalLayoutHeight,
                         ) { listener!!.onSelectMode() }
                         isCustomShowed = true
                     }
@@ -309,7 +315,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                             currentYear,
                             timeMaster.daysInMonth,
                             currentMonth,
-                            currentYear
+                            currentYear,
                         )
                     } else {
                         Interval(
@@ -318,7 +324,7 @@ class ProgressGraphFragment(container: ViewGroup) :
                             currentYear,
                             lastDayOfWeek,
                             currentMonth,
-                            currentYear
+                            currentYear,
                         )
                     }
                     showProgressChart(interval)
@@ -335,7 +341,10 @@ class ProgressGraphFragment(container: ViewGroup) :
     }
 
     companion object {
-        fun open(viewGroup: ViewGroup, listener: OnSelectModeListener) {
+        fun open(
+            viewGroup: ViewGroup,
+            listener: OnSelectModeListener,
+        ) {
             val f = ProgressGraphFragment(viewGroup)
             f.listener = listener
             f.replace()

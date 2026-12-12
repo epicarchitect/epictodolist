@@ -9,8 +9,8 @@ import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableT
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.logic.Observer
-import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 import kolmachikhin.alexander.epictodolist.util.alarm.setExactOrInexact
+import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 
 class RepeatableTasksLogic(core: Core) : Logic(core) {
 
@@ -108,8 +108,8 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
                     task.id,
                     Intent(context, RepeatableTasksScheduler::class.java)
                         .putExtra(RepeatableTasksScheduler.TASK_ID, task.id),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                ),
             )
         }
     }
@@ -119,7 +119,7 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
             context,
             task.id,
             Intent(context, RepeatableTasksScheduler::class.java),
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
         )?.let {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             alarmManager.cancel(it)

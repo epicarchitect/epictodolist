@@ -5,7 +5,10 @@ import kolmachikhin.alexander.epictodolist.logic.products.ProductType
 
 object ProductsStorage {
 
-    operator fun get(id: Int, type: Int) = when (type) {
+    operator fun get(
+        id: Int,
+        type: Int,
+    ) = when (type) {
         ProductType.COSTUME -> CostumesStorage[id]
         ProductType.WEAPON -> WeaponStorage.get(id)
         ProductType.THEME -> ThemeStorage.get(id)

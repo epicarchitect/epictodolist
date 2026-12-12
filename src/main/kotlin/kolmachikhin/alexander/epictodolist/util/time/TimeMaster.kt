@@ -108,13 +108,9 @@ class TimeMaster {
         val currentTimeInSeconds: Int
             get() = (System.currentTimeMillis() / 1000).toInt()
 
-        fun getMillisInMinute(millis: Long): Int {
-            return (millis / 1000 / 60).toInt()
-        }
+        fun getMillisInMinute(millis: Long): Int = (millis / 1000 / 60).toInt()
 
-        fun getMinuteInMillis(minutes: Int): Long {
-            return minutes.toLong() * 1000 * 60
-        }
+        fun getMinuteInMillis(minutes: Int): Long = minutes.toLong() * 1000 * 60
 
         val currentTimeInMillis: Long
             get() = System.currentTimeMillis()
@@ -132,7 +128,10 @@ class TimeMaster {
                 return calendar.timeInMillis
             }
 
-        fun calculateDaysInMonth(month: Int, year: Int): Int {
+        fun calculateDaysInMonth(
+            month: Int,
+            year: Int,
+        ): Int {
             val calendar = Calendar.getInstance()
             calendar.timeInMillis = System.currentTimeMillis()
             calendar[Calendar.MONTH] = month

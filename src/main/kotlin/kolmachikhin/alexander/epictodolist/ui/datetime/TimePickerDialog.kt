@@ -45,12 +45,19 @@ class TimePickerDialog : Dialog<Any?>(R.layout.time_picker_dialog) {
     }
 
     fun interface TimePickerListener {
-        fun onTimeSet(hour: Int, minute: Int)
+        fun onTimeSet(
+            hour: Int,
+            minute: Int,
+        )
     }
 
     companion object {
 
-        fun open(hour: Int, minute: Int, listener: TimePickerListener) {
+        fun open(
+            hour: Int,
+            minute: Int,
+            listener: TimePickerListener,
+        ) {
             val d = TimePickerDialog()
             d.hour = hour
             d.minute = minute

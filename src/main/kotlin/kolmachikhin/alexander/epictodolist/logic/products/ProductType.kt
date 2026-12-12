@@ -19,7 +19,5 @@ object ProductType {
         else -> ""
     }
 
-    private fun s(id: Int): String {
-        return MainActivity.ui!!.getString(id)
-    }
+    private fun s(id: Int): String = MainActivity.ui!!.getString(id)
 }

@@ -38,7 +38,7 @@ class SkillMakerDialog : MakerDialog<SkillModel>(R.layout.skill_maker_dialog) {
                 parent: AdapterView<*>?,
                 view: View,
                 position: Int,
-                id: Long
+                id: Long,
             ) {
                 model!!.attribute = spinnerAttributes.selectedItemPosition
                 icon.setBackgroundResource(getFrame(model!!.attribute))
@@ -77,26 +77,26 @@ class SkillMakerDialog : MakerDialog<SkillModel>(R.layout.skill_maker_dialog) {
         list.add(
             CommonSpinnerItem(
                 MainActivity.ui!!.getString(R.string.strength),
-                R.drawable.ic_strength
-            )
+                R.drawable.ic_strength,
+            ),
         )
         list.add(
             CommonSpinnerItem(
                 MainActivity.ui!!.getString(R.string.intellect),
-                R.drawable.ic_intellect
-            )
+                R.drawable.ic_intellect,
+            ),
         )
         list.add(
             CommonSpinnerItem(
                 MainActivity.ui!!.getString(R.string.creation),
-                R.drawable.ic_creation
-            )
+                R.drawable.ic_creation,
+            ),
         )
         list.add(
             CommonSpinnerItem(
                 MainActivity.ui!!.getString(R.string.health),
-                R.drawable.ic_health
-            )
+                R.drawable.ic_health,
+            ),
         )
         spinnerAttributes.adapter = CommonSpinnerAdapter(context, list)
     }
@@ -116,7 +116,10 @@ class SkillMakerDialog : MakerDialog<SkillModel>(R.layout.skill_maker_dialog) {
             CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.SKILL_MAKER)
         }
 
-        fun open(skill: SkillModel?, onDoneListener: OnDoneListener<SkillModel>) {
+        fun open(
+            skill: SkillModel?,
+            onDoneListener: OnDoneListener<SkillModel>,
+        ) {
             val maker = SkillMakerDialog()
             maker.setModeEdit()
             maker.onDoneListener = onDoneListener

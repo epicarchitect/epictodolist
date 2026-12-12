@@ -1,6 +1,7 @@
 package kolmachikhin.alexander.epictodolist.logic.products
 
 import kolmachikhin.alexander.epictodolist.R
+import kolmachikhin.alexander.epictodolist.database.hero.HeroModel
 import kolmachikhin.alexander.epictodolist.database.products.ProductModel
 import kolmachikhin.alexander.epictodolist.database.products.ProductModel.Companion.isUnlocked
 import kolmachikhin.alexander.epictodolist.database.products.ProductsRepository
@@ -103,44 +104,59 @@ class ProductsLogic(core: Core) : Logic(core) {
 
         val hero = core.heroLogic.hero
         return when {
-            hero.coins >= product.price.coins -> {
-                if (hero.crystals >= product.price.crystals) {
-                    hero.coins -= product.price.coins
-                    hero.crystals -= product.price.crystals
-                    core.heroLogic.update(hero)
-                    product.countParts++
-                    update(product)
-                    if (isUnlocked(product)) {
-                        MessageFragment.show(getString(R.string.unlocked))
-                        observer.notify(UNLOCK, product)
-                    } else {
-                        MessageFragment.show(getString(R.string.part_unlocked))
-                        observer.notify(UNLOCK_PART, product)
-                    }
-                    true
-                } else {
-                    if (ui!!.rewardedVideoMaster.adStatus.value == RewardedVideoMaster.AdStatus.READY) {
-                        RewardedVideoConsentDialog.open(
-                            getString(R.string.watch_a_video_for_5_crystals)
-                        ) {
-                            core.adLogic.showRewardedVideoAdForCrystals()
-                        }
-                    }
-                    MessageFragment.show(getString(R.string.not_enough_crystals))
-                    false
-                }
+            hero.coins < product.price.coins -> {
+                showCoinsRewardedVideoIfReady()
+                MessageFragment.show(getString(R.string.not_enough_coins))
+                false
+            }
+
+            hero.crystals < product.price.crystals -> {
+                showCrystalsRewardedVideoIfReady()
+                MessageFragment.show(getString(R.string.not_enough_crystals))
+                false
             }
 
             else -> {
-                if (ui!!.rewardedVideoMaster.adStatus.value == RewardedVideoMaster.AdStatus.READY) {
-                    RewardedVideoConsentDialog.open(
-                        getString(R.string.watch_video_for_100_coins)
-                    ) {
-                        core.adLogic.showRewardedVideoAdForCoins()
-                    }
-                }
-                MessageFragment.show(getString(R.string.not_enough_coins))
-                false
+                unlockProduct(product, hero)
+                true
+            }
+        }
+    }
+
+    private fun unlockProduct(
+        product: ProductModel,
+        hero: HeroModel,
+    ) {
+        hero.coins -= product.price.coins
+        hero.crystals -= product.price.crystals
+        core.heroLogic.update(hero)
+        product.countParts++
+        update(product)
+        if (isUnlocked(product)) {
+            MessageFragment.show(getString(R.string.unlocked))
+            observer.notify(UNLOCK, product)
+        } else {
+            MessageFragment.show(getString(R.string.part_unlocked))
+            observer.notify(UNLOCK_PART, product)
+        }
+    }
+
+    private fun showCoinsRewardedVideoIfReady() {
+        if (ui!!.rewardedVideoMaster.adStatus.value == RewardedVideoMaster.AdStatus.READY) {
+            RewardedVideoConsentDialog.open(
+                getString(R.string.watch_video_for_100_coins),
+            ) {
+                core.adLogic.showRewardedVideoAdForCoins()
+            }
+        }
+    }
+
+    private fun showCrystalsRewardedVideoIfReady() {
+        if (ui!!.rewardedVideoMaster.adStatus.value == RewardedVideoMaster.AdStatus.READY) {
+            RewardedVideoConsentDialog.open(
+                getString(R.string.watch_a_video_for_5_crystals),
+            ) {
+                core.adLogic.showRewardedVideoAdForCrystals()
             }
         }
     }
@@ -212,7 +228,10 @@ class ProductsLogic(core: Core) : Logic(core) {
 
     fun getLocation(id: Int) = findProduct(id, ProductType.LOCATION)
 
-    private fun findProduct(id: Int, type: Int): ProductModel {
+    private fun findProduct(
+        id: Int,
+        type: Int,
+    ): ProductModel {
         var product = ProductModel()
         for (p in products) {
             if (id == p.id && p.type == type) {

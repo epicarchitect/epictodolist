@@ -89,14 +89,21 @@ class NotificationMaker(container: ViewGroup) :
         setChecked(false)
     }
 
-    private fun setCalendarTime(hour: Int, minute: Int) {
+    private fun setCalendarTime(
+        hour: Int,
+        minute: Int,
+    ) {
         timeMaster.hour = hour
         timeMaster.minute = minute
         timeMaster.second = 0
         setTvTime()
     }
 
-    private fun setCalendarDate(day: Int, month: Int, year: Int) {
+    private fun setCalendarDate(
+        day: Int,
+        month: Int,
+        year: Int,
+    ) {
         timeMaster.day = day
         timeMaster.month = month
         timeMaster.year = year

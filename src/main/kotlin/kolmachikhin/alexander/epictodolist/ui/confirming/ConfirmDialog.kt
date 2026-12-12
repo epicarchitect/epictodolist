@@ -47,7 +47,10 @@ class ConfirmDialog : Dialog<Any?>(R.layout.confidence_check_dialog) {
             open(MainActivity.ui!!.getString(R.string.are_you_sure_you_want_to_do_this), listener)
         }
 
-        fun open(message: String?, listener: Listener?) {
+        fun open(
+            message: String?,
+            listener: Listener?,
+        ) {
             val dialog = ConfirmDialog()
             dialog.listener = listener
             dialog.message = message

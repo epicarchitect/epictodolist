@@ -52,6 +52,25 @@ class InventoryFragment(container: ViewGroup) : UIFragment(R.layout.inventory_fr
         CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.INVENTORY_NAV)
         heroBody = HeroBodyFragment(heroBodyContainer)
         heroBody.add()
+        setupSlotListeners()
+        val params = heroFrame.layoutParams
+        params.height = HeroBodyFragment.needHeight
+        heroFrame.layoutParams = params
+        showHero()
+        setContainerPet()
+        setContainerTheme()
+        setContainerCostume()
+        setContainerLocations()
+        setRvCostumes()
+        setRvWeapons()
+        setRvThemes()
+        setRvLocations()
+        setRvFeatures()
+        setNavigation()
+        navigation.select(ProductType.FEATURE)
+    }
+
+    private fun setupSlotListeners() {
         set(containerWeapon) {
             if (isVoid(weapon)) {
                 MessageFragment.show(MainActivity.ui!!.getString(R.string.empty))
@@ -94,21 +113,6 @@ class InventoryFragment(container: ViewGroup) : UIFragment(R.layout.inventory_fr
             }
         }
         set(containerTheme) { open(theme, ProductDialog.FROM_ACTIVE) }
-        val params = heroFrame.layoutParams
-        params.height = HeroBodyFragment.needHeight
-        heroFrame.layoutParams = params
-        showHero()
-        setContainerPet()
-        setContainerTheme()
-        setContainerCostume()
-        setContainerLocations()
-        setRvCostumes()
-        setRvWeapons()
-        setRvThemes()
-        setRvLocations()
-        setRvFeatures()
-        setNavigation()
-        navigation.select(ProductType.FEATURE)
     }
 
     private fun setNavigation() {
@@ -116,23 +120,23 @@ class InventoryFragment(container: ViewGroup) : UIFragment(R.layout.inventory_fr
         navigation.replace()
         navigation.addButton(
             ProductType.FEATURE,
-            MainActivity.ui!!.getString(R.string.features)
+            MainActivity.ui!!.getString(R.string.features),
         ) { setRvFeatures() }
         navigation.addButton(
             ProductType.THEME,
-            MainActivity.ui!!.getString(R.string.themes)
+            MainActivity.ui!!.getString(R.string.themes),
         ) { setRvThemes() }
         navigation.addButton(
             ProductType.COSTUME,
-            MainActivity.ui!!.getString(R.string.costumes)
+            MainActivity.ui!!.getString(R.string.costumes),
         ) { setRvCostumes() }
         navigation.addButton(
             ProductType.WEAPON,
-            MainActivity.ui!!.getString(R.string.weapons)
+            MainActivity.ui!!.getString(R.string.weapons),
         ) { setRvWeapons() }
         navigation.addButton(
             ProductType.LOCATION,
-            MainActivity.ui!!.getString(R.string.locations)
+            MainActivity.ui!!.getString(R.string.locations),
         ) { setRvLocations() }
     }
 

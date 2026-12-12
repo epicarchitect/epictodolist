@@ -63,7 +63,10 @@ class BillingLogic(core: Core) : Logic(core) {
 
     override fun attachRef() {}
 
-    fun buySupportCreator(onPurchaseListener: OnPurchaseListener?, withoutGift: Boolean) {
+    fun buySupportCreator(
+        onPurchaseListener: OnPurchaseListener?,
+        withoutGift: Boolean,
+    ) {
 //        buyWithoutGift = withoutGift
 //        this.onPurchaseListener = onPurchaseListener
 //        Core.log("BillingLogic::buySupportCreator")

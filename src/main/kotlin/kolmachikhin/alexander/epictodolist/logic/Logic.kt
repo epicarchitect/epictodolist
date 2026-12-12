@@ -21,14 +21,15 @@ abstract class Logic(protected var core: Core) {
 
     abstract fun postInit()
 
-    fun <T : Model?> findModel(list: ArrayList<T>, id: Int): T? {
+    fun <T : Model?> findModel(
+        list: ArrayList<T>,
+        id: Int,
+    ): T? {
         for (m in list) if (m!!.id == id) return m
         return null
     }
 
-    fun getString(res: Int): String {
-        return context.getString(res)
-    }
+    fun getString(res: Int): String = context.getString(res)
 
     abstract fun attachRef()
 
@@ -42,7 +43,10 @@ abstract class Logic(protected var core: Core) {
 
     companion object {
 
-        fun <T : Model> sort(list: ArrayList<T>, reverse: Boolean) {
+        fun <T : Model> sort(
+            list: ArrayList<T>,
+            reverse: Boolean,
+        ) {
             if (reverse) {
                 list.sortByDescending { it.id }
             } else {

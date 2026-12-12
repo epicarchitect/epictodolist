@@ -45,7 +45,7 @@ class ChallengesFragment(container: ViewGroup) :
             buttonCreate.visibility = View.GONE
             open(
                 MainActivity.core!!.productsLogic.getFeature(FeaturesStorage.CHALLENGES_ID),
-                unlockContainer
+                unlockContainer,
             ) {
                 if (MainActivity.core!!.productsLogic.isChallengesUnlocked) {
                     setChallenges()

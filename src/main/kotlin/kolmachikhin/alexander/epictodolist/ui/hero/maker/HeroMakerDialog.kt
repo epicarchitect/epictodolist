@@ -16,9 +16,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kolmachikhin.alexander.epictodolist.App
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.hero.HeroModel
-import kolmachikhin.alexander.epictodolist.App
 import kolmachikhin.alexander.epictodolist.logic.Core.Companion.with
 import kolmachikhin.alexander.epictodolist.storage.creator.learning.LearnMessageStorage
 import kolmachikhin.alexander.epictodolist.storage.hero.BeardStorage
@@ -90,6 +90,23 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
 
     override fun start() {
         super.start()
+        setupInitialViews()
+        if (modeCreate) {
+            setupCreateMode()
+        } else {
+            setupEditMode()
+        }
+        inputName.setText(model!!.name)
+        setNavigation()
+        navigation.select(HeroPartsRVA.HAIR)
+        setGender(model!!.gender)
+        updateHeaddressIcon()
+        if (modeCreate) {
+            setupInsets()
+        }
+    }
+
+    private fun setupInitialViews() {
         heroBody = HeroBodyFragment(heroBodyContainer)
         heroBody.replace()
         val params = heroFrame.layoutParams
@@ -100,59 +117,60 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
         set(gender0) { setGender(0) }
         set(gender1) { setGender(1) }
         rvParts.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-        if (modeCreate) {
-            topBarEdit.visibility = View.GONE
-            topBarCreate.visibility = View.VISIBLE
-            tvTitle?.text = MainActivity.ui!!.getString(R.string.hero_creating)
-            buttonHeaddress.visibility = View.GONE
-            CreatorLearnDialog.open(LearnMessageStorage.HERO_MAKER_CREATE)
-            setupAnalyticsConsent()
-            set(buttonDone) {
-                CreatorLearnDialog.open(LearnMessageStorage.AFTER_CREATE_HERO) {
-                    buttonDone.isEnabled = false
-                    buttonDone.isClickable = false
-                    App.analytics.setAnalyticsEnabled(checkAnalyticsConsent.isChecked)
-                    val hero = done()
-                    if (onDoneListener != null) onDoneListener!!.onDone(hero)
-                    closeDialog()
-                }
+    }
+
+    private fun setupCreateMode() {
+        topBarEdit.visibility = View.GONE
+        topBarCreate.visibility = View.VISIBLE
+        tvTitle?.text = MainActivity.ui!!.getString(R.string.hero_creating)
+        buttonHeaddress.visibility = View.GONE
+        CreatorLearnDialog.open(LearnMessageStorage.HERO_MAKER_CREATE)
+        setupAnalyticsConsent()
+        set(buttonDone) {
+            CreatorLearnDialog.open(LearnMessageStorage.AFTER_CREATE_HERO) {
+                buttonDone.isEnabled = false
+                buttonDone.isClickable = false
+                App.analytics.setAnalyticsEnabled(checkAnalyticsConsent.isChecked)
+                val hero = done()
+                if (onDoneListener != null) onDoneListener!!.onDone(hero)
+                closeDialog()
             }
-        } else {
-            set(buttonDone) {
-                HeroEditPaymentDialog.open(model!!) {
-                    buttonDone.isEnabled = false
-                    buttonDone.isClickable = false
-                    val hero = done()
-                    if (onDoneListener != null) onDoneListener!!.onDone(hero)
-                    closeDialog()
-                }
-            }
-            topBarEdit.visibility = View.VISIBLE
-            topBarCreate.visibility = View.GONE
-            CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.HERO_MAKER_EDIT)
         }
-        inputName.setText(model!!.name)
-        setNavigation()
-        navigation.select(HeroPartsRVA.HAIR)
-        setGender(model!!.gender)
+    }
+
+    private fun setupEditMode() {
+        set(buttonDone) {
+            HeroEditPaymentDialog.open(model!!) {
+                buttonDone.isEnabled = false
+                buttonDone.isClickable = false
+                val hero = done()
+                if (onDoneListener != null) onDoneListener!!.onDone(hero)
+                closeDialog()
+            }
+        }
+        topBarEdit.visibility = View.VISIBLE
+        topBarCreate.visibility = View.GONE
+        CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.HERO_MAKER_EDIT)
+    }
+
+    private fun updateHeaddressIcon() {
         if (MainActivity.core!!.settingsLogic.getSettings().showHeaddress) {
             buttonHeaddress.setImageResource(R.drawable.ic_headdress_hide)
         } else {
             buttonHeaddress.setImageResource(R.drawable.ic_headdress_show)
         }
+    }
 
-        if (modeCreate) {
-            ViewCompat.requestApplyInsets(view) // kostil
-
-            ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
-                val statusInsets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars())
-                val navigationInsets = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars())
-                v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                    topMargin = statusInsets.top
-                    bottomMargin = navigationInsets.bottom
-                }
-                WindowInsetsCompat.CONSUMED
+    private fun setupInsets() {
+        ViewCompat.requestApplyInsets(view) // kostil
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
+            val statusInsets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars())
+            val navigationInsets = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = statusInsets.top
+                bottomMargin = navigationInsets.bottom
             }
+            WindowInsetsCompat.CONSUMED
         }
     }
 
@@ -179,35 +197,35 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
         navigation.replace()
         navigation.addButton(
             HeroPartsRVA.HAIR,
-            MainActivity.ui!!.getString(R.string.hair)
+            MainActivity.ui!!.getString(R.string.hair),
         ) { setRvHair() }
         navigation.addButton(
             HeroPartsRVA.BEARD,
-            MainActivity.ui!!.getString(R.string.beard)
+            MainActivity.ui!!.getString(R.string.beard),
         ) { setRvBeard() }
         navigation.addButton(
             HeroPartsRVA.EYES,
-            MainActivity.ui!!.getString(R.string.eyes)
+            MainActivity.ui!!.getString(R.string.eyes),
         ) { setRvEyes() }
         navigation.addButton(
             HeroPartsRVA.EARS,
-            MainActivity.ui!!.getString(R.string.ears)
+            MainActivity.ui!!.getString(R.string.ears),
         ) { setRvEars() }
         navigation.addButton(
             HeroPartsRVA.BROWS,
-            MainActivity.ui!!.getString(R.string.brows)
+            MainActivity.ui!!.getString(R.string.brows),
         ) { setRvBrows() }
         navigation.addButton(
             HeroPartsRVA.EXTRAS,
-            MainActivity.ui!!.getString(R.string.extras)
+            MainActivity.ui!!.getString(R.string.extras),
         ) { setRvExtras() }
         navigation.addButton(
             HeroPartsRVA.COLOR_HAIR,
-            MainActivity.ui!!.getString(R.string.hair_color)
+            MainActivity.ui!!.getString(R.string.hair_color),
         ) { setRvColorHair() }
         navigation.addButton(
             HeroPartsRVA.COLOR_BODY,
-            MainActivity.ui!!.getString(R.string.body_color)
+            MainActivity.ui!!.getString(R.string.body_color),
         ) { setRvColorBody() }
     }
 
@@ -229,7 +247,10 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
         }
     }
 
-    private fun setParts(partsId: Int, listener: HeroPartsRVA.Listener) {
+    private fun setParts(
+        partsId: Int,
+        listener: HeroPartsRVA.Listener,
+    ) {
         val rva = HeroPartsRVA(model!!, partsId) { position ->
             listener.onClick(position)
             heroBody.setParts(model!!)
@@ -283,7 +304,7 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
             MainActivity.core!!.heroLogic.update(model!!)
         } else {
             MainActivity.core!!.heroLogic.create(
-                model!!
+                model!!,
             )
         }
     }
@@ -316,14 +337,14 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
 
     private fun setByRandom() {
         val r = Random(System.currentTimeMillis())
-        model!!.hair = r.nextInt(HairStorage.size())
-        model!!.beard = r.nextInt(BeardStorage.size())
-        model!!.eyes = r.nextInt(EyesStorage.size())
-        model!!.ears = r.nextInt(EarsStorage.size())
-        model!!.brows = r.nextInt(BrowsStorage.size())
-        model!!.extras = r.nextInt(ExtrasStorage.size())
-        model!!.colorHair = r.nextInt(ColorHairStorage.size())
-        model!!.colorBody = r.nextInt(ColorBodyStorage.size())
+        model!!.hair = r.nextInt(HairStorage.SIZE)
+        model!!.beard = r.nextInt(BeardStorage.SIZE)
+        model!!.eyes = r.nextInt(EyesStorage.SIZE)
+        model!!.ears = r.nextInt(EarsStorage.SIZE)
+        model!!.brows = r.nextInt(BrowsStorage.SIZE)
+        model!!.extras = r.nextInt(ExtrasStorage.SIZE)
+        model!!.colorHair = r.nextInt(ColorHairStorage.SIZE)
+        model!!.colorBody = r.nextInt(ColorBodyStorage.SIZE)
         heroBody.setParts(model!!)
         reloadParts()
     }
@@ -332,7 +353,10 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
         const val START_COINS = 100
         const val START_CRYSTALS = 20
 
-        fun open(container: ViewGroup, onDoneListener: OnDoneListener<HeroModel>? = null) {
+        fun open(
+            container: ViewGroup,
+            onDoneListener: OnDoneListener<HeroModel>? = null,
+        ) {
             val maker = HeroMakerDialog(container)
             if (with(container.context).heroLogic.isHeroCreated) {
                 maker.setModeEdit()

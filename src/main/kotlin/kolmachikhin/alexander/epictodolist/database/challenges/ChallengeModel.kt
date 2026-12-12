@@ -29,7 +29,7 @@ class ChallengeModel : Model {
         currentDay: Int,
         needDays: Int,
         countFails: Int,
-        countCompletes: Int
+        countCompletes: Int,
     ) : super(id) {
         this.title = title
         this.tasks = tasks

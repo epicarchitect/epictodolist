@@ -32,7 +32,7 @@ open class TaskMakerDialog<M : TaskModel>(layoutRes: Int) : MakerDialog<M>(layou
         MainActivity.ui!!.getString(R.string.skill_none),
         -1,
         -1,
-        0
+        0,
     )
 
     override fun findViews() {
@@ -46,7 +46,12 @@ open class TaskMakerDialog<M : TaskModel>(layoutRes: Int) : MakerDialog<M>(layou
     override fun start() {
         super.start()
         spinnerSkill.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(adapterView: AdapterView<*>?, view: View, i: Int, l: Long) {
+            override fun onItemSelected(
+                adapterView: AdapterView<*>?,
+                view: View,
+                i: Int,
+                l: Long,
+            ) {
                 setSkill(spinnerSkill.selectedItemPosition)
                 MainActivity.ui!!.hideKeyboard()
             }
@@ -54,7 +59,12 @@ open class TaskMakerDialog<M : TaskModel>(layoutRes: Int) : MakerDialog<M>(layou
             override fun onNothingSelected(adapterView: AdapterView<*>?) {}
         }
         spinnerDifficulty.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(adapterView: AdapterView<*>?, view: View, i: Int, l: Long) {
+            override fun onItemSelected(
+                adapterView: AdapterView<*>?,
+                view: View,
+                i: Int,
+                l: Long,
+            ) {
                 MainActivity.ui!!.hideKeyboard()
             }
 

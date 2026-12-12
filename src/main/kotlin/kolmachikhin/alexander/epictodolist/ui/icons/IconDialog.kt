@@ -29,7 +29,7 @@ class IconDialog : Dialog<Any?>(R.layout.icons_dialog) {
     private fun buildLinearLayout(): LinearLayout {
         val params: ViewGroup.LayoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.WRAP_CONTENT,
         )
         val layout = LinearLayout(context)
         layout.orientation = LinearLayout.HORIZONTAL
@@ -52,13 +52,16 @@ class IconDialog : Dialog<Any?>(R.layout.icons_dialog) {
         iconsLayout!!.addView(row)
     }
 
-    private fun buildIcon(id: Int, iconRes: Int): ImageView {
+    private fun buildIcon(
+        id: Int,
+        iconRes: Int,
+    ): ImageView {
         val params = LinearLayout.LayoutParams(MainActivity.ui!!.dp(36), MainActivity.ui!!.dp(36))
         params.setMargins(
             MainActivity.ui!!.dp(4),
             MainActivity.ui!!.dp(4),
             MainActivity.ui!!.dp(4),
-            MainActivity.ui!!.dp(4)
+            MainActivity.ui!!.dp(4),
         )
         val ic = ImageView(context)
         ic.id = id
@@ -67,7 +70,7 @@ class IconDialog : Dialog<Any?>(R.layout.icons_dialog) {
             MainActivity.ui!!.dp(4),
             MainActivity.ui!!.dp(4),
             MainActivity.ui!!.dp(4),
-            MainActivity.ui!!.dp(4)
+            MainActivity.ui!!.dp(4),
         )
         ic.layoutParams = params
         set(ic) {

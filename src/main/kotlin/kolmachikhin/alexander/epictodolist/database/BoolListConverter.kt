@@ -7,9 +7,7 @@ import com.google.gson.reflect.TypeToken
 class BoolListConverter {
 
     @TypeConverter
-    fun toJson(list: ArrayList<Boolean>): String {
-        return Gson().toJson(list)
-    }
+    fun toJson(list: ArrayList<Boolean>): String = Gson().toJson(list)
 
     @TypeConverter
     fun fromList(json: String): ArrayList<Boolean> {

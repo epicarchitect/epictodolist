@@ -17,11 +17,11 @@ import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class NotificationsRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : RVFragment<NotificationModel, NotificationsRVFragment.ViewHolder>(
     R.layout.notification_item,
     RecyclerView.VERTICAL,
-    container
+    container,
 ) {
 
     init {
@@ -53,14 +53,21 @@ class NotificationsRVFragment(
             setTvTime()
         }
 
-        private fun setCalendarTime(hour: Int, minute: Int) {
+        private fun setCalendarTime(
+            hour: Int,
+            minute: Int,
+        ) {
             timeMaster.hour = hour
             timeMaster.minute = minute
             timeMaster.second = 0
             setTvTime()
         }
 
-        private fun setCalendarDate(day: Int, month: Int, year: Int) {
+        private fun setCalendarDate(
+            day: Int,
+            month: Int,
+            year: Int,
+        ) {
             timeMaster.day = day
             timeMaster.month = month
             timeMaster.year = year
@@ -76,12 +83,12 @@ class NotificationsRVFragment(
         private fun openTimeAndDateDialogs() {
             TimePickerDialog.open(
                 timeMaster.hour,
-                timeMaster.minute
+                timeMaster.minute,
             ) { hour: Int, minute: Int ->
                 DatePickerDialog.open(
                     timeMaster.day,
                     timeMaster.month,
-                    timeMaster.year
+                    timeMaster.year,
                 ) { day: Int, month: Int, year: Int -> setCalendarDate(day, month, year) }
                 setCalendarTime(hour, minute)
             }

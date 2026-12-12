@@ -74,7 +74,11 @@ class LegacyStateMigration private constructor(context: Context) {
         preferences.edit { putBoolean(KEY_DONE, true) }
     }
 
-    private fun <M> readLegacy(name: String, key: String, clazz: Class<M>): M? = try {
+    private fun <M> readLegacy(
+        name: String,
+        key: String,
+        clazz: Class<M>,
+    ): M? = try {
         val json = legacyPreferences(name).getString(key, "")
         if (json.isNullOrEmpty()) {
             null
@@ -85,9 +89,8 @@ class LegacyStateMigration private constructor(context: Context) {
         null
     }
 
-    private fun legacyPreferences(name: String): SharedPreferences {
-        return appContext.getSharedPreferences(name, Context.MODE_PRIVATE)
-    }
+    private fun legacyPreferences(name: String): SharedPreferences =
+        appContext.getSharedPreferences(name, Context.MODE_PRIVATE)
 
     companion object {
         private const val PREFS_NAME = "LegacyStateMigration"

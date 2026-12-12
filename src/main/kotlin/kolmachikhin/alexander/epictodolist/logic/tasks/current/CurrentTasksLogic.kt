@@ -56,7 +56,10 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
 
     fun create(task: RepeatableTaskModel) = create(CurrentTaskModel(task), true)
 
-    fun create(task: CurrentTaskModel, newId: Boolean = true): CurrentTaskModel {
+    fun create(
+        task: CurrentTaskModel,
+        newId: Boolean = true,
+    ): CurrentTaskModel {
         if (newId) task.id = core.statusLogic.nextId
         tasks.add(0, task)
         repository.save(task)

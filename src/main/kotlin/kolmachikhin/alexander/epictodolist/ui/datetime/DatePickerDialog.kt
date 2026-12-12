@@ -38,7 +38,11 @@ class DatePickerDialog : Dialog<Any?>(R.layout.date_picker_dialog) {
     }
 
     fun interface DatePickerListener {
-        fun onDateSet(day: Int, month: Int, year: Int)
+        fun onDateSet(
+            day: Int,
+            month: Int,
+            year: Int,
+        )
     }
 
     companion object {
@@ -47,7 +51,12 @@ class DatePickerDialog : Dialog<Any?>(R.layout.date_picker_dialog) {
             open(-1, -1, -1, listener)
         }
 
-        fun open(day: Int, month: Int, year: Int, listener: DatePickerListener) {
+        fun open(
+            day: Int,
+            month: Int,
+            year: Int,
+            listener: DatePickerListener,
+        ) {
             val d = DatePickerDialog()
             d.day = day
             d.month = month

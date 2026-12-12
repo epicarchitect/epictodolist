@@ -12,11 +12,11 @@ import kolmachikhin.alexander.epictodolist.ui.recyclerview.RVViewHolder
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class QuestionsRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : RVFragment<AskMessage, QuestionsRVFragment.ViewHolder>(
     R.layout.question_item,
     RecyclerView.VERTICAL,
-    container
+    container,
 ) {
 
     var listener: Listener? = null

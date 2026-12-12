@@ -6,13 +6,17 @@ object ExtrasStorage {
 
     fun getList(gender: Int): ArrayList<Int> {
         val l = ArrayList<Int>()
-        for (i in 0 until size()) l.add(ExtrasStorage[gender, i])
+        for (i in 0 until SIZE) l.add(ExtrasStorage[gender, i])
         return l
     }
 
-    fun size() = 6
+    const val SIZE = 6
 
-    operator fun get(gender: Int, id: Int) = when (gender) {
+    @Suppress("CyclomaticComplexMethod")
+    operator fun get(
+        gender: Int,
+        id: Int,
+    ) = when (gender) {
         0 -> when (id) {
             0 -> R.drawable.ic_void
             1 -> R.drawable.man_extras_0

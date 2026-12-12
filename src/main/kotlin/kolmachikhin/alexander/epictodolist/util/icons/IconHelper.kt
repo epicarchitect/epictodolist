@@ -22,21 +22,21 @@ object IconHelper {
         R.drawable.icon_40, R.drawable.icon_41, R.drawable.icon_42, R.drawable.icon_43,
         R.drawable.icon_44, R.drawable.icon_45, R.drawable.icon_46, R.drawable.icon_47,
         R.drawable.icon_48, R.drawable.icon_49, R.drawable.icon_50, R.drawable.icon_51,
-        R.drawable.icon_52, R.drawable.icon_53, R.drawable.icon_54
+        R.drawable.icon_52, R.drawable.icon_53, R.drawable.icon_54,
     )
 
     private val FRAMES = intArrayOf(
         R.drawable.frame_strength,
         R.drawable.frame_intellect,
         R.drawable.frame_creation,
-        R.drawable.frame_health
+        R.drawable.frame_health,
     )
 
     private val ICON_ATTRIBUTES = intArrayOf(
         R.drawable.ic_strength,
         R.drawable.ic_intellect,
         R.drawable.ic_creation,
-        R.drawable.ic_health
+        R.drawable.ic_health,
     )
 
     fun getFrame(i: Int) = if (i < 0) {

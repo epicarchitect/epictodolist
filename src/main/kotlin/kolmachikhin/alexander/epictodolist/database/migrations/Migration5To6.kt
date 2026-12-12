@@ -15,14 +15,14 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
                     `id` INTEGER NOT NULL,
                     PRIMARY KEY(`id`)
                 )
-            """.trimIndent()
+            """.trimIndent(),
         )
         db.execSQL(
             """
                 INSERT INTO `settings_new` (`id`, `showTitleNav`, `showNewTaskNotification`, `lang`, `showHeaddress`)
                 SELECT `id`, `showTitleNav`, `showNewTaskNotification`, `lang`, `showHeaddress`
                 FROM `settings`
-            """.trimIndent()
+            """.trimIndent(),
         )
         db.execSQL("DROP TABLE `settings`")
         db.execSQL("ALTER TABLE `settings_new` RENAME TO `settings`")

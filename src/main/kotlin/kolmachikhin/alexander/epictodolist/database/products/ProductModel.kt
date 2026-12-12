@@ -21,7 +21,7 @@ class ProductModel : IncompleteProductModel {
         type: Int,
         iconRes: Int,
         countParts: Int,
-        needCountParts: Int
+        needCountParts: Int,
     ) : super(id, type, countParts) {
         this.title = title
         price = Price(priceCoins, priceCrystals)
@@ -41,19 +41,18 @@ class ProductModel : IncompleteProductModel {
         p.type,
         p.iconRes,
         p.countParts,
-        p.needCountParts
+        p.needCountParts,
     )
 
     constructor()
 
     companion object {
 
-        fun isUnlocked(p: ProductModel): Boolean {
-            return p.countParts >= p.needCountParts
-        }
+        fun isUnlocked(p: ProductModel): Boolean = p.countParts >= p.needCountParts
 
-        fun getCountPartsPercent(count: Int, needCountParts: Int): Int {
-            return if (count == 0) 0 else count * 100 / needCountParts
-        }
+        fun getCountPartsPercent(
+            count: Int,
+            needCountParts: Int,
+        ): Int = if (count == 0) 0 else count * 100 / needCountParts
     }
 }

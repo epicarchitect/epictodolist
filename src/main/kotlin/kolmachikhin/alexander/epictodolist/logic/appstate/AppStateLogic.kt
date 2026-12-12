@@ -53,25 +53,25 @@ class AppStateLogic(core: Core) : Logic(core) {
     private val currentTasksOrderManager by lazy {
         ModelOrderManager<CurrentTaskModel>(
             context,
-            "CurrentTasksFragment"
+            "CurrentTasksFragment",
         )
     }
     private val repeatableTasksOrderManager by lazy {
         ModelOrderManager<RepeatableTaskModel>(
             context,
-            "RepeatableTasksFragment"
+            "RepeatableTasksFragment",
         )
     }
     private val challengesOrderManager by lazy {
         ModelOrderManager<ChallengeModel>(
             context,
-            "ChallengesFragment"
+            "ChallengesFragment",
         )
     }
     private val skillsOrderManager by lazy {
         ModelOrderManager<SkillModel>(
             context,
-            "SkillsFragment"
+            "SkillsFragment",
         )
     }
 
@@ -121,7 +121,7 @@ class AppStateLogic(core: Core) : Logic(core) {
             currentTasksOrderManager.savedOrderIdList,
             repeatableTasksOrderManager.savedOrderIdList,
             challengesOrderManager.savedOrderIdList,
-            skillsOrderManager.savedOrderIdList
+            skillsOrderManager.savedOrderIdList,
         )
 
     override fun postInit() {}
@@ -165,7 +165,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         JsonUtils.intListFromJsonArray(json["currentTasksOrder"].asJsonArray),
         JsonUtils.intListFromJsonArray(json["repeatableTasksOrder"].asJsonArray),
         JsonUtils.intListFromJsonArray(json["challengesOrder"].asJsonArray),
-        JsonUtils.intListFromJsonArray(json["skillsOrder"].asJsonArray)
+        JsonUtils.intListFromJsonArray(json["skillsOrder"].asJsonArray),
     )
 
     private fun achievementsToJson(models: List<IncompleteAchievementModel>?): JsonArray {
@@ -303,7 +303,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["wastedCoins"].asInt,
         json["earnedCrystals"].asInt,
         json["wastedCrystals"].asInt,
-        json["timeInApp"].asLong
+        json["timeInApp"].asLong,
     )
 
     private fun skillToJson(model: SkillModel?): JsonObject {
@@ -321,7 +321,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["title"].asString,
         json["attribute"].asInt,
         json["iconId"].asInt,
-        json["progress"].asInt
+        json["progress"].asInt,
     )
 
     private fun settingsToJson(model: SettingsModel?): JsonObject {
@@ -337,7 +337,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["showTitleNav"].asBoolean,
         json["showNewTaskNotification"].asBoolean,
         "-1",
-        json["showHeaddress"].asBoolean
+        json["showHeaddress"].asBoolean,
     )
 
     private fun productToJson(model: IncompleteProductModel?): JsonObject {
@@ -351,7 +351,7 @@ class AppStateLogic(core: Core) : Logic(core) {
     private fun productFromJson(json: JsonObject) = IncompleteProductModel(
         json["id"].asInt,
         json["type"].asInt,
-        json["countParts"].asInt
+        json["countParts"].asInt,
     )
 
     private fun notificationToJson(model: NotificationModel?): JsonObject {
@@ -367,7 +367,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["id"].asInt,
         json["title"].asString,
         json["content"].asString,
-        json["time"].asLong
+        json["time"].asLong,
     )
 
     private fun heroToJson(model: HeroModel?): JsonObject {
@@ -416,7 +416,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["brows"].asInt,
         json["hair"].asInt,
         json["colorBody"].asInt,
-        json["colorHair"].asInt
+        json["colorHair"].asInt,
     )
 
     private fun creatorToJson(model: CreatorModel?): JsonObject {
@@ -427,7 +427,7 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun creatorFromJson(json: JsonObject) = CreatorModel(
-        JsonUtils.boolListFromJsonArray(json["learnList"].asJsonArray)
+        JsonUtils.boolListFromJsonArray(json["learnList"].asJsonArray),
     )
 
     private fun achievementToJson(model: IncompleteAchievementModel?): JsonObject {
@@ -439,7 +439,7 @@ class AppStateLogic(core: Core) : Logic(core) {
 
     private fun achievementFromJson(json: JsonObject) = IncompleteAchievementModel(
         json["id"].asInt,
-        json["isAchieved"].asBoolean
+        json["isAchieved"].asBoolean,
     )
 
     private fun challengeToJson(model: ChallengeModel?): JsonObject {
@@ -465,7 +465,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["currentDay"].asInt,
         json["needDays"].asInt,
         json["countFails"].asInt,
-        json["countCompletes"].asInt
+        json["countCompletes"].asInt,
     )
 
     private fun challengeTaskToJson(model: ChallengeTaskModel?): JsonObject {
@@ -479,7 +479,7 @@ class AppStateLogic(core: Core) : Logic(core) {
     private fun challengeTaskFromJson(json: JsonObject) = ChallengeTaskModel(
         json["id"].asInt,
         currentTaskFromJson(json["currentTask"].asJsonObject),
-        json["isCompleted"].asBoolean
+        json["isCompleted"].asBoolean,
     )
 
     private fun repeatableTaskToJson(model: RepeatableTaskModel?): JsonObject {
@@ -498,7 +498,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["skillId"].asInt,
         JsonUtils.boolListFromJsonArray(json["copyDays"].asJsonArray),
         json["copyTime"].asLong,
-        json["notCreateIfExists"].asBoolean
+        json["notCreateIfExists"].asBoolean,
     )
 
     private fun completedTaskToJson(model: CompletedTaskModel?): JsonObject {
@@ -515,7 +515,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["difficulty"].asInt,
         json["skillId"].asInt,
         json["completionDate"].asLong,
-        json["isDeleted"].asBoolean
+        json["isDeleted"].asBoolean,
     )
 
     private fun currentTaskToJson(model: CurrentTaskModel?): JsonObject {
@@ -530,7 +530,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json["content"].asString,
         json["difficulty"].asInt,
         json["skillId"].asInt,
-        JsonUtils.intListFromJsonArray(json["notificationIds"].asJsonArray)
+        JsonUtils.intListFromJsonArray(json["notificationIds"].asJsonArray),
     )
 
     private fun taskToJson(model: TaskModel?): JsonObject {

@@ -10,16 +10,19 @@ object HairStorage {
     const val HAIR_2 = 3
     const val HAIR_3 = 4
     const val HAIR_4 = 5
+    const val SIZE = 6
 
     fun getList(gender: Int): ArrayList<Int> {
         val l = ArrayList<Int>()
-        for (i in 0 until size()) l.add(HairStorage[gender, i])
+        for (i in 0 until SIZE) l.add(HairStorage[gender, i])
         return l
     }
 
-    fun size() = 6
-
-    operator fun get(gender: Int, id: Int) = when (gender) {
+    @Suppress("CyclomaticComplexMethod")
+    operator fun get(
+        gender: Int,
+        id: Int,
+    ) = when (gender) {
         0 -> when (id) {
             WITHOUT_HAIR -> R.drawable.ic_void
             HAIR_0 -> R.drawable.man_hair_0

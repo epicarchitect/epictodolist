@@ -19,7 +19,7 @@ class RepeatableTaskModel : TaskModel {
         skillId: Int,
         copyDays: ArrayList<Boolean>,
         copyTime: Long,
-        notCreateIfExists: Boolean
+        notCreateIfExists: Boolean,
     ) : super(id, content, difficulty, skillId) {
         this.copyTime = copyTime
         this.copyDays = copyDays

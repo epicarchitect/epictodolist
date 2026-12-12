@@ -8,7 +8,10 @@ import kolmachikhin.alexander.epictodolist.logic.Core
 
 class ChallengeChecker : BroadcastReceiver() {
 
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
         Core.with(context) { core ->
             val challengeId = intent.getIntExtra(CHALLENGE_ID, -1)
             val challenge = core.challengesLogic.findById(challengeId)

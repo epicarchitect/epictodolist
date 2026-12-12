@@ -2,7 +2,7 @@ package kolmachikhin.alexander.epictodolist.ui.graphs.progress
 
 class Interval(
     val startDate: Date,
-    val endDate: Date
+    val endDate: Date,
 ) {
 
     constructor(
@@ -11,9 +11,9 @@ class Interval(
         startYear: Int,
         endDay: Int,
         endMonth: Int,
-        endYear: Int
+        endYear: Int,
     ) : this(
         Date(startDay, startMonth, startYear),
-        Date(endDay, endMonth, endYear)
+        Date(endDay, endMonth, endYear),
     )
 }

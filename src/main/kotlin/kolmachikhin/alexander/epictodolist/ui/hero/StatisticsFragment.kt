@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.view.ViewGroup
 import android.widget.TextView
 import kolmachikhin.alexander.epictodolist.R
-import kolmachikhin.alexander.epictodolist.storage.achievements.AchievementsStorage.size
+import kolmachikhin.alexander.epictodolist.storage.achievements.AchievementsStorage.SIZE
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import kolmachikhin.alexander.epictodolist.ui.UIFragment
 
@@ -34,9 +34,15 @@ class StatisticsFragment(container: ViewGroup) :
             ${MainActivity.ui!!.getString(R.string.used_coins)}: ${status.wastedCoins}
             ${MainActivity.ui!!.getString(R.string.earned_crystals)}: ${status.earnedCrystals}
             ${MainActivity.ui!!.getString(R.string.used_crystals)}: ${status.wastedCrystals}
-            ${MainActivity.ui!!.getString(R.string.count_completed_tasks)}: ${MainActivity.core!!.completedTasksLogic.completedTasks.size}
-            ${MainActivity.ui!!.getString(R.string.achievements_achieved)}: ${MainActivity.core!!.achievementsLogic.countAchievedAchievements}/${size()}
-            ${MainActivity.ui!!.getString(R.string.unlocked_items)}: ${MainActivity.core!!.productsLogic.countUnlockedProducts}/${MainActivity.core!!.productsLogic.countProducts}
+            ${MainActivity.ui!!.getString(
+            R.string.count_completed_tasks,
+        )}: ${MainActivity.core!!.completedTasksLogic.completedTasks.size}
+            ${MainActivity.ui!!.getString(
+            R.string.achievements_achieved,
+        )}: ${MainActivity.core!!.achievementsLogic.countAchievedAchievements}/$SIZE
+            ${MainActivity.ui!!.getString(
+            R.string.unlocked_items,
+        )}: ${MainActivity.core!!.productsLogic.countUnlockedProducts}/${MainActivity.core!!.productsLogic.countProducts}
             $timeUse
         """.trimIndent()
     }

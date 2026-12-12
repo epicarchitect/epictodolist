@@ -29,6 +29,6 @@ object RewardUtils {
     fun getReward(difficulty: Int) = Reward(
         coins = getCoins(difficulty),
         attributePoints = getAttributePoints(difficulty),
-        progress = getProgress(difficulty)
+        progress = getProgress(difficulty),
     )
 }

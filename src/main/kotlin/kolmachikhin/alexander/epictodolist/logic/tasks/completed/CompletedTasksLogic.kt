@@ -72,9 +72,7 @@ class CompletedTasksLogic(core: Core) : Logic(core) {
         return count
     }
 
-    fun create(task: CurrentTaskModel?): CompletedTaskModel {
-        return create(CompletedTaskModel(task!!))
-    }
+    fun create(task: CurrentTaskModel?): CompletedTaskModel = create(CompletedTaskModel(task!!))
 
     fun create(task: CompletedTaskModel): CompletedTaskModel {
         tasks.add(0, task)
@@ -110,78 +108,82 @@ class CompletedTasksLogic(core: Core) : Logic(core) {
         return count
     }
 
-    @Suppress("NestedBlockDepth")
     fun getEarnedProgressOnInterval(interval: Interval): ArrayList<Int> {
-        val list = ArrayList<Int>()
         val day1 = interval.startDate.day
         val day2 = interval.endDate.day
         val month1 = interval.startDate.month
         val month2 = interval.endDate.month
         val year1 = interval.startDate.year
         val year2 = interval.endDate.year
-        if (year1 == year2) {
+        return if (year1 == year2) {
             if (month1 == month2) {
-                // берем дни между day1 и day2 включая day2
-                for (d in day1..day2) {
-                    list.add(getEarnedProgressByDay(d, month1, year1))
-                }
+                ArrayList<Int>().also { appendDays(it, day1, day2, month1, year1) }
             } else {
-                // берем дни с day1 включая последний день в этом месяце этого года
-                for (d in day1..TimeMaster.calculateDaysInMonth(month1, year1)) {
-                    list.add(getEarnedProgressByDay(d, month1, year1))
-                }
-
-                // берем все дни между месяцами этого года
-                for (m in 0 until month2 - month1 - 1) {
-                    for (d in 1..TimeMaster.calculateDaysInMonth(m + month1, year1)) {
-                        list.add(getEarnedProgressByDay(d, m + month1, year1))
-                    }
-                }
-
-                // берем дни начиная с первого и заканчивая day2 в конечном месяце
-                for (d in 1..day2) {
-                    list.add(getEarnedProgressByDay(d, month2, year1))
-                }
+                earnedProgressOnSameYear(day1, day2, month1, month2, year1)
             }
         } else {
-            // берем дни с day1 включая последний день в этом месяце этого года
-            for (d in day1..TimeMaster.calculateDaysInMonth(month1, year1)) {
-                list.add(getEarnedProgressByDay(d, month1, year1))
-            }
-
-            // берем все дни между месяцами первого года
-            for (m in month1 + 1..11) {
-                for (d in 1..TimeMaster.calculateDaysInMonth(m, year1)) {
-                    list.add(getEarnedProgressByDay(d, m, year1))
-                }
-            }
-
-            // берем все дни между этими годами
-            for (y in 1 until year2 - year1) {
-                // берем все дни между месяцами обоих центральных годов
-                for (m in 0..11) {
-                    for (d in 1..TimeMaster.calculateDaysInMonth(m, y + year1)) {
-                        list.add(getEarnedProgressByDay(d, m, y + year1))
-                    }
-                }
-            }
-
-            // берем все дни между месяцами второго года
-            for (m in 0 until month2) {
-                for (d in 1..TimeMaster.calculateDaysInMonth(m, year2)) {
-                    list.add(getEarnedProgressByDay(d, m, year2))
-                }
-            }
-
-            // берем дни начиная с первого и заканчивая day2 в конечном месяце
-            for (d in 1..day2) {
-                list.add(getEarnedProgressByDay(d, month2, year2))
-            }
+            earnedProgressOnDifferentYears(day1, day2, month1, month2, year1, year2)
         }
+    }
+
+    private fun earnedProgressOnSameYear(
+        day1: Int,
+        day2: Int,
+        month1: Int,
+        month2: Int,
+        year: Int,
+    ): ArrayList<Int> {
+        val list = ArrayList<Int>()
+        appendDays(list, day1, TimeMaster.calculateDaysInMonth(month1, year), month1, year)
+        for (m in 0 until month2 - month1 - 1) {
+            appendDays(list, 1, TimeMaster.calculateDaysInMonth(m + month1, year), m + month1, year)
+        }
+        appendDays(list, 1, day2, month2, year)
         return list
     }
 
-    private fun getEarnedProgressByDay(day: Int, month: Int, year: Int): Int {
+    private fun earnedProgressOnDifferentYears(
+        day1: Int,
+        day2: Int,
+        month1: Int,
+        month2: Int,
+        year1: Int,
+        year2: Int,
+    ): ArrayList<Int> {
+        val list = ArrayList<Int>()
+        appendDays(list, day1, TimeMaster.calculateDaysInMonth(month1, year1), month1, year1)
+        for (m in month1 + 1..11) {
+            appendDays(list, 1, TimeMaster.calculateDaysInMonth(m, year1), m, year1)
+        }
+        for (y in 1 until year2 - year1) {
+            for (m in 0..11) {
+                appendDays(list, 1, TimeMaster.calculateDaysInMonth(m, y + year1), m, y + year1)
+            }
+        }
+        for (m in 0 until month2) {
+            appendDays(list, 1, TimeMaster.calculateDaysInMonth(m, year2), m, year2)
+        }
+        appendDays(list, 1, day2, month2, year2)
+        return list
+    }
+
+    private fun appendDays(
+        list: ArrayList<Int>,
+        fromDay: Int,
+        toDay: Int,
+        month: Int,
+        year: Int,
+    ) {
+        for (d in fromDay..toDay) {
+            list.add(getEarnedProgressByDay(d, month, year))
+        }
+    }
+
+    private fun getEarnedProgressByDay(
+        day: Int,
+        month: Int,
+        year: Int,
+    ): Int {
         var progress = 0
         for (task in tasks) {
             if (task.completionYear() == year && task.completionMonth() == month && task.completionDay() == day) {

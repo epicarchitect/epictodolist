@@ -35,7 +35,7 @@ object LocationsStorage {
             TYPE,
             R.drawable.night,
             0,
-            3
+            3,
         )
 
         CASTLE -> ProductModel(
@@ -46,7 +46,7 @@ object LocationsStorage {
             TYPE,
             R.drawable.castle,
             0,
-            3
+            3,
         )
 
         SAKURA -> ProductModel(
@@ -57,7 +57,7 @@ object LocationsStorage {
             TYPE,
             R.drawable.sakura,
             0,
-            3
+            3,
         )
 
         HOME_OF_CREATOR -> ProductModel(
@@ -68,7 +68,7 @@ object LocationsStorage {
             TYPE,
             R.drawable.home_of_creator,
             0,
-            5
+            5,
         )
 
         else -> ProductModel(
@@ -79,7 +79,7 @@ object LocationsStorage {
             TYPE,
             R.drawable.forest,
             1,
-            1
+            1,
         )
     }
 

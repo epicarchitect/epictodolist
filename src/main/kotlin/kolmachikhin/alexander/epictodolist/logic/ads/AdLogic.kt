@@ -42,7 +42,10 @@ class AdLogic(core: Core) : Logic(core) {
                     completeListener.onComplete()
                 }
 
-                override fun onFailed(code: Int, message: String?) {
+                override fun onFailed(
+                    code: Int,
+                    message: String?,
+                ) {
                     if (message == null) {
                         MessageFragment.show("Sorry, ads currently unavailable.")
                     } else {

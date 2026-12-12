@@ -14,11 +14,11 @@ import kolmachikhin.alexander.epictodolist.ui.tasks.current.CurrentTaskMakerDial
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks
 
 class ChallengesTasksRVFragment(
-    container: ViewGroup
+    container: ViewGroup,
 ) : RVFragment<ChallengeTaskModel, ChallengesTasksRVFragment.ViewHolder>(
     R.layout.challenge_task_item,
     RecyclerView.VERTICAL,
-    container
+    container,
 ) {
 
     init {

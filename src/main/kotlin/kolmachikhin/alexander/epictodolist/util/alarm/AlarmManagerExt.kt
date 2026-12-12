@@ -6,7 +6,7 @@ import android.app.PendingIntent
 fun AlarmManager.setExactOrInexact(
     type: Int,
     triggerAtMillis: Long,
-    operation: PendingIntent
+    operation: PendingIntent,
 ) {
     if (!canScheduleExactAlarms()) {
         setAndAllowWhileIdle(type, triggerAtMillis, operation)

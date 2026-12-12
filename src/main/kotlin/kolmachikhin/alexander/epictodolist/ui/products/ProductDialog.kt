@@ -58,42 +58,42 @@ class ProductDialog : Dialog<ProductModel>(R.layout.product_dialog) {
         tvCrystals.text = model!!.price.crystals.toString()
         ivIcon.setImageResource(model!!.iconRes)
         progressBar.progress = getCountPartsPercent(model!!.countParts, model!!.needCountParts)
+        setProgressText()
+
+        when (from) {
+            FROM_INVENTORY -> setupFromInventory()
+            FROM_ACTIVE -> setupFromActive()
+        }
+    }
+
+    private fun setProgressText() {
         if (isUnlocked(model!!)) {
             tvProgressCount.text = MainActivity.ui!!.getString(R.string.unlocked)
         } else {
             tvProgressCount.text = model!!.countParts.toString() + "/" + model!!.needCountParts
         }
+    }
 
-        when (from) {
-            FROM_INVENTORY -> {
-                if (isUnlocked(model!!)) {
-                    buttonUnlock.visibility = View.GONE
-                    buttonTryOn.visibility = View.GONE
-
-                    if (model!!.type == ProductType.FEATURE) {
-                        buttonActivate.visibility = View.GONE
-                    } else {
-                        buttonActivate.visibility = View.VISIBLE
-                    }
-                } else {
-                    buttonUnlock.visibility = View.VISIBLE
-                    if (model!!.type == ProductType.FEATURE) {
-                        buttonTryOn.visibility = View.GONE
-                    } else {
-                        buttonTryOn.visibility = View.VISIBLE
-                    }
-                    buttonActivate.visibility = View.GONE
-                }
-            }
-
-            FROM_ACTIVE -> {
-                buttonUnlock.visibility = View.GONE
-                buttonActivate.visibility = View.VISIBLE
-                buttonActivate.text = MainActivity.ui!!.getString(R.string.take_off)
-                buttonTryOn.visibility = View.GONE
-                set(buttonActivate) { deactivate() }
-            }
+    private fun setupFromInventory() {
+        if (isUnlocked(model!!)) {
+            buttonUnlock.visibility = View.GONE
+            buttonTryOn.visibility = View.GONE
+            buttonActivate.visibility =
+                if (model!!.type == ProductType.FEATURE) View.GONE else View.VISIBLE
+        } else {
+            buttonUnlock.visibility = View.VISIBLE
+            buttonTryOn.visibility =
+                if (model!!.type == ProductType.FEATURE) View.GONE else View.VISIBLE
+            buttonActivate.visibility = View.GONE
         }
+    }
+
+    private fun setupFromActive() {
+        buttonUnlock.visibility = View.GONE
+        buttonActivate.visibility = View.VISIBLE
+        buttonActivate.text = MainActivity.ui!!.getString(R.string.take_off)
+        buttonTryOn.visibility = View.GONE
+        set(buttonActivate) { deactivate() }
     }
 
     private fun unlockPart() {
@@ -133,7 +133,10 @@ class ProductDialog : Dialog<ProductModel>(R.layout.product_dialog) {
     }
 
     fun interface Listener {
-        fun onDone(action: Int, product: ProductModel)
+        fun onDone(
+            action: Int,
+            product: ProductModel,
+        )
     }
 
     companion object {
@@ -144,7 +147,11 @@ class ProductDialog : Dialog<ProductModel>(R.layout.product_dialog) {
         const val ACTION_UNLOCK_PART = 2
         const val ACTION_TRY_ON = 3
 
-        fun open(product: ProductModel?, from: Int, listener: Listener? = null) {
+        fun open(
+            product: ProductModel?,
+            from: Int,
+            listener: Listener? = null,
+        ) {
             val dialog = ProductDialog()
             dialog.model = product
             dialog.from = from

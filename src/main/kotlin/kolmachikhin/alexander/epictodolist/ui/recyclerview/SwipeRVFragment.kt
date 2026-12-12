@@ -8,11 +8,11 @@ import com.daimajia.swipe.adapters.RecyclerSwipeAdapter
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 
-abstract class SwipeRVFragment<M, VH : RVViewHolder<M>> constructor(
+abstract class SwipeRVFragment<M, VH : RVViewHolder<M>>(
     itemLayoutRes: Int,
     orientation: Int,
     container: ViewGroup,
-    bottomPadding: Int = 0
+    bottomPadding: Int = 0,
 ) : RVFragment<M, VH>(itemLayoutRes, orientation, container, bottomPadding) {
 
     override fun setRv() {
@@ -35,17 +35,22 @@ abstract class SwipeRVFragment<M, VH : RVViewHolder<M>> constructor(
     fun bindSwipeView(holder: VH) {
         (rva as SwipeRVFragment<*, *>.SwipeRVA).mItemManger.bindView(
             holder.itemView,
-            holder.adapterPosition
+            holder.adapterPosition,
         )
     }
 
     inner class SwipeRVA : RecyclerSwipeAdapter<VH>() {
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = newViewHolder(
-            LayoutInflater.from(context).inflate(itemLayoutRes, parent, false)
+        override fun onCreateViewHolder(
+            parent: ViewGroup,
+            viewType: Int,
+        ) = newViewHolder(
+            LayoutInflater.from(context).inflate(itemLayoutRes, parent, false),
         )
 
-        override fun onBindViewHolder(holder: VH, position: Int) =
-            holder.setData(list[position])
+        override fun onBindViewHolder(
+            holder: VH,
+            position: Int,
+        ) = holder.setData(list[position])
 
         override fun getItemCount() = list.size
 

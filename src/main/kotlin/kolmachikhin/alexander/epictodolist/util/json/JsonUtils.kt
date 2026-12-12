@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.util.json
 
+import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.reflect.TypeToken
@@ -8,12 +9,15 @@ object JsonUtils {
 
     fun <M> toJson(m: M) = try {
         Gson().toJson(m)!!
-    } catch (t: Throwable) {
-        t.printStackTrace()
+    } catch (expected: Throwable) {
+        Log.e("EpicTodoList", expected.message, expected)
         ""
     }
 
-    fun <M> fromJson(json: String, cls: Class<M>) = Gson().fromJson(json, cls)!!
+    fun <M> fromJson(
+        json: String,
+        cls: Class<M>,
+    ) = Gson().fromJson(json, cls)!!
 
     fun intListFromJsonArray(array: JsonArray): ArrayList<Int> {
         val listType = object : TypeToken<ArrayList<Int>>() {}.type

@@ -14,13 +14,17 @@ object AchievementsStorage {
     val list: ArrayList<AchievementModel>
         get() {
             val l = ArrayList<AchievementModel>()
-            for (i in 0 until size()) l.add(get(i))
+            for (i in 0 until SIZE) l.add(get(i))
             return l
         }
 
-    fun size() = 22
+    const val SIZE = 22
 
-    operator fun get(i: Int, achieved: Boolean = false): AchievementModel {
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
+    operator fun get(
+        i: Int,
+        achieved: Boolean = false,
+    ): AchievementModel {
         val core = with(context!!)
 
         return when (i) {
@@ -31,7 +35,7 @@ object AchievementsStorage {
                 R.drawable.icon_12,
                 Reward(100, 10, 5),
                 1,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.notDeletedCompletedTasks.size }
 
             1 -> AchievementModel(
@@ -41,7 +45,7 @@ object AchievementsStorage {
                 R.drawable.icon_11,
                 Reward(500, 40, 20),
                 500,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.progress }
 
             2 -> AchievementModel(
@@ -51,7 +55,7 @@ object AchievementsStorage {
                 R.drawable.icon_16,
                 Reward(300, 30, 20),
                 100,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.strength }
 
             3 -> AchievementModel(
@@ -61,7 +65,7 @@ object AchievementsStorage {
                 R.drawable.icon_17,
                 Reward(300, 30, 20),
                 100,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.intellect }
 
             4 -> AchievementModel(
@@ -71,7 +75,7 @@ object AchievementsStorage {
                 R.drawable.icon_10,
                 Reward(300, 30, 20),
                 100,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.creation }
 
             5 -> AchievementModel(
@@ -81,7 +85,7 @@ object AchievementsStorage {
                 R.drawable.icon_5,
                 Reward(300, 30, 20),
                 100,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.health }
 
             6 -> AchievementModel(
@@ -91,7 +95,7 @@ object AchievementsStorage {
                 R.drawable.icon_7,
                 Reward(300, 20, 30),
                 1000,
-                achieved
+                achieved,
             ) { core.statusLogic.status.wastedCoins }
 
             7 -> AchievementModel(
@@ -101,7 +105,7 @@ object AchievementsStorage {
                 R.drawable.icon_7,
                 Reward(300, 20, 30),
                 1000,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.coins }
 
             8 -> AchievementModel(
@@ -111,7 +115,7 @@ object AchievementsStorage {
                 R.drawable.icon_15,
                 Reward(300, 50, 50),
                 5,
-                achieved
+                achieved,
             ) { core.heroLogic.hero.level() }
 
             9 -> AchievementModel(
@@ -121,7 +125,7 @@ object AchievementsStorage {
                 R.drawable.icon_5,
                 Reward(250, 20, 50),
                 20,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByAttribute(Attribute.STRENGTH) }
 
             10 -> AchievementModel(
@@ -131,7 +135,7 @@ object AchievementsStorage {
                 R.drawable.icon_8,
                 Reward(250, 20, 50),
                 20,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByAttribute(Attribute.INTELLECT) }
 
             11 -> AchievementModel(
@@ -141,7 +145,7 @@ object AchievementsStorage {
                 R.drawable.icon_10,
                 Reward(250, 20, 50),
                 20,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByAttribute(Attribute.CREATION) }
 
             12 -> AchievementModel(
@@ -151,7 +155,7 @@ object AchievementsStorage {
                 R.drawable.ic_woody_theme,
                 Reward(250, 20, 50),
                 20,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByAttribute(Attribute.HEALTH) }
 
             13 -> AchievementModel(
@@ -161,7 +165,7 @@ object AchievementsStorage {
                 R.drawable.icon_1,
                 Reward(50, 20, 10),
                 10,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByDifficulty(Difficulty.EASY) }
 
             14 -> AchievementModel(
@@ -171,7 +175,7 @@ object AchievementsStorage {
                 R.drawable.icon_1,
                 Reward(100, 30, 20),
                 10,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByDifficulty(Difficulty.MIDDLE) }
 
             15 -> AchievementModel(
@@ -181,7 +185,7 @@ object AchievementsStorage {
                 R.drawable.icon_15,
                 Reward(200, 40, 40),
                 10,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByDifficulty(Difficulty.HARD) }
 
             16 -> AchievementModel(
@@ -191,7 +195,7 @@ object AchievementsStorage {
                 R.drawable.icon_26,
                 Reward(300, 50, 50),
                 10,
-                achieved
+                achieved,
             ) { core.completedTasksLogic.getCountCompletedTasksByDifficulty(Difficulty.LEGENDARY) }
 
             17 -> AchievementModel(
@@ -201,7 +205,7 @@ object AchievementsStorage {
                 R.drawable.icon_4,
                 Reward(200, 20, 30),
                 5,
-                achieved
+                achieved,
             ) { core.productsLogic.getCountUnlockedProducts(ProductType.THEME) }
 
             18 -> AchievementModel(
@@ -211,7 +215,7 @@ object AchievementsStorage {
                 R.drawable.icon_29,
                 Reward(200, 20, 30),
                 5,
-                achieved
+                achieved,
             ) { core.productsLogic.getCountUnlockedProducts(ProductType.WEAPON) }
 
             19 -> AchievementModel(
@@ -221,7 +225,7 @@ object AchievementsStorage {
                 R.drawable.icon_3,
                 Reward(200, 20, 30),
                 5,
-                achieved
+                achieved,
             ) { core.productsLogic.getCountUnlockedProducts(ProductType.COSTUME) }
 
             20 -> AchievementModel(
@@ -231,7 +235,7 @@ object AchievementsStorage {
                 R.drawable.icon_21,
                 Reward(200, 20, 30),
                 5,
-                achieved
+                achieved,
             ) { core.productsLogic.getCountUnlockedProducts(ProductType.LOCATION) }
 
             21 -> AchievementModel(
@@ -241,7 +245,7 @@ object AchievementsStorage {
                 R.drawable.icon_18,
                 Reward(200, 20, 30),
                 5,
-                achieved
+                achieved,
             ) { core.productsLogic.getCountUnlockedProducts(ProductType.FEATURE) }
 
             else -> AchievementModel()

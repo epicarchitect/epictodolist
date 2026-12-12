@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.logic.achievements
 
+import android.util.Log
 import kolmachikhin.alexander.epictodolist.database.achievements.AchievementModel
 import kolmachikhin.alexander.epictodolist.database.achievements.AchievementsRepository
 import kolmachikhin.alexander.epictodolist.logic.Core
@@ -56,9 +57,7 @@ class AchievementsLogic(core: Core) : Logic(core) {
             return count
         }
 
-    fun getAchievements(): ArrayList<AchievementModel> {
-        return ArrayList(achievements)
-    }
+    fun getAchievements(): ArrayList<AchievementModel> = ArrayList(achievements)
 
     private fun setAchievements(list: ArrayList<AchievementModel>) {
         achievements = list
@@ -76,13 +75,15 @@ class AchievementsLogic(core: Core) : Logic(core) {
 
     private fun checkAchievements() {
         try {
-            for (a in achievements) if (!a.isAchieved && AchievementModel.isTrue(a)) {
-                achieveAchievement(
-                    a
-                )
+            for (a in achievements) {
+                if (!a.isAchieved && AchievementModel.isTrue(a)) {
+                    achieveAchievement(
+                        a,
+                    )
+                }
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 

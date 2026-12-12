@@ -1,6 +1,7 @@
 package kolmachikhin.alexander.epictodolist.ui.achievements
 
 import android.annotation.SuppressLint
+import android.util.Log
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -58,8 +59,8 @@ class AchievementDialog : Dialog<AchievementModel>(R.layout.achievement_dialog) 
                 val dialog = AchievementDialog()
                 dialog.model = achievement
                 dialog.openDialog()
-            } catch (e: Exception) {
-                e.printStackTrace()
+            } catch (expected: Exception) {
+                Log.e("EpicTodoList", expected.message, expected)
             }
             // CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.ACHIEVEMENT_DIALOG);
         }

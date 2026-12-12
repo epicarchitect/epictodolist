@@ -52,8 +52,6 @@ class SoundLogic(core: Core) : Logic(core) {
     companion object {
         const val BACKGROUND_SOUND_UPDATED = 0
 
-        fun getBackgroundSoundFilePath(context: Context): String {
-            return context.filesDir.absolutePath + "/sound/background"
-        }
+        fun getBackgroundSoundFilePath(context: Context): String = context.filesDir.absolutePath + "/sound/background"
     }
 }

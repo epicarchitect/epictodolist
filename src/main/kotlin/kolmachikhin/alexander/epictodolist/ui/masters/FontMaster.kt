@@ -1,8 +1,8 @@
 package kolmachikhin.alexander.epictodolist.ui.masters
 
 import android.content.Context
-import androidx.core.content.edit
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 
 class FontMaster(private val activity: AppCompatActivity) {
 
@@ -24,7 +24,7 @@ class FontMaster(private val activity: AppCompatActivity) {
             1f,
             1.1f,
             1.2f,
-            1.3f
+            1.3f,
         )
     }
 }

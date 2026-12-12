@@ -6,13 +6,17 @@ object BrowsStorage {
 
     fun getList(gender: Int): ArrayList<Int> {
         val l = ArrayList<Int>()
-        for (i in 0 until size()) l.add(BrowsStorage[gender, i])
+        for (i in 0 until SIZE) l.add(BrowsStorage[gender, i])
         return l
     }
 
-    fun size() = 12
+    const val SIZE = 12
 
-    operator fun get(gender: Int, id: Int) = when (gender) {
+    @Suppress("CyclomaticComplexMethod")
+    operator fun get(
+        gender: Int,
+        id: Int,
+    ) = when (gender) {
         0 -> {
             when (id) {
                 0 -> R.drawable.man_brows_0

@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.ui.masters
 
+import android.util.Log
 import kolmachikhin.alexander.epictodolist.ui.Dialog
 import kolmachikhin.alexander.epictodolist.ui.UIFragment
 
@@ -19,7 +20,8 @@ class FragmentStackMaster {
             f.remove()
         }
         true
-    } catch (e: Exception) {
+    } catch (expected: Exception) {
+        Log.e("EpicTodoList", expected.message, expected)
         fragments.clear()
         false
     }

@@ -4,9 +4,9 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import kolmachikhin.alexander.epictodolist.BuildConfig
 import io.appmetrica.analytics.AppMetrica
 import io.appmetrica.analytics.AppMetricaConfig
+import kolmachikhin.alexander.epictodolist.BuildConfig
 
 class Analytics(application: Application) {
 
@@ -34,8 +34,11 @@ class Analytics(application: Application) {
 
     fun setAnalyticsEnabled(enabled: Boolean) {
         prefs.edit(commit = true) {
-            if (enabled) putLong(CONSENT_TIME, System.currentTimeMillis())
-            else remove(CONSENT_TIME)
+            if (enabled) {
+                putLong(CONSENT_TIME, System.currentTimeMillis())
+            } else {
+                remove(CONSENT_TIME)
+            }
         }
         AppMetrica.setDataSendingEnabled(enabled)
     }

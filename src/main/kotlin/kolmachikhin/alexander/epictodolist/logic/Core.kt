@@ -168,8 +168,8 @@ class Core private constructor(applicationContext: Context) {
             val network = connectivityManager.activeNetwork ?: return false
             val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
             return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
-                    capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
+                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
+                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
         }
 
     companion object {
@@ -187,7 +187,10 @@ class Core private constructor(applicationContext: Context) {
                 return c
             }
 
-        fun with(context: Context, onReadyListener: OnReadyListener? = null): Core {
+        fun with(
+            context: Context,
+            onReadyListener: OnReadyListener? = null,
+        ): Core {
             if (instance == null || instance!!.applicationContext !== context.applicationContext) {
                 instance =
                     Core(context)
@@ -206,11 +209,11 @@ class Core private constructor(applicationContext: Context) {
                     Toast.makeText(
                         instance!!.applicationContext,
                         o.toString(),
-                        Toast.LENGTH_SHORT
+                        Toast.LENGTH_SHORT,
                     ).show()
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
+            } catch (expected: Exception) {
+                Log.e("EpicTodoList", expected.message, expected)
             }
             log("say: $o")
         }

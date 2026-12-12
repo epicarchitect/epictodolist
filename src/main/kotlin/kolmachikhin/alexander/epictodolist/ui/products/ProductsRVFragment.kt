@@ -19,7 +19,7 @@ class ProductsRVFragment(container: ViewGroup) :
     RVFragment<ProductModel, ProductsRVFragment.ViewHolder>(
         R.layout.product_item,
         RecyclerView.HORIZONTAL,
-        container
+        container,
     ) {
 
     var activateListener: ActivateListener? = null
@@ -46,7 +46,7 @@ class ProductsRVFragment(container: ViewGroup) :
             set(mainLayout) {
                 ProductDialog.open(
                     list[adapterPosition],
-                    ProductDialog.FROM_INVENTORY
+                    ProductDialog.FROM_INVENTORY,
                 ) { action, model ->
                     list[adapterPosition] = model
                     when (action) {

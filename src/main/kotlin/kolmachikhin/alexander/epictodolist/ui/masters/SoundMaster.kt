@@ -2,6 +2,7 @@ package kolmachikhin.alexander.epictodolist.ui.masters
 
 import android.media.MediaPlayer
 import android.net.Uri
+import android.util.Log
 import androidx.annotation.FloatRange
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -23,7 +24,8 @@ class SoundMaster(private val activity: AppCompatActivity) {
             core.soundLogic.getBackgroundVolume().observe(activity) { value: Int ->
                 val volume: Float = try {
                     value / 100f
-                } catch (e: Exception) {
+                } catch (expected: Exception) {
+                    Log.e("EpicTodoList", expected.message, expected)
                     0f
                 }
                 backgroundVolume = volume
@@ -46,8 +48,8 @@ class SoundMaster(private val activity: AppCompatActivity) {
             if (activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 playBackground()
             }
-        } catch (e: Throwable) {
-            e.printStackTrace()
+        } catch (expected: Throwable) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
@@ -58,8 +60,8 @@ class SoundMaster(private val activity: AppCompatActivity) {
                 backgroundPlaying = true
                 log("SoundMaster::playBackground")
             }
-        } catch (t: Throwable) {
-            t.printStackTrace()
+        } catch (expected: Throwable) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
@@ -70,19 +72,19 @@ class SoundMaster(private val activity: AppCompatActivity) {
                 backgroundPlaying = false
                 log("SoundMaster::pauseBackground")
             }
-        } catch (t: Throwable) {
-            t.printStackTrace()
+        } catch (expected: Throwable) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 
     private fun setPlayerVolume(
         player: MediaPlayer?,
-        @FloatRange(from = 0.0, to = 1.0) volume: Float
+        @FloatRange(from = 0.0, to = 1.0) volume: Float,
     ) {
         try {
             player!!.setVolume(volume, volume)
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (expected: Exception) {
+            Log.e("EpicTodoList", expected.message, expected)
         }
     }
 }

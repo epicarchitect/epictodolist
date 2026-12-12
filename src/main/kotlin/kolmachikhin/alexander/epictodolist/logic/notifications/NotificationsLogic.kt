@@ -62,7 +62,7 @@ class NotificationsLogic(core: Core) : Logic(core) {
             context,
             notification.id,
             intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         manager.setExactOrInexact(AlarmManager.RTC_WAKEUP, notification.time, pendingIntent)
     }
@@ -76,7 +76,7 @@ class NotificationsLogic(core: Core) : Logic(core) {
             context,
             notification.id,
             intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
         )
 
         if (pendingIntent != null) {
@@ -126,12 +126,12 @@ class NotificationsLogic(core: Core) : Logic(core) {
                         notification.id,
                         Intent(context, MainActivity::class.java)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-                        PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
+                        PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
                 )
                 .setSmallIcon(R.drawable.ic_sword)
                 .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
-                .build()
+                .build(),
         )
     }
 
@@ -145,7 +145,7 @@ class NotificationsLogic(core: Core) : Logic(core) {
             NotificationChannel(
                 CHANNEL_ID,
                 CHANNEL_NAME,
-                NotificationManager.IMPORTANCE_HIGH
+                NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 enableLights(true)
                 lightColor = Color.RED
@@ -153,7 +153,7 @@ class NotificationsLogic(core: Core) : Logic(core) {
                 enableVibration(true)
                 vibrationPattern = longArrayOf(0, 1000, 500, 1000)
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            }
+            },
         )
     }
 
@@ -167,7 +167,7 @@ class NotificationsLogic(core: Core) : Logic(core) {
                 .setGroup(GROUP_NAME)
                 .setAutoCancel(true)
                 .setGroupSummary(true)
-                .build()
+                .build(),
         )
     }
 

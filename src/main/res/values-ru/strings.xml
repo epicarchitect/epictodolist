@@ -89,7 +89,7 @@
     <string name="new_task">Новое задание</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
 
-    <string name="analytics_consent_text">Помогите нам сделать приложение лучше: отправляйте аналитические данные и данные о сбоях в соответствии с &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html"&gt;политикой конфиденциальности&lt;/a&gt;&lt;/u&gt;.</string>
+    <string name="analytics_consent_text">Помогите нам сделать приложение лучше: отправляйте аналитические данные и данные о сбоях в соответствии с &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;политикой конфиденциальности&lt;/a&gt;&lt;/u&gt;.</string>
     <string name="continue_action">Продолжить</string>
     <string name="watch">Смотреть</string>
 
@@ -180,7 +180,7 @@
 
     <string name="allow_analytics">Аналитика и отчёты о сбоях</string>
     <string name="allow_personalized_ads">Включить персонализацию рекламы</string>
-    <string name="personalized_ads_consent_text">Включить персонализацию рекламы. Использует рекламный идентификатор. Необязательно. &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epic-to-do-list/privacy-policy.html"&gt;Политика конфиденциальности&lt;/a&gt;&lt;/u&gt;</string>
+    <string name="personalized_ads_consent_text">Включить персонализацию рекламы. Использует рекламный идентификатор. Необязательно. &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;Политика конфиденциальности&lt;/a&gt;&lt;/u&gt;</string>
     <string name="watch_video">Посмотреть видео</string>
     <string name="watch_a_video_for_5_crystals">Посмотреть видео за 5 кристаллов?</string>
     <string name="watch_video_for_100_coins">Посмотреть видео за 100 монет?</string>

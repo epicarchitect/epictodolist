@@ -75,15 +75,15 @@ class HeroFragment(container: ViewGroup) : UIFragment(R.layout.hero_fragment, co
         navigation.replace()
         navigation.addButton(
             ATTRIBUTES,
-            MainActivity.ui!!.getString(R.string.attributes)
+            MainActivity.ui!!.getString(R.string.attributes),
         ) { showAttributes() }
         navigation.addButton(
             PROGRESS_GRAPH,
-            MainActivity.ui!!.getString(R.string.hero_progress_graph)
+            MainActivity.ui!!.getString(R.string.hero_progress_graph),
         ) { showProgressGraph() }
         navigation.addButton(
             STATISTICS,
-            MainActivity.ui!!.getString(R.string.statistics)
+            MainActivity.ui!!.getString(R.string.statistics),
         ) { showStatistics() }
     }
 
@@ -131,8 +131,8 @@ class HeroFragment(container: ViewGroup) : UIFragment(R.layout.hero_fragment, co
                     Animations.longShowView(fragmentsContainer) {
                         scrollTo(
                             getViewY(
-                                fragmentsContainer
-                            )
+                                fragmentsContainer,
+                            ),
                         )
                     }
                 }
@@ -149,8 +149,8 @@ class HeroFragment(container: ViewGroup) : UIFragment(R.layout.hero_fragment, co
                 ProgressGraphFragment.open(fragmentsContainer) {
                     scrollTo(
                         getViewY(
-                            fragmentsContainer
-                        )
+                            fragmentsContainer,
+                        ),
                     )
                 }
                 Animations.longShowView(fragmentsContainer) { scrollTo(getViewY(fragmentsContainer)) }
@@ -174,7 +174,7 @@ class HeroFragment(container: ViewGroup) : UIFragment(R.layout.hero_fragment, co
     }
 
     private fun getViewY(v: View) = MainActivity.ui!!.displayMaster.getViewXY(v).y +
-            scrollView.scrollY - MainActivity.ui!!.dp(94) // top_bar + nav
+        scrollView.scrollY - MainActivity.ui!!.dp(94) // top_bar + nav
 
     override fun remove() {
         Animations.hideView(container) { super.remove() }

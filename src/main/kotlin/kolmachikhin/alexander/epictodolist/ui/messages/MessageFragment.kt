@@ -57,7 +57,10 @@ class MessageFragment : UIFragment(R.layout.message_fragment, MainActivity.messa
 
     companion object {
 
-        fun show(message: String?, seconds: Int = 4) {
+        fun show(
+            message: String?,
+            seconds: Int = 4,
+        ) {
             val f = MessageFragment()
             f.message = message
             f.seconds = seconds

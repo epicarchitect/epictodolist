@@ -86,7 +86,7 @@ class HeroModel : ImprovableModel {
         brows: Int,
         hair: Int,
         colorBody: Int,
-        colorHair: Int
+        colorHair: Int,
     ) : super(HERO_ID, progress) {
         this.name = name
         this.gender = gender
@@ -130,7 +130,7 @@ class HeroModel : ImprovableModel {
         h.brows,
         h.hair,
         h.colorBody,
-        h.colorHair
+        h.colorHair,
     )
 
     constructor() : super(HERO_NOT_CREATED_ID, 0)
@@ -139,8 +139,6 @@ class HeroModel : ImprovableModel {
         const val HERO_ID = 0
         const val HERO_NOT_CREATED_ID = -2
 
-        fun isCreated(h: HeroModel): Boolean {
-            return h.id == HERO_ID
-        }
+        fun isCreated(h: HeroModel): Boolean = h.id == HERO_ID
     }
 }

@@ -7,7 +7,7 @@ import kolmachikhin.alexander.epictodolist.ui.navigation.NavButtonFragment
 
 class IconNavButtonFragment(
     private val iconRes: Int,
-    container: ViewGroup
+    container: ViewGroup,
 ) : NavButtonFragment(R.layout.icon_nav_button_fragment, container) {
 
     private lateinit var icon: ImageView

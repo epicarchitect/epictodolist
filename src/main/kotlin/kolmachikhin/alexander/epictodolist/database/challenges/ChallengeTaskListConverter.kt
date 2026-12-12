@@ -12,6 +12,6 @@ class ChallengeTaskListConverter {
     @TypeConverter
     fun fromJson(json: String?): ArrayList<ChallengeTaskModel>? = Gson().fromJson(
         json,
-        object : TypeToken<ArrayList<ChallengeTaskModel>>() {}.type
+        object : TypeToken<ArrayList<ChallengeTaskModel>>() {}.type,
     )
 }

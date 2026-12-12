@@ -9,7 +9,10 @@ import kolmachikhin.alexander.epictodolist.logic.Core
 class RestartReceiver : BroadcastReceiver() {
 
     @SuppressLint("UnsafeProtectedBroadcastReceiver")
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
         Core.with(context) { core ->
             core.restartLogic.checkAll()
         }

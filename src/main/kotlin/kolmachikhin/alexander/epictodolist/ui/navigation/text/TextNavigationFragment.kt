@@ -13,7 +13,7 @@ import kolmachikhin.alexander.epictodolist.ui.navigation.NavButtonFragment.OnSel
 
 class TextNavigationFragment(
     private val orientation: Int,
-    container: ViewGroup
+    container: ViewGroup,
 ) : UIFragment(R.layout.text_navigation_fragment, container) {
 
     private lateinit var scrollButtons: HorizontalScrollView
@@ -39,15 +39,19 @@ class TextNavigationFragment(
 
     private fun scrollToButton(v: View) {
         val x = (
-                MainActivity.ui!!.displayMaster.getViewXY(v).x +
-                        scrollButtons.scrollX -
-                        MainActivity.ui!!.displayMaster.screenWidth / 2 +
-                        v.width / 2
-                )
+            MainActivity.ui!!.displayMaster.getViewXY(v).x +
+                scrollButtons.scrollX -
+                MainActivity.ui!!.displayMaster.screenWidth / 2 +
+                v.width / 2
+            )
         scrollButtons.smoothScrollTo(x, 0)
     }
 
-    fun addButton(id: Int, text: String, onSelectListener: OnSelectListener) {
+    fun addButton(
+        id: Int,
+        text: String,
+        onSelectListener: OnSelectListener,
+    ) {
         val f = TextNavButtonFragment(text, buttonsContainer)
         f.onSelectListener = OnSelectListener {
             scrollToButton(f.view)
