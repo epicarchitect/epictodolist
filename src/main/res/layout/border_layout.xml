@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/FrameLayout">
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/FrameLayout"
+    tools:ignore="MergeRootFrame">
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="12dp"
         android:background="?attr/colorPrimary" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:background="?attr/colorPrimary" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:layout_gravity="top"
@@ -24,7 +26,7 @@
         android:background="?attr/colorPrimary"
         android:rotation="45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:layout_gravity="end"
@@ -32,7 +34,7 @@
         android:background="?attr/colorPrimary"
         android:rotation="45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:layout_gravity="bottom|start"
@@ -40,7 +42,7 @@
         android:background="?attr/colorPrimary"
         android:rotation="45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:layout_gravity="bottom|end"
@@ -48,31 +50,31 @@
         android:background="?attr/colorPrimary"
         android:rotation="45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineVertical"
         android:layout_gravity="start"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineVertical"
         android:layout_gravity="end"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineHorizontal"
         android:layout_gravity="top"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineHorizontal"
         android:layout_gravity="bottom"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineHorizontal"
         android:layout_width="20dp"
         android:layout_gravity="top"
@@ -80,7 +82,7 @@
         android:layout_marginTop="3dp"
         android:rotation="-45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineHorizontal"
         android:layout_width="20dp"
         android:layout_gravity="end"
@@ -88,7 +90,7 @@
         android:layout_marginEnd="-3dp"
         android:rotation="45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineHorizontal"
         android:layout_width="20dp"
         android:layout_gravity="bottom"
@@ -96,7 +98,7 @@
         android:layout_marginBottom="3dp"
         android:rotation="45" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         style="@style/BorderLayoutLineHorizontal"
         android:layout_width="20dp"
         android:layout_gravity="end|bottom"

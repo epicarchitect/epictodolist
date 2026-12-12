@@ -9,11 +9,13 @@
 
     <LinearLayout
         style="@style/LinearLayout"
+        android:orientation="vertical"
         android:layout_height="match_parent">
 
         <LinearLayout
             android:id="@+id/top_bar_create"
             style="@style/LinearLayout"
+            android:orientation="vertical"
             android:visibility="gone"
             tools:visibility="visible">
 
@@ -23,7 +25,7 @@
                 android:gravity="center"
                 android:text="@string/hero_creating" />
 
-            <EditText
+            <EditText android:importantForAutofill="no" android:layout_width="match_parent"
                 android:id="@+id/input_name_create"
                 style="@style/EditText"
                 android:layout_height="40dp"
@@ -32,7 +34,8 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:hint="@string/hero_name_create"
-                android:inputType="text" />
+                android:inputType="text"
+                tools:ignore="InefficientWeight" />
 
         </LinearLayout>
 
@@ -41,12 +44,12 @@
             style="@style/HorizontalLinearLayout"
             android:visibility="gone">
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 android:id="@+id/button_back"
                 style="@style/ImageBack"
                 android:focusable="true" />
 
-            <EditText
+            <EditText android:importantForAutofill="no" android:layout_width="0dp"
                 android:id="@+id/input_name"
                 style="@style/EditText"
                 android:layout_height="40dp"
@@ -57,14 +60,14 @@
                 android:hint="@string/hero_name"
                 android:inputType="text" />
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 android:id="@+id/button_done"
                 style="@style/ImageDone"
                 android:focusable="true" />
 
         </LinearLayout>
 
-        <ScrollView
+        <ScrollView android:layout_width="match_parent"
             android:id="@+id/scroll_view"
             style="@style/ScrollView"
             android:layout_height="0dp"
@@ -93,13 +96,13 @@
                         android:layout_width="wrap_content"
                         android:layout_gravity="center|end">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             android:id="@+id/button_headdress"
                             style="@style/SmallIcon"
                             android:layout_margin="@dimen/small_margin"
                             app:srcCompat="@drawable/ic_headdress_hide" />
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             android:id="@+id/button_random"
                             style="@style/SmallIcon"
                             android:layout_margin="@dimen/small_margin"
@@ -115,14 +118,14 @@
                     android:layout_margin="@dimen/small_margin"
                     android:gravity="center">
 
-                    <ImageView
+                    <ImageView android:contentDescription="@null"
                         android:id="@+id/button_gender_0"
                         style="@style/ImageViewButton"
                         android:background="@drawable/bg_active"
                         android:padding="@dimen/small_margin"
                         app:srcCompat="@drawable/ic_man" />
 
-                    <ImageView
+                    <ImageView android:contentDescription="@null"
                         android:id="@+id/button_gender_1"
                         style="@style/ImageViewButton"
                         android:padding="@dimen/small_margin"

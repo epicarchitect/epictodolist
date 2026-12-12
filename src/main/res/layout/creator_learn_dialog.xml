@@ -79,19 +79,19 @@
                                 <Button
                                     android:id="@+id/button_question_0"
                                     style="@style/Button"
-                                    android:text="button_0" />
+                                    tools:text="button_0" />
 
                                 <Button
                                     android:id="@+id/button_question_1"
                                     style="@style/Button"
                                     android:layout_marginTop="@dimen/small_margin"
-                                    android:text="button_1" />
+                                    tools:text="button_1" />
 
                                 <Button
                                     android:id="@+id/button_question_2"
                                     style="@style/Button"
                                     android:layout_marginTop="@dimen/small_margin"
-                                    android:text="button_2" />
+                                    tools:text="button_2" />
 
                                 <Button
                                     android:id="@+id/button_got_it"
@@ -110,9 +110,9 @@
                                 android:layout_marginBottom="@dimen/margin"
                                 android:visibility="gone">
 
-                                <LinearLayout style="@style/HorizontalLinearLayout">
+                                <LinearLayout tools:ignore="UseCompoundDrawables" style="@style/HorizontalLinearLayout">
 
-                                    <ImageView
+                                    <ImageView tools:ignore="TooDeepLayout" android:contentDescription="@null"
                                         android:id="@+id/icon"
                                         style="@style/IconLeft"
                                         app:srcCompat="@drawable/icon_default" />

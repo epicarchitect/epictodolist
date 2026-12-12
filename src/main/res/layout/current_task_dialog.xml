@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
 
@@ -25,7 +26,7 @@
 
                         <LinearLayout style="@style/HorizontalLinearLayout">
 
-                            <ImageView
+                            <ImageView android:contentDescription="@null"
                                 style="@style/Line"
                                 android:layout_marginTop="1dp"
                                 android:layout_weight="1" />
@@ -38,7 +39,7 @@
                                 android:gravity="center"
                                 android:text="@string/notifications" />
 
-                            <ImageView
+                            <ImageView android:contentDescription="@null"
                                 style="@style/Line"
                                 android:layout_marginTop="1dp"
                                 android:layout_weight="1" />
@@ -48,7 +49,7 @@
                         <TextView
                             android:id="@+id/notification_time"
                             style="@style/TextView"
-                            android:text="- 00.00.0000, 00:00" />
+                            tools:text="- 00.00.0000, 00:00" />
 
                     </LinearLayout>
 

@@ -20,7 +20,7 @@
 
                     <LinearLayout style="@style/HorizontalLinearLayout">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             android:id="@+id/icon"
                             style="@style/IconLeft"
                             app:srcCompat="@drawable/icon_default" />
@@ -28,6 +28,7 @@
                         <EditText
                             android:id="@+id/input_content"
                             style="@style/EditText"
+                            android:importantForAutofill="no"
                             android:layout_marginLeft="@dimen/small_margin"
                             android:hint="@string/to_do" />
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
@@ -20,12 +21,12 @@
 
                     <LinearLayout style="@style/HorizontalLinearLayout">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             android:id="@+id/icon"
                             style="@style/IconLeft"
                             app:srcCompat="@drawable/icon_default" />
 
-                        <EditText
+                        <EditText android:importantForAutofill="no"
                             android:id="@+id/input_content"
                             style="@style/EditText"
                             android:layout_marginStart="@dimen/small_margin"
@@ -96,18 +97,18 @@
                         style="@style/CheckBox"
                         android:text="@string/sunday" />
 
-                    <LinearLayout
+                    <LinearLayout tools:ignore="UseCompoundDrawables"
                         android:id="@+id/time_creation_layout"
                         style="@style/HorizontalLinearLayout">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/SmallIcon"
                             app:srcCompat="@drawable/ic_edit_dark" />
 
                         <TextView
                             android:id="@+id/tv_time"
                             style="@style/TextView"
-                            android:text="Время создания: 00:00" />
+                            tools:text="Время создания: 00:00" />
                     </LinearLayout>
 
                     <CheckBox

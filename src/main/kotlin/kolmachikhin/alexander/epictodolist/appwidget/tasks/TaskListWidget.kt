@@ -51,7 +51,7 @@ class TaskListWidget : AppWidgetProvider() {
     private fun setList(rv: RemoteViews) {
         if (core.productsLogic.isTaskListWidgetUnlocked) {
             rv.setViewVisibility(R.id.button_unlock, View.GONE)
-            if (core.currentTasksLogic.currentTasks.size == 0) {
+            if (core.currentTasksLogic.currentTasks.isEmpty()) {
                 rv.setTextViewText(R.id.status, context.getString(R.string.there_are_no_tasks))
                 rv.setViewVisibility(R.id.list, View.GONE)
                 rv.setViewVisibility(R.id.status, View.VISIBLE)

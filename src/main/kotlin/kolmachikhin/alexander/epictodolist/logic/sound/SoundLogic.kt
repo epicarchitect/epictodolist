@@ -38,9 +38,11 @@ class SoundLogic(core: Core) : Logic(core) {
     fun getBackgroundVolume() = backgroundVolume
 
     fun updateBackgroundFileFromContentUri(uri: Uri?) {
-        val stream = contentResolver.openInputStream(uri!!)!!
-        val bytes = ByteArray(stream.available())
-        stream.read(bytes)
+        val bytes = contentResolver.openInputStream(uri!!)!!.use { stream ->
+            val bytes = ByteArray(stream.available())
+            stream.read(bytes)
+            bytes
+        }
         val file = File(backgroundSoundPath)
         if (!file.exists()) file.createNewFile()
         val fos = FileOutputStream(file)

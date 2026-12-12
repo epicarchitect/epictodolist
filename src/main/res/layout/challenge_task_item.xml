@@ -5,18 +5,18 @@
     style="@style/HorizontalLinearLayout"
     android:background="?attr/selectableItemBackground">
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/icon"
         style="@style/SmallIcon"
         app:srcCompat="@drawable/ic_strength" />
 
-    <TextView
+    <TextView android:layout_width="0dp"
         android:id="@+id/content"
         style="@style/ListItemContent"
         android:layout_weight="1"
         android:lines="2" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/button_delete"
         style="@style/ImageViewButton"
         app:srcCompat="@drawable/ic_close" />

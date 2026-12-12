@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
 
@@ -21,7 +22,7 @@
 
                     <LinearLayout style="@style/HorizontalLinearLayout">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/Line"
                             android:layout_marginTop="1dp"
                             android:layout_weight="1" />
@@ -34,7 +35,7 @@
                             android:gravity="center"
                             android:text="@string/details" />
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/Line"
                             android:layout_marginTop="1dp"
                             android:layout_weight="1" />
@@ -45,19 +46,19 @@
                         android:id="@+id/copy_days"
                         style="@style/TextView"
                         android:layout_marginTop="@dimen/small_margin"
-                        android:text="Дни автозоздания: ..." />
+                        tools:text="Дни автозоздания: ..." />
 
                     <TextView
                         android:id="@+id/copy_time"
                         style="@style/TextView"
                         android:layout_marginTop="@dimen/small_margin"
-                        android:text="Время aвтосоздания: 00:00" />
+                        tools:text="Время aвтосоздания: 00:00" />
 
                     <TextView
                         android:id="@+id/next_date_create"
                         style="@style/TextView"
                         android:layout_marginTop="@dimen/small_margin"
-                        android:text="Следующее в: 00:00 00.00.00" />
+                        tools:text="Следующее в: 00:00 00.00.00" />
 
                 </LinearLayout>
 

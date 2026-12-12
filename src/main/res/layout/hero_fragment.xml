@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_container"
     style="@style/BackgroundLayout">
@@ -17,19 +18,19 @@
                 android:paddingLeft="@dimen/margin"
                 android:paddingRight="@dimen/margin">
 
-                <ImageView
+                <ImageView android:contentDescription="@null"
                     android:id="@+id/button_edit"
                     style="@style/SmallIcon"
                     app:srcCompat="@drawable/ic_edit_dark" />
 
-                <TextView
+                <TextView android:layout_width="0dp"
                     android:id="@+id/name"
                     style="@style/TitleTextView"
                     android:layout_height="45dp"
                     android:layout_weight="1"
-                    android:text="Александр" />
+                    tools:text="Александр" />
 
-                <ImageView
+                <ImageView android:contentDescription="@null"
                     android:id="@+id/button_settings"
                     style="@style/SmallIcon"
                     app:srcCompat="@drawable/ic_settings" />
@@ -52,14 +53,14 @@
 
                 </FrameLayout>
 
-                <ImageView
+                <ImageView android:contentDescription="@null"
                     android:id="@+id/button_headdress"
                     style="@style/SmallIcon"
                     android:layout_gravity="center|end"
                     android:layout_marginEnd="@dimen/small_margin"
                     app:srcCompat="@drawable/ic_headdress_hide" />
 
-                <ImageView
+                <ImageView android:contentDescription="@null"
                     android:id="@+id/button_music"
                     style="@style/SmallIcon"
                     android:layout_gravity="center|start"

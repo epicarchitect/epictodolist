@@ -1,5 +1,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:baselineAligned="false"
     style="@style/HorizontalLinearLayout"
     android:visibility="visible"
     android:weightSum="2">
@@ -9,55 +11,55 @@
         android:layout_gravity="center"
         android:layout_weight="1">
 
-        <LinearLayout style="@style/HorizontalLinearLayout">
+        <LinearLayout tools:ignore="UseCompoundDrawables" style="@style/HorizontalLinearLayout">
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 style="@style/SmallIcon"
                 app:srcCompat="@drawable/ic_strength" />
 
             <TextView
                 android:id="@+id/strength"
                 style="@style/TextView"
-                android:text="Сила: 0" />
+                tools:text="Сила: 0" />
 
         </LinearLayout>
 
-        <LinearLayout style="@style/HorizontalLinearLayout">
+        <LinearLayout tools:ignore="UseCompoundDrawables" style="@style/HorizontalLinearLayout">
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 style="@style/SmallIcon"
                 app:srcCompat="@drawable/ic_intellect" />
 
             <TextView
                 android:id="@+id/intellect"
                 style="@style/TextView"
-                android:text="Интеллект: 0" />
+                tools:text="Интеллект: 0" />
 
         </LinearLayout>
 
-        <LinearLayout style="@style/HorizontalLinearLayout">
+        <LinearLayout tools:ignore="UseCompoundDrawables" style="@style/HorizontalLinearLayout">
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 style="@style/SmallIcon"
                 app:srcCompat="@drawable/ic_creation" />
 
             <TextView
                 android:id="@+id/creation"
                 style="@style/TextView"
-                android:text="Творчество: 0" />
+                tools:text="Творчество: 0" />
 
         </LinearLayout>
 
-        <LinearLayout style="@style/HorizontalLinearLayout">
+        <LinearLayout tools:ignore="UseCompoundDrawables" style="@style/HorizontalLinearLayout">
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 style="@style/SmallIcon"
                 app:srcCompat="@drawable/ic_health" />
 
             <TextView
                 android:id="@+id/health"
                 style="@style/TextView"
-                android:text="Здоровье: 0" />
+                tools:text="Здоровье: 0" />
 
         </LinearLayout>
 

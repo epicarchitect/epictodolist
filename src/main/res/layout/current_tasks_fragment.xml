@@ -7,7 +7,7 @@
         android:id="@+id/rv_container"
         style="@style/FrameLayout" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/button_create"
         style="@style/ImageView"
         android:layout_width="45dp"

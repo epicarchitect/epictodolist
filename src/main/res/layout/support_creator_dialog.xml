@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
 
@@ -25,13 +26,13 @@
                         android:gravity="center"
                         android:text="@string/give_coffee_to_the_creator_and_get" />
 
-                    <LinearLayout
+                    <LinearLayout tools:ignore="UseCompoundDrawables"
                         android:id="@+id/layout_crystals"
                         style="@style/HorizontalLinearLayout"
                         android:layout_margin="@dimen/margin"
                         android:gravity="center">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             app:srcCompat="@drawable/ic_crystal" />

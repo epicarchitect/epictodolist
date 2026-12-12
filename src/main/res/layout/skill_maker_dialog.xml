@@ -23,12 +23,13 @@
                         <ImageView
                             android:id="@+id/icon"
                             style="@style/IconLeft"
-                            android:contentDescription="0"
+                            android:contentDescription="@null"
                             app:srcCompat="@drawable/icon_0" />
 
                         <EditText
                             android:id="@+id/input_title"
                             style="@style/EditText"
+                            android:importantForAutofill="no"
                             android:layout_gravity="center"
                             android:layout_marginLeft="@dimen/small_margin"
                             android:hint="@string/title" />

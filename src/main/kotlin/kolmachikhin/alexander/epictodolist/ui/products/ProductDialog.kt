@@ -18,6 +18,7 @@ import kolmachikhin.alexander.epictodolist.ui.Dialog
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import kolmachikhin.alexander.epictodolist.ui.messages.MessageFragment
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
+import java.util.Locale
 
 class ProductDialog : Dialog<ProductModel>(R.layout.product_dialog) {
 
@@ -70,7 +71,12 @@ class ProductDialog : Dialog<ProductModel>(R.layout.product_dialog) {
         if (isUnlocked(model!!)) {
             tvProgressCount.text = MainActivity.ui!!.getString(R.string.unlocked)
         } else {
-            tvProgressCount.text = model!!.countParts.toString() + "/" + model!!.needCountParts
+            tvProgressCount.text = String.format(
+                Locale.getDefault(),
+                MainActivity.ui!!.getString(R.string.progress_count_format),
+                model!!.countParts,
+                model!!.needCountParts,
+            )
         }
     }
 

@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.ui.creator
 
+import android.annotation.SuppressLint
 import android.util.Log
 import android.widget.TextView
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
@@ -13,6 +14,7 @@ class SpeechMaster(private val tv: TextView) {
     private var onEndListener: OnEndListener? = null
     private var message = ""
 
+    @SuppressLint("DiscouragedApi")
     fun start(
         message: String,
         onEndListener: OnEndListener?,

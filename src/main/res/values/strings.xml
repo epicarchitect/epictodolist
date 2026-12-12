@@ -11,7 +11,6 @@
     <string name="widget_not_unlocked">You have not unlocked this widget!</string>
 
     <string name="ask">Ask</string>
-    <string name="choose_language">Choose language</string>
 
     <string name="brows">Brows</string>
     <string name="extras">Extras</string>
@@ -93,27 +92,13 @@
     <string name="continue_action">Continue</string>
     <string name="watch">Watch</string>
 
-    <string name="allow">Allow</string>
     <string name="open_source_on_github">Open source on GitHub</string>
-    <string name="read_privacy_policy">Read the Privacy Policy</string>
-    <string name="i_have_read_the_privacy_policy">I have read the privacy policy</string>
     <string name="unlock">Unlock</string>
     <string name="try_on">Try on</string>
     <string name="rate_the_creator">Rate the creator</string>
     <string name="no_internet_connection">No internet connection</string>
-    <string name="change_account">Change account</string>
     <string name="remove_hero">Remove hero</string>
     <string name="confirm_remove_hero">All your data will be erased. Are you sure you want to delete your hero?</string>
-    <string name="hero_has_been_deleted">Hero has been deleted</string>
-    <string name="new_version_available">A new version of the application is available on the Play Market!</string>
-    <string name="update">Update</string>
-    <string name="remind_me_later">Remind me later</string>
-    <string name="notification">Notification</string>
-    <string name="send">send</string>
-    <string name="take_the_creator_survey">Take the creator survey</string>
-    <string name="next">Next</string>
-    <string name="survey">Survey</string>
-    <string name="thanks_feedback">Thanks for the feedback. You help improve the project.</string>
     <string name="font_size">Font size</string>
     <string name="example">(Example)</string>
     <string name="hero_progress_graph">Progress graph</string>
@@ -150,10 +135,6 @@
     <string name="there_are_no_repeatable_tasks">There are no repeatable tasks.</string>
     <string name="there_are_no_challenges">There are no challenges.</string>
     <string name="there_are_no_notifications">There are no notifications.</string>
-    <string name="changes_have_been_accepted">Changes have been accepted</string>
-    <string name="change_ad_settings">Change ad settings</string>
-    <string name="please_log_in_to_your_account">Log in to your account</string>
-    <string name="sign_in_with_Google">Sign in with Google</string>
     <string name="support_creator_and_bonus">Support the creator (+BONUS)</string>
     <string name="thanks_for_your_support">Thanks for your support!</string>
     <string name="i_want_to_help_the_creator">I want to help the Creator!</string>
@@ -168,16 +149,12 @@
     <string name="music_settings_dialog_background_volume">BGM volume: %d%%</string>
     <string name="music_settings_dialog_file_loaded">File uploaded successfully</string>
     <string name="music_settings_dialog_file_not_loaded">Failed to load file</string>
-    <string name="music_settings_dialog_files_access_denied">No permission to access files</string>
     <string name="go_to_google_play">Go to Google Play</string>
-    <string name="telegram_channel_about_fashion_and_style">Telegram channel about fashion and style</string>
     <string name="other_creator_apps">Other Creator Apps</string>
-    <string name="friends_of_the_creator">Friends of the Creator</string>
     <string name="export_data">Export Data</string>
     <string name="import_data">Import Data</string>
     <string name="error">Error</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">I don\'t want 100 crystals, I want to play fair!</string>
-    <string name="subscribe">Subscribe</string>
 
     <string name="allow_analytics">Analytics and crash reports</string>
     <string name="allow_personalized_ads">Enable ad personalization</string>
@@ -185,5 +162,7 @@
     <string name="watch_video">Watch video</string>
     <string name="watch_a_video_for_5_crystals">Watch a video for 5 crystals?</string>
     <string name="watch_video_for_100_coins">Watch video for 100 coins?</string>
+    <string name="number_of_days_hint" translatable="false">30</string>
+    <string name="progress_count_format" translatable="false">%1$d/%2$d</string>
 
 </resources>

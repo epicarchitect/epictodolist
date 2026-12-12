@@ -68,6 +68,18 @@ android {
         buildConfig = true
     }
 
+    lint {
+        warningsAsErrors = true
+        checkDependencies = true
+        disable.addAll(
+            listOf(
+                "GradleDependency",
+                "NewerVersionAvailable",
+                "AndroidGradlePluginVersion",
+            ),
+        )
+    }
+
     buildTypes {
         debug {
             signingConfig = signingConfigs.getByName("debug")

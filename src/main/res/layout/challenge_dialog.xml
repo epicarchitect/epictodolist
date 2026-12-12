@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
@@ -29,15 +30,15 @@
                             android:id="@+id/progress_of_level"
                             style="@style/SecondaryTextView"
                             android:layout_gravity="center"
-                            android:text="0/0" />
+                            tools:text="0/0" />
 
                     </FrameLayout>
 
-                    <LinearLayout
+                    <LinearLayout tools:ignore="UseCompoundDrawables"
                         style="@style/HorizontalLinearLayout"
                         android:layout_marginTop="@dimen/small_margin">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             android:id="@+id/icon"
                             style="@style/IconLeft"
                             app:srcCompat="@drawable/icon_default" />
@@ -50,7 +51,7 @@
 
                     <LinearLayout style="@style/HorizontalLinearLayout">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/Line"
                             android:layout_marginTop="1dp"
                             android:layout_weight="1" />
@@ -62,7 +63,7 @@
                             android:gravity="center"
                             android:text="@string/tasks" />
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/Line"
                             android:layout_marginTop="1dp"
                             android:layout_weight="1" />
@@ -72,11 +73,11 @@
                     <TextView
                         android:id="@+id/tv_tasks"
                         style="@style/TextView"
-                        android:text="tasks" />
+                        tools:text="tasks" />
 
                     <LinearLayout style="@style/HorizontalLinearLayout">
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/Line"
                             android:layout_marginTop="1dp"
                             android:layout_weight="1" />
@@ -88,7 +89,7 @@
                             android:gravity="center"
                             android:text="@string/details" />
 
-                        <ImageView
+                        <ImageView android:contentDescription="@null"
                             style="@style/Line"
                             android:layout_marginTop="1dp"
                             android:layout_weight="1" />
@@ -98,17 +99,17 @@
                     <TextView
                         android:id="@+id/tv_status"
                         style="@style/TextView"
-                        android:text="status" />
+                        tools:text="status" />
 
                     <TextView
                         android:id="@+id/tv_count_completes"
                         style="@style/TextView"
-                        android:text="count completes" />
+                        tools:text="count completes" />
 
                     <TextView
                         android:id="@+id/tv_count_fails"
                         style="@style/TextView"
-                        android:text="count fails" />
+                        tools:text="count fails" />
 
                 </LinearLayout>
 

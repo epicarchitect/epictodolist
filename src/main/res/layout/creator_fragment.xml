@@ -92,7 +92,7 @@
             <!--                    android:background="?attr/selectableItemBackground"-->
             <!--                    android:padding="@dimen/margin">-->
 
-            <!--                    <ImageView-->
+            <!--                    <ImageView android:contentDescription="@null"-->
             <!--                        android:layout_width="50dp"-->
             <!--                        android:layout_height="50dp"-->
             <!--                        android:padding="6dp"-->
@@ -144,7 +144,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:padding="@dimen/margin">
 
-                    <ImageView
+                    <ImageView android:contentDescription="@null"
                         android:layout_width="50dp"
                         android:layout_height="50dp"
                         android:src="@drawable/ic_break_bad_habits" />
@@ -212,7 +212,7 @@
             android:id="@+id/rv_container"
             style="@style/FrameLayout" />
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/button_hide_questions"
             style="@style/ImageViewButton"
             android:layout_gravity="end|bottom"

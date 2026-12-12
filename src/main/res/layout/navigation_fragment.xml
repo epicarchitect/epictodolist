@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     style="@style/FrameLayout"
     android:layout_height="wrap_content"
     android:background="?attr/colorPrimaryDark"
+    tools:ignore="Overdraw"
     android:paddingStart="@dimen/small_margin"
     android:paddingEnd="@dimen/small_margin">
 

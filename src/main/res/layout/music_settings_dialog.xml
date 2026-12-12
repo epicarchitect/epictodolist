@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
 
@@ -15,7 +16,8 @@
 
             <ScrollView style="@style/ScrollView">
 
-                <LinearLayout style="@style/InnerLayoutScrollViewDialog">
+                <LinearLayout style="@style/InnerLayoutScrollViewDialog"
+                    android:orientation="vertical">
 
                     <LinearLayout style="@style/HorizontalLinearLayout">
 
@@ -25,7 +27,7 @@
                             android:layout_width="match_parent"
                             android:layout_gravity="center"
                             android:layout_weight="1"
-                            android:text="Volume musica di sottofondo: 0" />
+                            tools:text="Volume musica di sottofondo: 0" />
 
                         <SeekBar
                             android:id="@+id/seekbar_background_sound"
@@ -34,13 +36,14 @@
                             android:layout_weight="1" />
                     </LinearLayout>
 
-                    <Button
+                    <Button android:layout_width="match_parent"
                         android:id="@+id/button_select_background_sound"
                         style="@style/Button"
                         android:layout_marginTop="@dimen/margin"
                         android:layout_marginBottom="@dimen/margin"
                         android:layout_weight="0.5"
-                        android:text="@string/music_settings_dialog_select_background_music_button" />
+                        android:text="@string/music_settings_dialog_select_background_music_button"
+                        tools:ignore="InefficientWeight" />
                 </LinearLayout>
             </ScrollView>
         </LinearLayout>

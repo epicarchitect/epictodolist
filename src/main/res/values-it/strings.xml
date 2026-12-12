@@ -11,7 +11,6 @@
     <string name="widget_not_unlocked">Non hai ancora sbloccato questo oggetto!</string>
 
     <string name="ask">Chiedi</string>
-    <string name="choose_language">Seleziona la lingua</string>
 
     <string name="brows">Sopracciglia</string>
     <string name="extras">Extras</string>
@@ -94,26 +93,12 @@
     <string name="continue_action">Continua</string>
     <string name="watch">Guarda</string>
 
-    <string name="allow">Consenti</string>
-    <string name="read_privacy_policy">Leggi l\'Informativa sulla privacy</string>
-    <string name="i_have_read_the_privacy_policy">Ho letto la politica sulla privacy.</string>
     <string name="unlock">Sblocca.</string>
     <string name="try_on">Provalo.</string>
     <string name="rate_the_creator">Valuta il creatore.</string>
     <string name="no_internet_connection">Connessione Internet assente.</string>
-    <string name="change_account">Cambia account</string>
     <string name="remove_hero">Rimuovi l\'eroe.</string>
     <string name="confirm_remove_hero">Tutti i tuoi dati saranno cancellati. Sei sicuro di volere rimuovere l\'eroe?</string>
-    <string name="hero_has_been_deleted">L\'eroe è stato cancellato.</string>
-    <string name="new_version_available">Una nuova versione è disponibile nel Play Store!</string>
-    <string name="update">Aggiorna.</string>
-    <string name="remind_me_later">Ricordamelo più tardi.</string>
-    <string name="notification">Notifica.</string>
-    <string name="send">Mandami</string>
-    <string name="take_the_creator_survey">Puoi rispondere a un veloce sondaggio?</string>
-    <string name="next">Prossimo.</string>
-    <string name="survey">Sondaggio.</string>
-    <string name="thanks_feedback">Grazie per le tue risposte, ci aiuteranno a migliorare.</string>
     <string name="font_size">Dimensione font.</string>
     <string name="example">(Esempio)</string>
     <string name="hero_progress_graph">Grafico dei progressi</string>
@@ -150,10 +135,6 @@
     <string name="there_are_no_repeatable_tasks">Nessuna compito ricorrente attivo.</string>
     <string name="there_are_no_challenges">Nessuna sfida disponibile.</string>
     <string name="there_are_no_notifications">Nessuna nuova notifica.</string>
-    <string name="changes_have_been_accepted">Cambiamenti salvati con successo.</string>
-    <string name="change_ad_settings">Cambia impostazioni sulla pubblicità.</string>
-    <string name="please_log_in_to_your_account">Connetti il tuo account.</string>
-    <string name="sign_in_with_Google">Connettiti con Google.</string>
     <string name="support_creator_and_bonus">Supporta il creatore (+BONUS).</string>
     <string name="thanks_for_your_support">Grazie per il tuo supporto!</string>
     <string name="i_want_to_help_the_creator">Voglio aiutare il creatore!</string>
@@ -168,16 +149,12 @@
     <string name="music_settings_dialog_background_volume">Volume musica di sottofondo: %d%%</string>
     <string name="music_settings_dialog_file_loaded">il file è stato caricato con successo</string>
     <string name="music_settings_dialog_file_not_loaded">Impossibile caricare il file</string>
-    <string name="music_settings_dialog_files_access_denied">Nessuna autorizzazione per accedere ai file</string>
     <string name="go_to_google_play">Vai su Google Play</string>
-    <string name="telegram_channel_about_fashion_and_style">Canale Telegram su moda e stile</string>
     <string name="other_creator_apps">Altre app dal Creator</string>
-    <string name="friends_of_the_creator">Amici del Creatore</string>
     <string name="export_data">Esporta dati</string>
     <string name="import_data">Importa dati</string>
     <string name="error">Errore</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">Non voglio 100 cristalli, voglio giocare correttamente!</string>
-    <string name="subscribe">Iscriviti</string>
 
     <string name="allow_analytics">Analisi e rapporti sugli arresti anomali</string>
     <string name="allow_personalized_ads">Attiva la personalizzazione degli annunci</string>

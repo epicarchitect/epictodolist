@@ -7,7 +7,7 @@
     android:layout_margin="@dimen/small_margin"
     android:background="@drawable/square">
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/back_part"
         style="@style/SmallIcon"
         android:layout_width="80dp"
@@ -15,7 +15,7 @@
         android:padding="4dp"
         app:srcCompat="@drawable/man_back_hair_1" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/body"
         style="@style/SmallIcon"
         android:layout_width="80dp"
@@ -23,7 +23,7 @@
         android:padding="4dp"
         app:srcCompat="@drawable/man_body_0" />
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/part"
         style="@style/SmallIcon"
         android:layout_width="80dp"

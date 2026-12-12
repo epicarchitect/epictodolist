@@ -101,7 +101,7 @@
 
     <string-array name="learn_skills_nav_questions">
         <item>Come posso creare un\'attività?</item>
-        <item>Perchè ho bisogno di abilità?</item>
+        <item>Perché ho bisogno di abilità?</item>
         <item>Come posso migliorarle?</item>
     </string-array>
 
@@ -161,7 +161,7 @@
 
     <string-array name="learn_hero_nav_questions">
         <item>Perché mai dovrei averne bisogno?</item>
-        <item>Forza, intelligenza, creazione... cosa sono questi?</item>
+        <item>Forza, intelligenza, creazione… cosa sono questi?</item>
     </string-array>
 
     <string-array name="learn_hero_nav_answers">
@@ -197,14 +197,14 @@
 
     <!-- INVENTARIO NAV -->
 
-    <string name="learn_inventory_nav_message">Questo è il tuo inventario: qui puoi sbloccare nuove funzioni, vesti, temi, ecc...</string>
+    <string name="learn_inventory_nav_message">Questo è il tuo inventario: qui puoi sbloccare nuove funzioni, vesti, temi, ecc…</string>
 
     <string-array name="learn_inventory_nav_questions">
         <item>Dove trovo i vestiti? Voglio una tunica!</item>
     </string-array>
 
     <string-array name="learn_inventory_nav_answers">
-        <item>La tunica va prima guadagnata... o, meglio, sbloccata. Apri la sezione "Vestiti" e clicca sopra una di queste per farlo.</item>
+        <item>La tunica va prima guadagnata… o, meglio, sbloccata. Apri la sezione "Vestiti" e clicca sopra una di queste per farlo.</item>
     </string-array>
 
     <!-- PRODUCT DIALOG -->

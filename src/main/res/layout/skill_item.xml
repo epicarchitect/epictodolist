@@ -12,7 +12,7 @@
         android:id="@+id/right_side"
         style="@style/SwipeLinearLayout">
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/button_edit"
             style="@style/SwipeButtonEdit" />
 
@@ -22,7 +22,7 @@
         android:id="@+id/left_side"
         style="@style/SwipeLinearLayout">
 
-        <ImageButton
+        <ImageButton android:contentDescription="@null"
             android:id="@+id/button_delete"
             style="@style/SwipeButtonDelete" />
 
@@ -54,9 +54,9 @@
 
         </FrameLayout>
 
-        <LinearLayout style="@style/HorizontalLinearLayout">
+        <LinearLayout tools:ignore="UseCompoundDrawables" style="@style/HorizontalLinearLayout">
 
-            <ImageView
+            <ImageView android:contentDescription="@null"
                 android:id="@+id/icon"
                 style="@style/Icon"
                 app:srcCompat="@drawable/icon_default" />

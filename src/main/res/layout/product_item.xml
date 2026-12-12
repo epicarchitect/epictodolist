@@ -12,7 +12,7 @@
         android:background="?attr/selectableItemBackground"
         android:gravity="center">
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/icon"
             style="@style/Icon"
             app:srcCompat="@drawable/icon_default" />

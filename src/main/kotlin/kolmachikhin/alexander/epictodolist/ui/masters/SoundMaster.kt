@@ -1,10 +1,10 @@
 package kolmachikhin.alexander.epictodolist.ui.masters
 
 import android.media.MediaPlayer
-import android.net.Uri
 import android.util.Log
 import androidx.annotation.FloatRange
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Core.Companion.log
@@ -42,7 +42,7 @@ class SoundMaster(private val activity: AppCompatActivity) {
         try {
             backgroundPlayer?.release()
             backgroundPlayer =
-                MediaPlayer.create(activity, Uri.parse(getBackgroundSoundFilePath(activity)))
+                MediaPlayer.create(activity, getBackgroundSoundFilePath(activity).toUri())
             backgroundPlayer?.isLooping = true
             setPlayerVolume(backgroundPlayer, backgroundVolume)
             if (activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {

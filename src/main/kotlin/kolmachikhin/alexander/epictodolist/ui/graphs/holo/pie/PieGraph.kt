@@ -30,6 +30,8 @@ class PieGraph @JvmOverloads constructor(
     private var mInnerCircleRatio: Int
     private var mSlices = ArrayList<PieSlice>()
     private val mPaint = Paint()
+    private val mOuterRect = RectF()
+    private val mInnerRect = RectF()
     private var mSelectedIndex = -1
     private var mListener: OnSliceClickedListener? = null
     private var mDrawCompleted = false
@@ -63,8 +65,8 @@ class PieGraph @JvmOverloads constructor(
         for (slice in mSlices) {
             totalValue += slice.value
         }
-        val outerRect = RectF(midX - radius, midY - radius, midX + radius, midY + radius)
-        val innerRect = RectF(
+        mOuterRect.set(midX - radius, midY - radius, midX + radius, midY + radius)
+        mInnerRect.set(
             midX - innerRadius,
             midY - innerRadius,
             midX + innerRadius,
@@ -78,8 +80,8 @@ class PieGraph @JvmOverloads constructor(
                 count,
                 totalValue,
                 currentAngle,
-                outerRect,
-                innerRect,
+                mOuterRect,
+                mInnerRect,
             )
         }
         mDrawCompleted = true

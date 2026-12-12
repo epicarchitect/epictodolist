@@ -84,7 +84,7 @@
     </style>
 
     <style name="CheckBox" parent="Text">
-        <item name="android:buttonTint" tools:targetApi="lollipop">?attr/colorPrimaryDark</item>
+        <item name="android:buttonTint">?attr/colorPrimaryDark</item>
         <item name="android:layout_width">match_parent</item>
     </style>
 

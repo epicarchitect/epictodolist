@@ -6,7 +6,7 @@
     android:background="?attr/selectableItemBackground"
     android:padding="@dimen/margin">
 
-    <ImageView
+    <ImageView android:contentDescription="@null"
         android:id="@+id/icon"
         style="@style/Icon"
         app:srcCompat="@drawable/icon_default" />

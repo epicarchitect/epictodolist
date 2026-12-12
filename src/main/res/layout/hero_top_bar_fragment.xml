@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/BackgroundLayout"
     android:layout_height="44dp"
@@ -9,7 +10,7 @@
         style="@style/HorizontalLinearLayout"
         android:layout_gravity="center">
 
-        <FrameLayout
+        <FrameLayout android:layout_width="0dp"
             style="@style/FrameLayout"
             android:layout_weight="1">
 
@@ -22,7 +23,7 @@
                 android:id="@+id/progress_of_level"
                 style="@style/SecondaryTextView"
                 android:layout_gravity="center"
-                android:text="0/0" />
+                tools:text="0/0" />
 
             <TextView
                 android:id="@+id/level"
@@ -31,7 +32,7 @@
 
         </FrameLayout>
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             style="@style/SmallIcon"
             android:layout_marginLeft="@dimen/small_margin"
             app:srcCompat="@drawable/ic_coin" />
@@ -39,10 +40,10 @@
         <TextView
             android:id="@+id/coins"
             style="@style/TextView"
-            android:text="0" />
+            tools:text="0" />
 
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             style="@style/SmallIcon"
             app:srcCompat="@drawable/ic_crystal" />
 
@@ -50,9 +51,9 @@
             android:id="@+id/crystals"
             style="@style/TextView"
             android:layout_marginEnd="@dimen/small_margin"
-            android:text="0" />
+            tools:text="0" />
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/button_add_crystals"
             style="@style/SmallIcon"
             app:srcCompat="@drawable/ic_play" />

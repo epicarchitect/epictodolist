@@ -11,7 +11,6 @@
     <string name="widget_not_unlocked">Вы еще не разблокировали виджет заданий!</string>
 
     <string name="ask">Спросить</string>
-    <string name="choose_language">Выберите язык</string>
 
     <string name="brows">Брови</string>
     <string name="extras">Дополнения</string>
@@ -93,26 +92,12 @@
     <string name="continue_action">Продолжить</string>
     <string name="watch">Смотреть</string>
 
-    <string name="allow">Разрешить</string>
-    <string name="read_privacy_policy">Ознакомьтесь с политикой конфиденциальности</string>
-    <string name="i_have_read_the_privacy_policy">Я ознакомлен c политикой конфиденциальности</string>
     <string name="unlock">Разблокировать</string>
     <string name="try_on">Примерить</string>
     <string name="rate_the_creator">Поставить оценку создателю</string>
     <string name="no_internet_connection">Нет подключения к интернету</string>
-    <string name="change_account">Сменить аккаунт</string>
     <string name="remove_hero">Удалить героя</string>
     <string name="confirm_remove_hero">Все ваши данные будут стерты. Вы точно хотите удалить своего героя?</string>
-    <string name="hero_has_been_deleted">Герой был удален</string>
-    <string name="new_version_available">В Play Market доступна новая версия приложения!</string>
-    <string name="update">Обновить</string>
-    <string name="remind_me_later">Напомнить позже</string>
-    <string name="notification">Уведомление</string>
-    <string name="send">Отправить</string>
-    <string name="take_the_creator_survey">Пройти опрос создателя</string>
-    <string name="next">Дальше</string>
-    <string name="survey">Опрос</string>
-    <string name="thanks_feedback">Спасибо за обратную связь. Вы помогаете улучшать проект.</string>
     <string name="font_size">Размер текста</string>
     <string name="example">(Пример)</string>
     <string name="hero_progress_graph">График прогресса</string>
@@ -149,10 +134,6 @@
     <string name="there_are_no_repeatable_tasks">Повторяющиеся задания отсутствуют.</string>
     <string name="there_are_no_challenges">Вызовы отсутствуют.</string>
     <string name="there_are_no_notifications">Уведомления отсутствуют.</string>
-    <string name="changes_have_been_accepted">Изменения были приняты</string>
-    <string name="change_ad_settings">Изменить настроки рекламы</string>
-    <string name="please_log_in_to_your_account">Войдите в ваш аккаунт</string>
-    <string name="sign_in_with_Google">Войти через Google</string>
     <string name="support_creator_and_bonus">Поддержать создателя (+БОНУС)</string>
     <string name="thanks_for_your_support">Спасибо за вашу поддержку!</string>
     <string name="i_want_to_help_the_creator">Я хочу помочь Создателю!</string>
@@ -167,16 +148,12 @@
     <string name="music_settings_dialog_background_volume">Громкость фоновой музыки: %d%%</string>
     <string name="music_settings_dialog_file_loaded">Файл успешно загружен</string>
     <string name="music_settings_dialog_file_not_loaded">Не удалось загрузить файл</string>
-    <string name="music_settings_dialog_files_access_denied">Разрешение на доступ к файлам отсутствует</string>
     <string name="go_to_google_play">Перейти в Google Play</string>
-    <string name="telegram_channel_about_fashion_and_style">Телеграм канал о моде и стиле</string>
     <string name="other_creator_apps">Другие приложения Создателя</string>
-    <string name="friends_of_the_creator">Друзья Создателя</string>
     <string name="export_data">Экспорт данных</string>
     <string name="import_data">Импорт данных</string>
     <string name="error">Ошибка</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">Я не хочу 100 кристаллов, я хочу играть честно!</string>
-    <string name="subscribe">Подписаться</string>
 
     <string name="allow_analytics">Аналитика и отчёты о сбоях</string>
     <string name="allow_personalized_ads">Включить персонализацию рекламы</string>

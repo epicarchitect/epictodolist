@@ -25,8 +25,7 @@
     </style>
 
     <style name="Picker" parent="View">
-        <item name="android:numbersBackgroundColor" tools:targetApi="lollipop">?attr/colorPrimary
-        </item>
+        <item name="android:numbersBackgroundColor">?attr/colorPrimary</item>
         <item name="android:numbersTextColor" tools:ignore="NewApi">?attr/colorPrimaryDark</item>
         <item name="android:headerBackground">?attr/colorPrimaryDark</item>
         <item name="android:background">?attr/colorPrimary</item>
@@ -90,11 +89,5 @@
         <item name="android:layout_gravity">center</item>
     </style>
 
-    <style name="SurveyPoint" parent="ImageView">
-        <item name="android:layout_width">10dp</item>
-        <item name="android:layout_height">10dp</item>
-        <item name="android:layout_marginStart">@dimen/small_margin</item>
-        <item name="android:layout_marginEnd">@dimen/small_margin</item>
-    </style>
 
 </resources>

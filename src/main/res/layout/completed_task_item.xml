@@ -11,7 +11,7 @@
         android:id="@+id/right_side"
         style="@style/SwipeLinearLayout">
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/button_copy"
             style="@style/SwipeButtonCopy" />
 
@@ -21,7 +21,7 @@
         android:id="@+id/left_side"
         style="@style/SwipeLinearLayout">
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/button_delete"
             style="@style/SwipeButtonDelete" />
 
@@ -33,7 +33,7 @@
         android:background="?attr/selectableItemBackground"
         android:padding="@dimen/margin">
 
-        <ImageView
+        <ImageView android:contentDescription="@null"
             android:id="@+id/icon"
             style="@style/Icon"
             app:srcCompat="@drawable/icon_default" />

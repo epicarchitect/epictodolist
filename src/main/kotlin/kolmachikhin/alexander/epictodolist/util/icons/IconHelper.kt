@@ -4,9 +4,9 @@ import kolmachikhin.alexander.epictodolist.R
 
 object IconHelper {
 
-    private const val IC_VOID = R.drawable.ic_void
-    private const val ICON_DEFAULT = R.drawable.icon_default
-    private const val FRAME_DEFAULT = R.drawable.frame_default
+    private val IC_VOID = R.drawable.ic_void
+    private val ICON_DEFAULT = R.drawable.icon_default
+    private val FRAME_DEFAULT = R.drawable.frame_default
 
     val ICONS = intArrayOf(
         R.drawable.icon_0, R.drawable.icon_1, R.drawable.icon_2, R.drawable.icon_3,
