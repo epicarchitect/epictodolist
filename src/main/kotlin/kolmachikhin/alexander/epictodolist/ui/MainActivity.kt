@@ -13,7 +13,9 @@ import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.contract.ActivityResultContracts.GetContent
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.appwidget.tasks.TaskListWidget
 import kolmachikhin.alexander.epictodolist.logic.Core
@@ -82,12 +84,30 @@ class MainActivity : AppCompatActivity() {
         ui = UI(this)
         ui!!.themeMaster.attachTheme()
         setContentView(R.layout.main_activity)
+        window.decorView.setBackgroundColor(ui!!.colorPrimary)
+        val root = findViewById<FrameLayout>(R.id.root)
         heroTopBarContainer = findViewById(R.id.hero_top_bar_container)
         navContainer = findViewById(R.id.nav_container)
         navigationContainer = findViewById(R.id.navigation_container)
         dialogContainer = findViewById(R.id.dialog_container)
         messageContainer = findViewById(R.id.message_container)
         creatorContainer = findViewById(R.id.creator_container)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+            )
+            sideInsetLeft = insets.left
+            sideInsetRight = insets.right
+            v.setPadding(insets.left, 0, insets.right, 0)
+            for (container in listOfNotNull(dialogContainer, messageContainer, creatorContainer)) {
+                val params = container.layoutParams as FrameLayout.LayoutParams
+                params.leftMargin = -insets.left
+                params.rightMargin = -insets.right
+                container.layoutParams = params
+            }
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(root)
         Animations.init(this)
         loadingFragment = LoadingFragment(dialogContainer!!)
         loadingFragment!!.open()
@@ -132,6 +152,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val fontScale = getSharedPreferences(FontMaster.KEY_FONT_SCALE, MODE_PRIVATE)
+            .getFloat(FontMaster.KEY_FONT_SCALE, 1f)
+        newConfig.fontScale = fontScale
+        @Suppress("DEPRECATION")
+        resources.updateConfiguration(newConfig, resources.displayMetrics)
+        ViewCompat.requestApplyInsets(findViewById(R.id.root))
+        heroTopBarContainer?.let { ViewCompat.requestApplyInsets(it) }
+        navigationContainer?.let { ViewCompat.requestApplyInsets(it) }
+        dialogContainer?.let { ViewCompat.requestApplyInsets(it) }
+        messageContainer?.let { ViewCompat.requestApplyInsets(it) }
+        creatorContainer?.let { ViewCompat.requestApplyInsets(it) }
+    }
+
     override fun onPause() {
         super.onPause()
         if (core != null) core!!.statusLogic.endTimeUsing()
@@ -166,6 +201,8 @@ class MainActivity : AppCompatActivity() {
         var activity: MainActivity? = null
         var ui: UI? = null
         var core: Core? = null
+        var sideInsetLeft = 0
+        var sideInsetRight = 0
         var heroTopBarContainer: FrameLayout? = null
         var navContainer: FrameLayout? = null
         var navigationContainer: FrameLayout? = null

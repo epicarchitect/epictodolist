@@ -53,9 +53,7 @@ class InventoryFragment(container: ViewGroup) : UIFragment(R.layout.inventory_fr
         heroBody = HeroBodyFragment(heroBodyContainer)
         heroBody.add()
         setupSlotListeners()
-        val params = heroFrame.layoutParams
-        params.height = HeroBodyFragment.needHeight
-        heroFrame.layoutParams = params
+        HeroBodyFragment.applySquareSize(heroFrame)
         showHero()
         setContainerPet()
         setContainerTheme()

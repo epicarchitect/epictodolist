@@ -274,9 +274,29 @@ class HeroBodyFragment(container: ViewGroup) : UIFragment(R.layout.hero_body_fra
 
         // 43 is hero_frame margins
 
-        val needHeight: Int
-            get() = MainActivity.ui!!.displayMaster.screenWidth - MainActivity.ui!!.dp(43) - MainActivity.ui!!.dp(
-                43,
-            ) // 43 is hero_frame margins
+        fun applySquareSize(frame: FrameLayout) {
+            fun update() {
+                val display = MainActivity.ui!!.displayMaster
+                val params = frame.layoutParams
+                val margins = params as? ViewGroup.MarginLayoutParams
+                val horizontalMargins = (margins?.leftMargin ?: 0) + (margins?.rightMargin ?: 0)
+                val parentWidth = (frame.parent as? View)?.width ?: 0
+                val windowSide = minOf(display.screenWidth, display.screenHeight) - horizontalMargins
+                val side = if (parentWidth > 0) {
+                    minOf(windowSide, parentWidth - horizontalMargins)
+                } else {
+                    windowSide
+                }
+                if (params.width != side || params.height != side) {
+                    params.width = side
+                    params.height = side
+                    frame.layoutParams = params
+                }
+            }
+            update()
+            (frame.parent as? View)?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                update()
+            }
+        }
     }
 }

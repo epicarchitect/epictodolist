@@ -42,9 +42,7 @@ class HeroFragment(container: ViewGroup) : UIFragment(R.layout.hero_fragment, co
         MainActivity.core!!.statusLogic.updateTimeUsing()
         heroBody = HeroBodyFragment(heroBodyContainer)
         heroBody.add()
-        val params = heroFrame.layoutParams
-        params.height = HeroBodyFragment.needHeight
-        heroFrame.layoutParams = params
+        HeroBodyFragment.applySquareSize(heroFrame)
         set(buttonHeaddress, 100) { changeHeaddressVisibility() }
         set(buttonMusic) { MusicSettingDialog.open() }
         set(buttonEdit) { HeroMakerDialog.open(mainContainer) { select(MainNavigationFragment.HERO) } }

@@ -1,17 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
 
     <FrameLayout style="@style/ShadowLayoutDialog" />
 
-    <FrameLayout style="@style/MainLayoutDialog">
+    <FrameLayout
+        android:id="@+id/dialog_frame"
+        style="@style/MainLayoutDialog">
 
         <include layout="@layout/border_layout" />
 
-        <ScrollView style="@style/ScrollView">
+        <LinearLayout
+            android:id="@+id/picker_content"
+            style="@style/BackgroundLayoutDialog"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:orientation="vertical">
 
-            <LinearLayout style="@style/BackgroundLayoutDialog">
+            <ScrollView
+                style="@style/ScrollView"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                tools:ignore="InefficientWeight">
 
                 <FrameLayout style="@style/FrameLayout">
 
@@ -23,24 +35,24 @@
 
                 </FrameLayout>
 
+            </ScrollView>
 
-                <LinearLayout style="@style/HorizontalLinearLayout">
+            <LinearLayout style="@style/HorizontalLinearLayout">
 
-                    <ImageView android:contentDescription="@null"
-                        android:id="@+id/button_back"
-                        style="@style/ImageBack" />
+                <ImageView
+                    android:id="@+id/button_back"
+                    style="@style/ImageBack"
+                    android:contentDescription="@null" />
 
-                    <Button
-                        android:id="@+id/button_done"
-                        style="@style/Button"
-                        android:layout_margin="@dimen/margin"
-                        android:text="@string/done" />
-
-                </LinearLayout>
+                <Button
+                    android:id="@+id/button_done"
+                    style="@style/Button"
+                    android:layout_margin="@dimen/margin"
+                    android:text="@string/done" />
 
             </LinearLayout>
 
-        </ScrollView>
+        </LinearLayout>
 
     </FrameLayout>
 

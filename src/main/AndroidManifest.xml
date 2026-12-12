@@ -29,12 +29,10 @@
 
         <activity
             android:name=".ui.MainActivity"
-            android:configChanges="orientation|screenSize"
+            android:configChanges="mcc|mnc|layoutDirection|fontScale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode|colorMode"
             android:exported="true"
-            android:screenOrientation="portrait"
             android:theme="@style/Launcher"
-            android:windowSoftInputMode="stateHidden|adjustNothing"
-            tools:ignore="LockedOrientationActivity,DiscouragedApi">
+            android:windowSoftInputMode="stateHidden|adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

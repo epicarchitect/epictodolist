@@ -16,6 +16,9 @@ class DisplayMaster(private val activity: Activity) {
     val screenWidth: Int
         get() = activity.windowManager.currentWindowMetrics.bounds.width()
 
+    val screenHeight: Int
+        get() = activity.windowManager.currentWindowMetrics.bounds.height()
+
     fun hideKeyboard() {
         val imm = activity.getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
         var v = activity.currentFocus

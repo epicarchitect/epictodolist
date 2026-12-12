@@ -6,6 +6,7 @@
     </style>
 
     <style name="DefaultTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#F9D798</item>
         <item name="android:splitMotionEvents">false</item>
         <item name="android:forceDarkAllowed">false</item>
         <item name="colorPrimary">#F9D798</item>
@@ -20,6 +21,7 @@
     </style>
 
     <style name="IronTheme" parent="DefaultTheme">
+        <item name="android:windowBackground">#fff</item>
         <item name="colorPrimary">#fff</item>
         <item name="colorPrimaryDark">#333</item>
         <item name="colorPrimaryDarkRipple">#33B8B8B8</item>
@@ -30,6 +32,7 @@
     </style>
 
     <style name="PeachTheme" parent="DefaultTheme">
+        <item name="android:windowBackground">#FFB07A</item>
         <item name="colorPrimary">#FFB07A</item>
         <item name="colorPrimaryDark">#491D00</item>
         <item name="colorPrimaryDarkRipple">#339C8154</item>
@@ -40,6 +43,7 @@
     </style>
 
     <style name="WoodyTheme" parent="DefaultTheme">
+        <item name="android:windowBackground">#EBD5C1</item>
         <item name="colorPrimary">#EBD5C1</item>
         <item name="colorPrimaryDark">#461F01</item>
         <item name="colorPrimaryDarkRipple">#339B7963</item>
@@ -50,6 +54,7 @@
     </style>
 
     <style name="NightTheme" parent="DefaultTheme">
+        <item name="android:windowBackground">#DAE3F7</item>
         <item name="colorPrimary">#DAE3F7</item>
         <item name="colorPrimaryDark">#011046</item>
         <item name="colorPrimaryDarkRipple">#33A1A6BD</item>
@@ -60,6 +65,7 @@
     </style>
 
     <style name="PinkTheme" parent="DefaultTheme">
+        <item name="android:windowBackground">#FBDFFF</item>
         <item name="colorPrimary">#FBDFFF</item>
         <item name="colorPrimaryDark">#2E0130</item>
         <item name="colorPrimaryDarkRipple">#33C28AD1</item>

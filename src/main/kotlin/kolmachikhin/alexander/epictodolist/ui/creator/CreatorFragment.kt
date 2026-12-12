@@ -16,7 +16,6 @@ import kolmachikhin.alexander.epictodolist.ui.UIFragment
 import kolmachikhin.alexander.epictodolist.ui.animations.Animations
 import kolmachikhin.alexander.epictodolist.ui.creator.CreatorLearnDialog.Companion.openIfNotLearned
 import kolmachikhin.alexander.epictodolist.ui.hero.HeroBodyFragment
-import kolmachikhin.alexander.epictodolist.ui.hero.HeroBodyFragment.Companion.needHeight
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
 
 class CreatorFragment(container: ViewGroup) : UIFragment(R.layout.creator_fragment, container) {
@@ -46,9 +45,7 @@ class CreatorFragment(container: ViewGroup) : UIFragment(R.layout.creator_fragme
         creatorBody = HeroBodyFragment(creatorBodyContainer)
         creatorBody.setMode(HeroBodyFragment.CREATOR)
         creatorBody.add()
-        val params = creatorFrame.layoutParams
-        params.height = needHeight
-        creatorFrame.layoutParams = params
+        HeroBodyFragment.applySquareSize(creatorFrame)
         set(buttonRate) { MainActivity.ui!!.goToAppInStore() }
         set(buttonPrivacyPolicy) { MainActivity.ui!!.goToPrivacyPolicy() }
         set(buttonBreakBadHabits) { MainActivity.ui!!.goToBreakBadHabits() }
@@ -68,6 +65,14 @@ class CreatorFragment(container: ViewGroup) : UIFragment(R.layout.creator_fragme
 
         MainActivity.core!!.billingLogic.isAvailable.observeForever {
             buttonSupportCreator.isVisible = it
+        }
+
+        view.addOnLayoutChangeListener { _, _, _, _, bottom, _, _, _, oldBottom ->
+            val params = questionsLayout.layoutParams
+            if (questionsLayout.height > 0 && bottom != oldBottom && params.height != view.height) {
+                params.height = view.height
+                questionsLayout.layoutParams = params
+            }
         }
     }
 

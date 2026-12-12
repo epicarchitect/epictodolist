@@ -29,19 +29,24 @@ class SpeechMaster(private val tv: TextView) {
             timer = Timer()
         }
 
+        if (message.isEmpty()) {
+            stop()
+            return
+        }
+
         timer.scheduleAtFixedRate(
             object : TimerTask() {
                 var result = ""
-                val time = (message.length * PERIOD).toLong()
                 var cursor = 0
                 override fun run() {
+                    if (cursor >= message.length) return
                     isRunning = true
                     try {
                         result += message[cursor]
                         cursor++
                         MainActivity.activity!!.runOnUiThread {
                             tv.text = result
-                            if (time == (PERIOD * cursor).toLong()) {
+                            if (cursor == message.length) {
                                 stop()
                             }
                         }

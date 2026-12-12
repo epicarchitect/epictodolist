@@ -34,7 +34,6 @@ import kolmachikhin.alexander.epictodolist.ui.MakerDialog
 import kolmachikhin.alexander.epictodolist.ui.animations.Animations
 import kolmachikhin.alexander.epictodolist.ui.creator.CreatorLearnDialog
 import kolmachikhin.alexander.epictodolist.ui.hero.HeroBodyFragment
-import kolmachikhin.alexander.epictodolist.ui.hero.HeroBodyFragment.Companion.needHeight
 import kolmachikhin.alexander.epictodolist.ui.messages.MessageFragment.Companion.show
 import kolmachikhin.alexander.epictodolist.ui.navigation.text.TextNavigationFragment
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
@@ -109,9 +108,7 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
     private fun setupInitialViews() {
         heroBody = HeroBodyFragment(heroBodyContainer)
         heroBody.replace()
-        val params = heroFrame.layoutParams
-        params.height = needHeight
-        heroFrame.layoutParams = params
+        HeroBodyFragment.applySquareSize(heroFrame)
         set(buttonHeaddress, 100) { changeHeaddressVisibility() }
         set(buttonRandom, 100) { setByRandom() }
         set(gender0) { setGender(0) }
@@ -164,11 +161,14 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
     private fun setupInsets() {
         ViewCompat.requestApplyInsets(view) // kostil
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
-            val statusInsets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars())
-            val navigationInsets = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+            )
             v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                topMargin = statusInsets.top
-                bottomMargin = navigationInsets.bottom
+                topMargin = insets.top
+                bottomMargin = insets.bottom
+                leftMargin = insets.left
+                rightMargin = insets.right
             }
             WindowInsetsCompat.CONSUMED
         }

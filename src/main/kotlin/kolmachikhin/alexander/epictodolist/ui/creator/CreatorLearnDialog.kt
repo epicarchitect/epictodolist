@@ -61,6 +61,19 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
         creatorBody.setMode(HeroBodyFragment.CREATOR)
         creatorBody.add()
         creatorBody.hideLocation()
+        fun updateCreatorSize() {
+            val size = minOf(ui!!.dp(250), ui!!.displayMaster.screenHeight / 3)
+            val params = creatorFrame.layoutParams
+            if (params.width != size || params.height != size) {
+                params.width = size
+                params.height = size
+                creatorFrame.layoutParams = params
+            }
+        }
+        updateCreatorSize()
+        (creatorFrame.parent as? View)?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            updateCreatorSize()
+        }
         set(buttonGotIt) { closeDialog() }
         set(buttonQuestion0) { setTvMessage(model!!.getAnswer(0)) }
         set(buttonQuestion1) { setTvMessage(model!!.getAnswer(1)) }

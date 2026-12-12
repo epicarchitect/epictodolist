@@ -13,6 +13,9 @@ abstract class Dialog<M> : UIFragment {
     protected lateinit var mainLayout: FrameLayout
     protected lateinit var buttonBack: ImageView
     protected var tvTitle: TextView? = null
+    private var sideContentInitialized = false
+    private var sideContentLeft = 0
+    private var sideContentRight = 0
 
     var model: M? = null
 
@@ -28,6 +31,38 @@ abstract class Dialog<M> : UIFragment {
 
     override fun start() {
         set(buttonBack) { closeDialog() }
+        updateSideInsets()
+        mainLayout.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                updateSideInsets()
+            }
+        }
+    }
+
+    fun updateSideInsets() {
+        val left = MainActivity.sideInsetLeft
+        val right = MainActivity.sideInsetRight
+        for (i in 0 until mainLayout.childCount) {
+            val child = mainLayout.getChildAt(i)
+            val params = child.layoutParams as? ViewGroup.MarginLayoutParams
+            if (params != null &&
+                params.width == ViewGroup.LayoutParams.MATCH_PARENT &&
+                params.height != ViewGroup.LayoutParams.MATCH_PARENT
+            ) {
+                if (!sideContentInitialized) {
+                    sideContentLeft = params.leftMargin
+                    sideContentRight = params.rightMargin
+                    sideContentInitialized = true
+                }
+                val newLeft = maxOf(sideContentLeft, left)
+                val newRight = maxOf(sideContentRight, right)
+                if (params.leftMargin != newLeft || params.rightMargin != newRight) {
+                    params.leftMargin = newLeft
+                    params.rightMargin = newRight
+                    child.layoutParams = params
+                }
+            }
+        }
     }
 
     open fun openDialog() {

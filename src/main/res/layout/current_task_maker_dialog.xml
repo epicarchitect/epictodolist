@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/FrameLayout">
 
@@ -10,7 +11,9 @@
 
         <include layout="@layout/border_layout" />
 
-        <LinearLayout style="@style/BackgroundLayoutDialog">
+        <LinearLayout
+            style="@style/BackgroundLayoutDialog"
+            android:baselineAligned="false">
 
             <include layout="@layout/title_bar_with_done" />
 
@@ -71,10 +74,12 @@
             <FrameLayout
                 android:id="@+id/rv_container"
                 style="@style/FrameLayout"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:layout_marginStart="11dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginBottom="@dimen/margin" />
+                android:layout_marginBottom="@dimen/margin"
+                tools:ignore="InefficientWeight" />
 
         </LinearLayout>
 
