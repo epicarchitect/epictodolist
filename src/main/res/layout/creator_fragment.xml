@@ -161,6 +161,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                        android:id="@+id/tv_break_bad_habits_store"
                         style="@style/SecondaryTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

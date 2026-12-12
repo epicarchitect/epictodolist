@@ -27,6 +27,7 @@ class CreatorFragment(container: ViewGroup) : UIFragment(R.layout.creator_fragme
     private lateinit var buttonPrivacyPolicy: Button
     private lateinit var buttonGithub: Button
     private lateinit var buttonBreakBadHabits: FrameLayout
+    private lateinit var tvBreakBadHabitsStore: TextView
 
     private lateinit var questionsLayout: FrameLayout
     private lateinit var creatorFrame: FrameLayout
@@ -49,6 +50,9 @@ class CreatorFragment(container: ViewGroup) : UIFragment(R.layout.creator_fragme
         set(buttonRate) { MainActivity.ui!!.goToAppInStore() }
         set(buttonPrivacyPolicy) { MainActivity.ui!!.goToPrivacyPolicy() }
         set(buttonBreakBadHabits) { MainActivity.ui!!.goToBreakBadHabits() }
+        if (MainActivity.ui!!.isRuStoreInstalled()) {
+            tvBreakBadHabitsStore.text = MainActivity.ui!!.getString(R.string.go_to_rustore)
+        }
         set(buttonGithub) { MainActivity.ui!!.goToGithub() }
         set(buttonAsk) { showQuestions() }
         set(buttonHideQuestions) { hideQuestions() }
@@ -83,6 +87,7 @@ class CreatorFragment(container: ViewGroup) : UIFragment(R.layout.creator_fragme
         buttonPrivacyPolicy = find(R.id.button_privacy_policy)
         buttonHideQuestions = find(R.id.button_hide_questions)
         buttonBreakBadHabits = find(R.id.button_breakBadHabits)
+        tvBreakBadHabitsStore = find(R.id.tv_break_bad_habits_store)
         questionsLayout = find(R.id.questions_layout)
         buttonGithub = find(R.id.button_open_source_on_github)
         rvContainer = find(R.id.rv_container)

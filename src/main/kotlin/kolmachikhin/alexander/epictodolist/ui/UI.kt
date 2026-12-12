@@ -3,6 +3,7 @@ package kolmachikhin.alexander.epictodolist.ui
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -50,34 +51,38 @@ class UI(a: AppCompatActivity) {
     }
 
     fun goToBreakBadHabits() {
-        val name = "kolmachikhin.alexander.breakbadhabits"
-        try {
-            activity.startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    "market://details?id=$name".toUri(),
-                ),
-            )
-        } catch (e: ActivityNotFoundException) {
-            Log.w("EpicTodoList", e.message, e)
-            activity.startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    "https://play.google.com/store/apps/details?id=$name".toUri(),
-                ),
-            )
-        } catch (expected: Exception) {
-            Log.e("EpicTodoList", expected.message, expected)
-        }
+        openAppInStore("kolmachikhin.alexander.breakbadhabits")
+    }
+
+    fun isRuStoreInstalled() = try {
+        @Suppress("DEPRECATION")
+        activity.packageManager.getPackageInfo("ru.vk.store", 0)
+        true
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
     }
 
     fun goToAppInStore() {
-        val name = activity.packageName
+        openAppInStore(activity.packageName)
+    }
+
+    private fun openAppInStore(name: String) {
+        val ruStoreInstalled = isRuStoreInstalled()
+        val storeUri = if (ruStoreInstalled) {
+            "rustore://apps.rustore.ru/app/$name"
+        } else {
+            "market://details?id=$name"
+        }
+        val webUri = if (ruStoreInstalled) {
+            "https://www.rustore.ru/catalog/app/$name"
+        } else {
+            "https://play.google.com/store/apps/details?id=$name"
+        }
         try {
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "market://details?id=$name".toUri(),
+                    storeUri.toUri(),
                 ),
             )
         } catch (e: ActivityNotFoundException) {
@@ -85,7 +90,7 @@ class UI(a: AppCompatActivity) {
             activity.startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    "https://play.google.com/store/apps/details?id=$name".toUri(),
+                    webUri.toUri(),
                 ),
             )
         } catch (expected: Exception) {

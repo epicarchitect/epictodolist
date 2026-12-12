@@ -83,7 +83,7 @@
     <string name="are_you_sure_you_want_to_do_this">Are you sure you want to do this?</string>
     <string name="confirm_action">Confirm action</string>
     <string name="cancel">Cancel</string>
-    <string name="rate_epic_to_do_list_on_play_market">Rate Epic to-do list on Play Market</string>
+    <string name="rate_epic_to_do_list_on_play_market">Rate Epic to-do list in the app store</string>
     <string name="remind_in">Remind in:</string>
     <string name="new_task">New task</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -150,6 +150,7 @@
     <string name="music_settings_dialog_file_loaded">File uploaded successfully</string>
     <string name="music_settings_dialog_file_not_loaded">Failed to load file</string>
     <string name="go_to_google_play">Go to Google Play</string>
+    <string name="go_to_rustore">Go to RuStore</string>
     <string name="other_creator_apps">Other Creator Apps</string>
     <string name="export_data">Export Data</string>
     <string name="import_data">Import Data</string>

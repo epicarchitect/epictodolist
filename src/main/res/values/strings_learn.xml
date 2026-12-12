@@ -229,14 +229,14 @@
 
     <!-- CREATOR RATE APP OFFER -->
 
-    <string name="learn_creator_rate_app_offer_message">Hey, how do you like my app? Want to rate it on the Google Play?</string>
+    <string name="learn_creator_rate_app_offer_message">Hey, how do you like my app? Want to rate it in the app store?</string>
     <string-array name="learn_creator_rate_app_offer_questions">
         <item>Yes! Want to rate!</item>
         <item>Come on later</item>
         <item>No, I don\'t like…</item>
     </string-array>
     <string-array name="learn_creator_rate_app_offer_answers">
-        <item>Great! Now I\'ll move you to Google Play………</item>
+        <item>Great! Now I\'ll move you to the app store………</item>
         <item>Okay, when do you want to rate?</item>
         <item>That\'s too bad :(</item>
     </string-array>

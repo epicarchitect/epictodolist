@@ -229,7 +229,7 @@
 
     <!-- CREATOR RATE APP OFFER -->
 
-    <string name="learn_creator_rate_app_offer_message">Ciao. Come ti sembra quest\'app? Vorresti lasciarle un voto nel Play Store?</string>
+    <string name="learn_creator_rate_app_offer_message">Ciao. Come ti sembra quest\'app? Vorresti lasciarle un voto nello store di applicazioni?</string>
     <string-array name="learn_creator_rate_app_offer_questions">
         <item>Certo! Facciamolo subito.</item>
         <item>Ricordamelo più tardi.</item>

@@ -229,14 +229,14 @@
 
     <!-- CREATOR RATE APP OFFER -->
 
-    <string name="learn_creator_rate_app_offer_message">Хей, как тебе мое приложение? Хочешь оценить его в Google Play?</string>
+    <string name="learn_creator_rate_app_offer_message">Хей, как тебе мое приложение? Хочешь оценить его в магазине приложений?</string>
     <string-array name="learn_creator_rate_app_offer_questions">
         <item>Да! Хочу оценить!</item>
         <item>Давай попозже.</item>
         <item>Нет, мне не нравится…</item>
     </string-array>
     <string-array name="learn_creator_rate_app_offer_answers">
-        <item>Отлично! Сейчас я перемещу тебя в Google Play………</item>
+        <item>Отлично! Сейчас я перемещу тебя в магазин приложений………</item>
         <item>Хорошо, когда ты хочешь оценить?</item>
         <item>Очень жаль :(</item>
     </string-array>
