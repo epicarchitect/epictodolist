@@ -1,9 +1,7 @@
 package kolmachikhin.alexander.epictodolist.ui
 
 import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -17,6 +15,7 @@ import kolmachikhin.alexander.epictodolist.ui.masters.FragmentStackMaster
 import kolmachikhin.alexander.epictodolist.ui.masters.ResourceMaster
 import kolmachikhin.alexander.epictodolist.ui.masters.SoundMaster
 import kolmachikhin.alexander.epictodolist.ui.masters.ThemeMaster
+import kolmachikhin.alexander.epictodolist.util.store.StoreLinks
 import androidx.appcompat.R as AppCompatR
 
 @SuppressLint("StaticFieldLeak")
@@ -51,51 +50,13 @@ class UI(a: AppCompatActivity) {
     }
 
     fun goToBreakBadHabits() {
-        openAppInStore("kolmachikhin.alexander.breakbadhabits")
+        StoreLinks.openAppInStore(activity, "kolmachikhin.alexander.breakbadhabits")
     }
 
-    fun isRuStoreInstalled() = try {
-        @Suppress("DEPRECATION")
-        activity.packageManager.getPackageInfo("ru.vk.store", 0)
-        true
-    } catch (_: PackageManager.NameNotFoundException) {
-        false
-    }
+    fun isRuStoreInstalled() = StoreLinks.isRuStoreInstalled(activity)
 
     fun goToAppInStore() {
-        openAppInStore(activity.packageName)
-    }
-
-    private fun openAppInStore(name: String) {
-        val ruStoreInstalled = isRuStoreInstalled()
-        val storeUri = if (ruStoreInstalled) {
-            "rustore://apps.rustore.ru/app/$name"
-        } else {
-            "market://details?id=$name"
-        }
-        val webUri = if (ruStoreInstalled) {
-            "https://www.rustore.ru/catalog/app/$name"
-        } else {
-            "https://play.google.com/store/apps/details?id=$name"
-        }
-        try {
-            activity.startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    storeUri.toUri(),
-                ),
-            )
-        } catch (e: ActivityNotFoundException) {
-            Log.w("EpicTodoList", e.message, e)
-            activity.startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    webUri.toUri(),
-                ),
-            )
-        } catch (expected: Exception) {
-            Log.e("EpicTodoList", expected.message, expected)
-        }
+        StoreLinks.openAppInStore(activity, activity.packageName)
     }
 
     fun goToPrivacyPolicy() {

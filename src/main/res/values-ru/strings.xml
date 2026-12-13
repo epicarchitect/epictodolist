@@ -150,6 +150,7 @@
     <string name="music_settings_dialog_file_not_loaded">Не удалось загрузить файл</string>
     <string name="go_to_google_play">Перейти в Google Play</string>
     <string name="go_to_rustore">Перейти в RuStore</string>
+    <string name="update_available">Доступно обновление</string>
     <string name="other_creator_apps">Другие приложения Создателя</string>
     <string name="export_data">Экспорт данных</string>
     <string name="import_data">Импорт данных</string>

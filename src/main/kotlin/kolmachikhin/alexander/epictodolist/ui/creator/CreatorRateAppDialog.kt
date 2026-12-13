@@ -62,8 +62,8 @@ class CreatorRateAppDialog : CreatorLearnDialog(MainActivity.dialogContainer!!) 
 
         set(buttonQuestion0) {
             setTvMessage(model!!.getAnswer(0)) {
-                MainActivity.ui!!.goToAppInStore()
                 closeDialog()
+                MainActivity.core!!.storeLogic.requestReview(MainActivity.activity!!)
             }
         }
 

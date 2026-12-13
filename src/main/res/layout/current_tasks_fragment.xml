@@ -3,9 +3,47 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/FrameLayout">
 
-    <FrameLayout
-        android:id="@+id/rv_container"
-        style="@style/FrameLayout" />
+    <LinearLayout
+        style="@style/LinearLayout"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/update_offer"
+            style="@style/HorizontalLinearLayout"
+            android:layout_margin="@dimen/margin"
+            android:background="@drawable/border"
+            android:foreground="?attr/selectableItemBackground"
+            android:padding="@dimen/margin"
+            android:visibility="gone">
+
+            <ImageView android:contentDescription="@null"
+                style="@style/SmallIcon"
+                app:srcCompat="@drawable/ic_update" />
+
+            <TextView
+                style="@style/TextView"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/small_margin"
+                android:text="@string/update_available"
+                android:textStyle="bold" />
+
+            <ImageView android:contentDescription="@null"
+                style="@style/SmallIcon"
+                android:scaleX="-1"
+                app:srcCompat="@drawable/ic_back" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/rv_container"
+            style="@style/FrameLayout"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+    </LinearLayout>
 
     <ImageView android:contentDescription="@null"
         android:id="@+id/button_create"

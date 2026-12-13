@@ -236,7 +236,7 @@
         <item>Нет, мне не нравится…</item>
     </string-array>
     <string-array name="learn_creator_rate_app_offer_answers">
-        <item>Отлично! Сейчас я перемещу тебя в магазин приложений………</item>
+        <item>Отлично! Сейчас я попрошу тебя оценить приложение………</item>
         <item>Хорошо, когда ты хочешь оценить?</item>
         <item>Очень жаль :(</item>
     </string-array>

@@ -151,6 +151,7 @@
     <string name="music_settings_dialog_file_not_loaded">Impossibile caricare il file</string>
     <string name="go_to_google_play">Vai su Google Play</string>
     <string name="go_to_rustore">Vai su RuStore</string>
+    <string name="update_available">Aggiornamento disponibile</string>
     <string name="other_creator_apps">Altre app dal Creator</string>
     <string name="export_data">Esporta dati</string>
     <string name="import_data">Importa dati</string>

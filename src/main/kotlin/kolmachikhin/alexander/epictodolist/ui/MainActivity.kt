@@ -145,6 +145,7 @@ class MainActivity : AppCompatActivity() {
             core!!.taskListWidgetLogic.update()
             core!!.restartLogic.checkAll()
             core!!.statusLogic.startTimeUsing()
+            core!!.storeLogic.onResume()
 
             if (isPostNotificationsShouldBeRequested()) {
                 requestPostNotificationsPermission()
@@ -175,7 +176,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (core != null) core!!.statusLogic.startTimeUsing()
+        if (core != null) {
+            core!!.statusLogic.startTimeUsing()
+            core!!.storeLogic.onResume()
+        }
         ui!!.soundMaster.playBackground()
     }
 

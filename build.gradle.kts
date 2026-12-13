@@ -49,6 +49,18 @@ android {
         buildConfigField("String", "APPMETRICA_API_KEY", "\"$appMetricaApiKey\"")
     }
 
+    flavorDimensions += "store"
+
+    productFlavors {
+        create("googleplay") {
+            dimension = "store"
+        }
+
+        create("rustore") {
+            dimension = "store"
+        }
+    }
+
     signingConfigs {
         getByName("debug") {
             storeFile = file(signingStoreFile)
@@ -116,6 +128,10 @@ dependencies {
     implementation("com.github.devsideal:VectorChildFinder:1.0.0")
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
     implementation("com.daimajia.swipelayout:library:1.2.0")
+    add("googleplayImplementation", "com.google.android.play:app-update:2.1.0")
+    add("googleplayImplementation", "com.google.android.play:review:2.0.2")
+    add("rustoreImplementation", "ru.rustore.sdk:appupdate:10.6.0")
+    add("rustoreImplementation", "ru.rustore.sdk:review:11.0.0")
     detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
 }
 
@@ -135,7 +151,7 @@ tasks.named<Detekt>("detekt") {
 }
 
 tasks.named("check") {
-    dependsOn("detekt")
+    dependsOn("detekt", "lintGoogleplayDebug", "lintRustoreDebug")
 }
 
 configurations.configureEach {

@@ -23,6 +23,7 @@ import kolmachikhin.alexander.epictodolist.logic.settings.SettingsLogic
 import kolmachikhin.alexander.epictodolist.logic.skills.SkillsLogic
 import kolmachikhin.alexander.epictodolist.logic.sound.SoundLogic
 import kolmachikhin.alexander.epictodolist.logic.status.StatusLogic
+import kolmachikhin.alexander.epictodolist.logic.store.StoreLogic
 import kolmachikhin.alexander.epictodolist.logic.tasks.completed.CompletedTasksLogic
 import kolmachikhin.alexander.epictodolist.logic.tasks.current.CurrentTasksLogic
 import kolmachikhin.alexander.epictodolist.logic.tasks.repeatable.RepeatableTasksLogic
@@ -56,6 +57,7 @@ class Core private constructor(applicationContext: Context) {
     lateinit var dataExportLogic: DataExportLogic
     lateinit var dataImportLogic: DataImportLogic
     lateinit var appStateLogic: AppStateLogic
+    lateinit var storeLogic: StoreLogic
 
     init {
         Log.d("Core", "Core::init")
@@ -105,6 +107,7 @@ class Core private constructor(applicationContext: Context) {
         dataExportLogic = DataExportLogic(this)
         dataImportLogic = DataImportLogic(this)
         appStateLogic = AppStateLogic(this)
+        storeLogic = StoreLogic(this)
         logics.add(statusLogic)
         logics.add(skillsLogic)
         logics.add(notificationsLogic)
@@ -125,6 +128,7 @@ class Core private constructor(applicationContext: Context) {
         logics.add(dataExportLogic)
         logics.add(dataImportLogic)
         logics.add(appStateLogic)
+        logics.add(storeLogic)
     }
 
     private fun postInitLogic() {
