@@ -40,6 +40,10 @@ standard-library:
   UseOrEmpty:
     active: false
 
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+
 style:
   UnnecessaryFullyQualifiedName:
     active: true
