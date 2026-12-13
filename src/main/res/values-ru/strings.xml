@@ -153,7 +153,10 @@
     <string name="update_available">Доступно обновление</string>
     <string name="other_creator_apps">Другие приложения Создателя</string>
     <string name="export_data">Экспорт данных</string>
+    <string name="export_data_saved">Файл резервной копии создан: %1$s</string>
+    <string name="export_data_error">Не удалось экспортировать данные</string>
     <string name="import_data">Импорт данных</string>
+    <string name="import_data_error">Не удалось импортировать данные</string>
     <string name="import_data_confirmation">Импорт заменит все текущие данные. Резервная копия будет создана автоматически. Продолжить?</string>
     <string name="import_error_invalid_file">Некорректный файл резервной копии</string>
     <string name="import_error_backup_failed">Не удалось создать резервную копию</string>

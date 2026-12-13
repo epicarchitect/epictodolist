@@ -154,7 +154,10 @@
     <string name="update_available">Aggiornamento disponibile</string>
     <string name="other_creator_apps">Altre app dal Creator</string>
     <string name="export_data">Esporta dati</string>
+    <string name="export_data_saved">File di backup creato: %1$s</string>
+    <string name="export_data_error">Impossibile esportare i dati</string>
     <string name="import_data">Importa dati</string>
+    <string name="import_data_error">Impossibile importare i dati</string>
     <string name="import_data_confirmation">L\'importazione sostituirà tutti i dati attuali. Verrà creato automaticamente un backup. Continuare?</string>
     <string name="import_error_invalid_file">File di backup non valido</string>
     <string name="import_error_backup_failed">Impossibile creare una copia di backup</string>

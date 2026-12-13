@@ -42,6 +42,8 @@ class StorePlatformImpl(context: Context) : StorePlatform {
     }
 
     override fun checkForUpdate() {
+        // Продуктовое решение: при установленном RuStore
+        // направляем пользователя в RuStore-версию без проверки Play.
         if (StoreLinks.isRuStoreInstalled(context)) {
             setStoreUpdateAvailable(false)
             return

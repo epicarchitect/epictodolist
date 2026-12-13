@@ -154,7 +154,10 @@
     <string name="update_available">Update available</string>
     <string name="other_creator_apps">Other Creator Apps</string>
     <string name="export_data">Export Data</string>
+    <string name="export_data_saved">Backup file created: %1$s</string>
+    <string name="export_data_error">Could not export data</string>
     <string name="import_data">Import Data</string>
+    <string name="import_data_error">Could not import data</string>
     <string name="import_data_confirmation">Import will replace all current data. A backup copy will be created automatically. Continue?</string>
     <string name="import_error_invalid_file">Invalid backup file</string>
     <string name="import_error_backup_failed">Failed to create a backup copy</string>

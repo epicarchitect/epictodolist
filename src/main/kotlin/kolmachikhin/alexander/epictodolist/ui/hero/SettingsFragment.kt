@@ -103,12 +103,18 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
             MainActivity.core!!.dataExportLogic.exportData(
                 object : ExportDataCallback {
                     override fun onCompleted(file: File?) {
-                        MessageFragment.show("Saved to: " + file!!.path, 10)
+                        MessageFragment.show(
+                            MainActivity.activity!!.getString(
+                                R.string.export_data_saved,
+                                file!!.path,
+                            ),
+                            10,
+                        )
                     }
 
                     override fun onError(throwable: Throwable?) {
                         MessageFragment.show(
-                            "${MainActivity.ui!!.getString(R.string.error)}:${throwable!!.message}".trimIndent(),
+                            MainActivity.ui!!.getString(R.string.export_data_error),
                             10,
                         )
                     }
@@ -136,14 +142,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
 
                             override fun onError(throwable: Throwable) {
                                 runOnMainThread {
-                                    MessageFragment.show(
-                                        "${
-                                            MainActivity.ui!!.getString(
-                                                R.string.error,
-                                            )
-                                        }: ${throwable.message}".trimIndent(),
-                                        10,
-                                    )
+                                    MessageFragment.show(importErrorMessage(throwable), 10)
                                 }
                             }
                         },
@@ -152,6 +151,13 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
             }
         }
     }
+
+    private fun importErrorMessage(throwable: Throwable): String =
+        if (throwable is IllegalArgumentException || throwable is IllegalStateException) {
+            throwable.message ?: MainActivity.ui!!.getString(R.string.import_data_error)
+        } else {
+            MainActivity.ui!!.getString(R.string.import_data_error)
+        }
 
     private fun setupPrivacyPolicyButton() {
         set(buttonPrivacyPolicy) {
