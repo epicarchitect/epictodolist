@@ -155,6 +155,9 @@
     <string name="other_creator_apps">Other Creator Apps</string>
     <string name="export_data">Export Data</string>
     <string name="import_data">Import Data</string>
+    <string name="import_data_confirmation">Import will replace all current data. A backup copy will be created automatically. Continue?</string>
+    <string name="import_error_invalid_file">Invalid backup file</string>
+    <string name="import_error_backup_failed">Failed to create a backup copy</string>
     <string name="error">Error</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">I don\'t want 100 crystals, I want to play fair!</string>
 

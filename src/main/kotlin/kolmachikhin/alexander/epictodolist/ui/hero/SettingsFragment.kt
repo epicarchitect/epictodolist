@@ -12,7 +12,6 @@ import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
 import android.widget.TextView
 import kolmachikhin.alexander.epictodolist.App
-import kolmachikhin.alexander.epictodolist.App.Companion.runOnBackgroundThread
 import kolmachikhin.alexander.epictodolist.App.Companion.runOnMainThread
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.AppDatabase
@@ -123,32 +122,32 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
             MainActivity.activity!!.launchGetContentActivity("application/json") { uri: Uri? ->
                 if (uri == null) return@launchGetContentActivity
 
-                runOnBackgroundThread {
-                    try {
-                        MainActivity.core!!.dataImportLogic.importData(
-                            uri,
-                            object : ImportDataCallback {
-                                override fun onCompleted() {
-                                    MainActivity.ui!!.restart()
-                                }
+                ConfirmDialog.open(
+                    MainActivity.ui!!.getString(R.string.import_data_confirmation),
+                ) { confirmed ->
+                    if (!confirmed) return@open
 
-                                override fun onError(throwable: Throwable) {
-                                    throwable.printStackTrace()
-                                    runOnMainThread {
-                                        MessageFragment.show(
-                                            "${
-                                                MainActivity.ui!!.getString(
-                                                    R.string.error,
-                                                )
-                                            }: ${throwable.message}".trimIndent(),
-                                            10,
-                                        )
-                                    }
+                    MainActivity.core!!.dataImportLogic.importData(
+                        uri,
+                        object : ImportDataCallback {
+                            override fun onCompleted() {
+                                MainActivity.ui!!.restart()
+                            }
+
+                            override fun onError(throwable: Throwable) {
+                                runOnMainThread {
+                                    MessageFragment.show(
+                                        "${
+                                            MainActivity.ui!!.getString(
+                                                R.string.error,
+                                            )
+                                        }: ${throwable.message}".trimIndent(),
+                                        10,
+                                    )
                                 }
-                            },
-                        )
-                    } catch (ignored: Throwable) {
-                    }
+                            }
+                        },
+                    )
                 }
             }
         }

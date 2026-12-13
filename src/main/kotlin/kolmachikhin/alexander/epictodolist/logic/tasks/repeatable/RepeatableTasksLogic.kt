@@ -73,6 +73,12 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
         return task
     }
 
+    fun cancelAll() {
+        for (task in tasks) {
+            cancelRepeatableTask(task)
+        }
+    }
+
     fun getNextDateCreate(task: RepeatableTaskModel): Long {
         val timeMaster = TimeMaster()
         val today = timeMaster.todayOfWeek

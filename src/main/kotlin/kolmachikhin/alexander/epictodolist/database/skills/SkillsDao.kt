@@ -19,6 +19,9 @@ interface SkillsDao {
     @Delete
     fun delete(model: SkillModel)
 
+    @Query("DELETE FROM skills")
+    fun clear()
+
     @Query("SELECT * FROM skills")
     fun getLiveList(): LiveData<List<SkillModel>>
 }

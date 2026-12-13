@@ -19,6 +19,9 @@ interface IncompleteProductsDao {
     @Delete
     fun delete(model: IncompleteProductModel)
 
+    @Query("DELETE FROM incomplete_products")
+    fun clear()
+
     @Query("SELECT * FROM incomplete_products")
     fun getLiveList(): LiveData<List<IncompleteProductModel>>
 

@@ -21,6 +21,9 @@ interface IncompleteAchievementsDao {
     @Query("SELECT * FROM incomplete_achievements WHERE id = :id")
     fun getById(id: Int): IncompleteAchievementModel?
 
+    @Query("DELETE FROM incomplete_achievements")
+    fun clear()
+
     @Query("SELECT * FROM incomplete_achievements")
     fun getLiveList(): LiveData<List<IncompleteAchievementModel>>
 

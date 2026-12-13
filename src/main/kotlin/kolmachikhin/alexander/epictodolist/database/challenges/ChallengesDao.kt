@@ -18,6 +18,9 @@ interface ChallengesDao {
     @Delete
     fun delete(model: ChallengeModel)
 
+    @Query("DELETE FROM challenges")
+    fun clear()
+
     @Query("SELECT * FROM challenges")
     fun getLiveList(): LiveData<List<ChallengeModel>>
 }

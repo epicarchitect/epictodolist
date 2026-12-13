@@ -19,6 +19,9 @@ interface CurrentTasksDao {
     @Delete
     fun delete(model: CurrentTaskModel)
 
+    @Query("DELETE FROM current_tasks")
+    fun clear()
+
     @Query("SELECT * FROM current_tasks")
     fun getLiveList(): LiveData<List<CurrentTaskModel>>
 }

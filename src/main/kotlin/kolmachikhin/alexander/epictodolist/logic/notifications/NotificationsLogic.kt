@@ -106,6 +106,12 @@ class NotificationsLogic(core: Core) : Logic(core) {
         return notification
     }
 
+    fun cancelAll() {
+        for (notification in notifications) {
+            cancelNotification(notification)
+        }
+    }
+
     fun sendNotification(notification: NotificationModel) {
         createChannelAndGroup()
 

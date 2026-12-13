@@ -19,6 +19,9 @@ interface NotificationsDao {
     @Delete
     fun delete(model: NotificationModel)
 
+    @Query("DELETE FROM notifications")
+    fun clear()
+
     @Query("SELECT * FROM notifications")
     fun getLiveList(): LiveData<List<NotificationModel>>
 }

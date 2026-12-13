@@ -19,6 +19,9 @@ interface RepeatableTasksDao {
     @Delete
     fun delete(model: RepeatableTaskModel)
 
+    @Query("DELETE FROM repeatable_tasks")
+    fun clear()
+
     @Query("SELECT * FROM repeatable_tasks")
     fun getLiveList(): LiveData<List<RepeatableTaskModel>>
 }

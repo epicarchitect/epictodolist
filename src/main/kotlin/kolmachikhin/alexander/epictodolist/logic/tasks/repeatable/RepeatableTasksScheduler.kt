@@ -20,9 +20,10 @@ class RepeatableTasksScheduler : BroadcastReceiver() {
             if (isVoid(task)) return@with
 
             if (task.notCreateIfExists) {
-                core.currentTasksLogic.currentTasks.firstOrNull { currentTask ->
+                val taskExists = core.currentTasksLogic.currentTasks.any { currentTask ->
                     task.content == currentTask.content && task.skillId == currentTask.skillId
-                }.let {
+                }
+                if (taskExists) {
                     core.repeatableTasksLogic.installRepeatableTask(task)
                     return@with
                 }

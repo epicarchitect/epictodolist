@@ -154,6 +154,9 @@
     <string name="other_creator_apps">Другие приложения Создателя</string>
     <string name="export_data">Экспорт данных</string>
     <string name="import_data">Импорт данных</string>
+    <string name="import_data_confirmation">Импорт заменит все текущие данные. Резервная копия будет создана автоматически. Продолжить?</string>
+    <string name="import_error_invalid_file">Некорректный файл резервной копии</string>
+    <string name="import_error_backup_failed">Не удалось создать резервную копию</string>
     <string name="error">Ошибка</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">Я не хочу 100 кристаллов, я хочу играть честно!</string>
 

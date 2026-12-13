@@ -129,6 +129,12 @@ class ChallengesLogic(core: Core) : Logic(core) {
         }
     }
 
+    fun cancelAll() {
+        for (challenge in challenges) {
+            cancelChallengeChecker(challenge)
+        }
+    }
+
     fun create(challenge: ChallengeModel): ChallengeModel {
         challenge.id = core.statusLogic.nextId
         challenge.isActive = true
