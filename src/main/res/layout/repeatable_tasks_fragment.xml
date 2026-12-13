@@ -13,7 +13,7 @@
         android:layout_gravity="center"
         android:layout_margin="@dimen/margin" />
 
-    <ImageView android:contentDescription="@null"
+    <ImageView android:contentDescription="@string/add_task"
         android:id="@+id/button_create"
         style="@style/ImageView"
         android:layout_width="45dp"

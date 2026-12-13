@@ -54,6 +54,10 @@ class ModelOrderManager<M : Model>(context: Context, tag: String) {
         preferences.edit { putString(KEY, Gson().toJson(list)) }
     }
 
+    fun clear() {
+        preferences.edit { remove(KEY) }
+    }
+
     val savedOrderIdList: ArrayList<Int>
         get() {
             val json = preferences.getString(KEY, "")

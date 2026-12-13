@@ -15,9 +15,7 @@ import kolmachikhin.alexander.epictodolist.App
 import kolmachikhin.alexander.epictodolist.App.Companion.runOnMainThread
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.AppDatabase
-import kolmachikhin.alexander.epictodolist.database.creator.CreatorRepository
-import kolmachikhin.alexander.epictodolist.database.hero.HeroRepository
-import kolmachikhin.alexander.epictodolist.database.status.StatusRepository
+import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.dataexport.DataExportLogic.ExportDataCallback
 import kolmachikhin.alexander.epictodolist.logic.dataimport.DataImportLogic.ImportDataCallback
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
@@ -39,6 +37,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
     private lateinit var buttonSkipLearned: Button
     private lateinit var buttonExportData: Button
     private lateinit var buttonImportData: Button
+    private lateinit var buttonRestoreBackup: Button
     private lateinit var buttonPrivacyPolicy: Button
     private lateinit var buttonRemoveHero: Button
     private lateinit var buttonBack: ImageView
@@ -63,6 +62,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
         buttonSkipLearned = find(R.id.button_skip_learned)
         buttonExportData = find(R.id.button_export_data)
         buttonImportData = find(R.id.button_import_data)
+        buttonRestoreBackup = find(R.id.button_restore_backup)
         buttonPrivacyPolicy = find(R.id.button_privacy_policy_settings)
         buttonRemoveHero = find(R.id.button_remove_hero)
         fontBar = find(R.id.font_bar)
@@ -76,6 +76,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
         setupBackButton()
         setupExportButton()
         setupImportButton()
+        setupRestoreBackupButton()
         setupPrivacyPolicyButton()
         setupDoneButton()
         setupLearnedButtons()
@@ -152,6 +153,30 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
         }
     }
 
+    private fun setupRestoreBackupButton() {
+        set(buttonRestoreBackup) {
+            ConfirmDialog.open(
+                MainActivity.ui!!.getString(R.string.import_data_confirmation),
+            ) { confirmed ->
+                if (!confirmed) return@open
+
+                MainActivity.core!!.dataImportLogic.restoreLastBackup(
+                    object : ImportDataCallback {
+                        override fun onCompleted() {
+                            MainActivity.ui!!.restart()
+                        }
+
+                        override fun onError(throwable: Throwable) {
+                            runOnMainThread {
+                                MessageFragment.show(importErrorMessage(throwable), 10)
+                            }
+                        }
+                    },
+                )
+            }
+        }
+    }
+
     private fun importErrorMessage(throwable: Throwable): String =
         if (throwable is IllegalArgumentException || throwable is IllegalStateException) {
             throwable.message ?: MainActivity.ui!!.getString(R.string.import_data_error)
@@ -196,14 +221,31 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
                 if (yes1) {
                     ConfirmDialog.open(MainActivity.ui!!.getString(R.string.confirm_remove_hero)) { yes2 ->
                         if (yes2) {
-                            AppDatabase.getInstance(context).clearAllTables()
-                            HeroRepository.getInstance(context).clearData()
-                            CreatorRepository.getInstance(context).clearData()
-                            StatusRepository.getInstance(context).clearData()
-                            MainActivity.ui!!.restart()
+                            clearAllData()
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private fun clearAllData() {
+        MainActivity.core!!.notificationsLogic.cancelAll()
+        MainActivity.core!!.repeatableTasksLogic.cancelAll()
+        MainActivity.core!!.challengesLogic.cancelAll()
+        MainActivity.core!!.appStateLogic.clearOrder()
+        App.runOnBackgroundThread {
+            try {
+                AppDatabase.getInstance(context).clearAllTables()
+            } catch (expected: Throwable) {
+                runOnMainThread {
+                    MessageFragment.show(MainActivity.ui!!.getString(R.string.error), 10)
+                }
+                return@runOnBackgroundThread
+            }
+            runOnMainThread {
+                Core.destroy()
+                MainActivity.ui!!.restart()
             }
         }
     }

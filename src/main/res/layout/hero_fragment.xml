@@ -18,7 +18,7 @@
                 android:paddingLeft="@dimen/margin"
                 android:paddingRight="@dimen/margin">
 
-                <ImageView android:contentDescription="@null"
+                <ImageView android:contentDescription="@string/edit_hero"
                     android:id="@+id/button_edit"
                     style="@style/SmallIcon"
                     app:srcCompat="@drawable/ic_edit_dark" />
@@ -30,7 +30,7 @@
                     android:layout_weight="1"
                     tools:text="Александр" />
 
-                <ImageView android:contentDescription="@null"
+                <ImageView android:contentDescription="@string/settings"
                     android:id="@+id/button_settings"
                     style="@style/SmallIcon"
                     app:srcCompat="@drawable/ic_settings" />
@@ -53,14 +53,14 @@
 
                 </FrameLayout>
 
-                <ImageView android:contentDescription="@null"
+                <ImageView android:contentDescription="@string/toggle_headdress"
                     android:id="@+id/button_headdress"
                     style="@style/SmallIcon"
                     android:layout_gravity="center|end"
                     android:layout_marginEnd="@dimen/small_margin"
                     app:srcCompat="@drawable/ic_headdress_hide" />
 
-                <ImageView android:contentDescription="@null"
+                <ImageView android:contentDescription="@string/music"
                     android:id="@+id/button_music"
                     style="@style/SmallIcon"
                     android:layout_gravity="center|start"

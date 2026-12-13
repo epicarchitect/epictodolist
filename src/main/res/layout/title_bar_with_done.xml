@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/HorizontalLinearLayout">
 
-    <ImageView android:contentDescription="@null"
+    <ImageView android:contentDescription="@string/back"
         android:id="@+id/button_back"
         style="@style/ImageBack" />
 
@@ -11,7 +11,7 @@
         style="@style/TitleTextView"
         android:layout_weight="1" />
 
-    <ImageView android:contentDescription="@null"
+    <ImageView android:contentDescription="@string/done"
         android:id="@+id/button_done"
         style="@style/ImageDone" />
 

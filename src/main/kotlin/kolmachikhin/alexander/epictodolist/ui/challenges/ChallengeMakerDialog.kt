@@ -63,12 +63,13 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
         etTitle.setText(model!!.title)
         etCountDays.setText(model!!.needDays.toString())
         icon.setImageResource(model!!.iconRes())
-        icon.contentDescription = model!!.iconId.toString()
+        icon.tag = model!!.iconId
+        icon.contentDescription = MainActivity.ui!!.getString(R.string.select_icon)
     }
 
     override fun done(): ChallengeModel {
         model!!.title = etTitle.text.toString()
-        model!!.iconId = icon.contentDescription.toString().toInt()
+        model!!.iconId = icon.tag as Int
         var countDays = 0
         try {
             countDays = etCountDays.text.toString().toInt()
@@ -96,7 +97,7 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
 
     private fun setIcon(iconId: Int) {
         icon.setImageResource(getIcon(iconId))
-        icon.contentDescription = iconId.toString()
+        icon.tag = iconId
     }
 
     companion object {

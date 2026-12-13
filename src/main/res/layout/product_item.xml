@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     style="@style/ProductBorderLayout"
-    android:layout_height="175dp">
+    android:layout_height="wrap_content"
+    android:minHeight="175dp">
 
     <LinearLayout
         style="@style/ProductMainLayout"

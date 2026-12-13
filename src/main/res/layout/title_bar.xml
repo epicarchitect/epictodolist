@@ -4,7 +4,7 @@
     style="@style/HorizontalLinearLayout"
     tools:ignore="UseCompoundDrawables">
 
-    <ImageView android:contentDescription="@null"
+    <ImageView android:contentDescription="@string/back"
         android:id="@+id/button_back"
         style="@style/ImageBack" />
 

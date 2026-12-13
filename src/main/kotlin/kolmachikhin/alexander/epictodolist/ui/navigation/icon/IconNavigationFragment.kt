@@ -47,9 +47,11 @@ class IconNavigationFragment(
     fun addButton(
         id: Int,
         iconRes: Int,
+        contentDescription: String,
         onSelectListener: OnSelectListener,
     ) {
         val f = IconNavButtonFragment(iconRes, buttonsContainer)
+        f.view.contentDescription = contentDescription
         f.onSelectListener = OnSelectListener {
             for (key in buttonsMap.keys) {
                 val nav = buttonsMap[key]

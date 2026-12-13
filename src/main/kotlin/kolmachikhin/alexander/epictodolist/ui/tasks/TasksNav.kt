@@ -26,9 +26,21 @@ class TasksNav : NavFragment(R.layout.tasks_nav) {
     override fun start() {
         navigation = IconNavigationFragment(IconNavigationFragment.TOP, navigationContainer)
         navigation.replace()
-        navigation.addButton(CURRENT, R.drawable.nav_tasks) { setNav(CURRENT) }
-        navigation.addButton(REPEATABLE, R.drawable.nav_repeatable_tasks) { setNav(REPEATABLE) }
-        navigation.addButton(COMPLETED, R.drawable.nav_completed_tasks) { setNav(COMPLETED) }
+        navigation.addButton(
+            CURRENT,
+            R.drawable.nav_tasks,
+            MainActivity.ui!!.getString(R.string.current_tasks),
+        ) { setNav(CURRENT) }
+        navigation.addButton(
+            REPEATABLE,
+            R.drawable.nav_repeatable_tasks,
+            MainActivity.ui!!.getString(R.string.copy_tasks),
+        ) { setNav(REPEATABLE) }
+        navigation.addButton(
+            COMPLETED,
+            R.drawable.nav_completed_tasks,
+            MainActivity.ui!!.getString(R.string.completed_tasks),
+        ) { setNav(COMPLETED) }
         select(CURRENT)
     }
 

@@ -19,9 +19,21 @@ class HeroNav : NavFragment(R.layout.hero_nav) {
     override fun start() {
         navigation = IconNavigationFragment(IconNavigationFragment.TOP, navigationContainer)
         navigation.replace()
-        navigation.addButton(HERO, R.drawable.nav_hero) { setNav(HERO) }
-        navigation.addButton(INVENTORY, R.drawable.nav_inventory) { setNav(INVENTORY) }
-        navigation.addButton(CREATOR, R.drawable.nav_creator) { setNav(CREATOR) }
+        navigation.addButton(
+            HERO,
+            R.drawable.nav_hero,
+            MainActivity.ui!!.getString(R.string.hero),
+        ) { setNav(HERO) }
+        navigation.addButton(
+            INVENTORY,
+            R.drawable.nav_inventory,
+            MainActivity.ui!!.getString(R.string.inventory),
+        ) { setNav(INVENTORY) }
+        navigation.addButton(
+            CREATOR,
+            R.drawable.nav_creator,
+            MainActivity.ui!!.getString(R.string.creator),
+        ) { setNav(CREATOR) }
         select(HERO)
     }
 

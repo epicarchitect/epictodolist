@@ -7,7 +7,7 @@
 
     <string name="check_your_task_list">Controlla i tuoi compiti!</string>
     <string name="there_are_no_tasks">Non ci sono compiti.</string>
-    <string name="loading">Caricamento窶ｦ</string>
+    <string name="loading">Caricamento…</string>
     <string name="widget_not_unlocked">Non hai ancora sbloccato questo oggetto!</string>
 
     <string name="ask">Chiedi</string>
@@ -161,6 +161,16 @@
     <string name="import_data_confirmation">L\'importazione sostituirà tutti i dati attuali. Verrà creato automaticamente un backup. Continuare?</string>
     <string name="import_error_invalid_file">File di backup non valido</string>
     <string name="import_error_backup_failed">Impossibile creare una copia di backup</string>
+    <string name="import_error_backup_not_found">Nessun backup dell\'importazione trovato</string>
+    <string name="import_error_unsupported_version">Il backup è stato creato da una versione più recente dell\'app</string>
+    <string name="restore_backup">Ripristina l\'ultimo backup</string>
+    <string name="back">Indietro</string>
+    <string name="add_skill">Aggiungi abilità</string>
+    <string name="add_challenge">Aggiungi sfida</string>
+    <string name="edit_hero">Modifica eroe</string>
+    <string name="music">Musica</string>
+    <string name="toggle_headdress">Mostra o nascondi il copricapo</string>
+    <string name="get_crystals">Ottieni cristalli</string>
     <string name="error">Errore</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">Non voglio 100 cristalli, voglio giocare correttamente!</string>
 

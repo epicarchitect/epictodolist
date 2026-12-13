@@ -3,6 +3,7 @@ package kolmachikhin.alexander.epictodolist.logic.appstate
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import kolmachikhin.alexander.epictodolist.BuildConfig
+import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.AppDatabase
 import kolmachikhin.alexander.epictodolist.database.Model
 import kolmachikhin.alexander.epictodolist.database.achievements.AchievementsRepository
@@ -80,7 +81,13 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     fun applyAppStateFromJson(json: JsonObject) {
-        val state = appStateFromJson(json)
+        val state = try {
+            appStateFromJson(json)
+        } catch (expected: IllegalArgumentException) {
+            throw expected
+        } catch (expected: Exception) {
+            throw IllegalArgumentException(getString(R.string.import_error_invalid_file), expected)
+        }
         val database = AppDatabase.getInstance(context)
         database.runInTransaction {
             database.incompleteAchievementsDao().clear()
@@ -137,9 +144,17 @@ class AppStateLogic(core: Core) : Logic(core) {
 
     override fun postInit() {}
 
+    fun clearOrder() {
+        currentTasksOrderManager.clear()
+        repeatableTasksOrderManager.clear()
+        challengesOrderManager.clear()
+        skillsOrderManager.clear()
+    }
+
     fun appStateJson() = appStateToJson(appState)
 
     private fun appStateToJson(state: AppState) = JsonObject().apply {
+        addProperty("formatVersion", FORMAT_VERSION)
         addProperty("epicVersion", state.epicVersion)
         add("achievements", achievementsToJson(state.achievements))
         add("challenges", challengesToJson(state.challenges))
@@ -159,25 +174,44 @@ class AppStateLogic(core: Core) : Logic(core) {
         add("skillsOrder", JsonUtils.intListToJsonArray(state.skillsOrder))
     }
 
-    private fun appStateFromJson(json: JsonObject) = AppState(
-        json["epicVersion"].asInt,
-        achievementsFromJsonArray(json["achievements"].asJsonArray),
-        challengesFromJsonArray(json["challenges"].asJsonArray),
-        creatorFromJson(json["creator"].asJsonObject),
-        heroFromJson(json["hero"].asJsonObject),
-        notificationsFromJsonArray(json["notifications"].asJsonArray),
-        productsFromJsonArray(json["products"].asJsonArray),
-        settingsFromJson(json["settings"].asJsonObject),
-        skillsFromJsonArray(json["skills"].asJsonArray),
-        statusFromJson(json["status"].asJsonObject),
-        completedTasksFromJsonArray(json["completedTasks"].asJsonArray),
-        currentTasksFromJsonArray(json["currentTasks"].asJsonArray),
-        repeatableTasksFromJsonArray(json["repeatableTasks"].asJsonArray),
-        JsonUtils.intListFromJsonArray(json["currentTasksOrder"].asJsonArray),
-        JsonUtils.intListFromJsonArray(json["repeatableTasksOrder"].asJsonArray),
-        JsonUtils.intListFromJsonArray(json["challengesOrder"].asJsonArray),
-        JsonUtils.intListFromJsonArray(json["skillsOrder"].asJsonArray),
-    )
+    private fun appStateFromJson(json: JsonObject): AppState {
+        validateFormatVersion(json)
+        for (key in REQUIRED_SINGLETON_KEYS) {
+            val element = json.get(key)
+            if (element == null || element.isJsonNull) {
+                throw IllegalArgumentException(getString(R.string.import_error_invalid_file))
+            }
+        }
+        return AppState(
+            json.int("epicVersion"),
+            achievementsFromJsonArray(json.array("achievements")),
+            challengesFromJsonArray(json.array("challenges")),
+            creatorFromJson(json.obj("creator")),
+            heroFromJson(json.obj("hero")),
+            notificationsFromJsonArray(json.array("notifications")),
+            productsFromJsonArray(json.array("products")),
+            settingsFromJson(json.obj("settings")),
+            skillsFromJsonArray(json.array("skills")),
+            statusFromJson(json.obj("status")),
+            completedTasksFromJsonArray(json.array("completedTasks")),
+            currentTasksFromJsonArray(json.array("currentTasks")),
+            repeatableTasksFromJsonArray(json.array("repeatableTasks")),
+            JsonUtils.intListFromJsonArray(json.array("currentTasksOrder")),
+            JsonUtils.intListFromJsonArray(json.array("repeatableTasksOrder")),
+            JsonUtils.intListFromJsonArray(json.array("challengesOrder")),
+            JsonUtils.intListFromJsonArray(json.array("skillsOrder")),
+        )
+    }
+
+    private fun validateFormatVersion(json: JsonObject) {
+        val formatVersion = json.get("formatVersion")
+            ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+            ?.asInt
+            ?: FORMAT_VERSION
+        if (formatVersion > FORMAT_VERSION) {
+            throw IllegalArgumentException(getString(R.string.import_error_unsupported_version))
+        }
+    }
 
     private fun achievementsToJson(models: List<IncompleteAchievementModel>?): JsonArray {
         val array = JsonArray()
@@ -309,12 +343,12 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun statusFromJson(json: JsonObject) = StatusModel(
-        json["idCounter"].asInt,
-        json["earnedCoins"].asInt,
-        json["wastedCoins"].asInt,
-        json["earnedCrystals"].asInt,
-        json["wastedCrystals"].asInt,
-        json["timeInApp"].asLong,
+        json.int("idCounter"),
+        json.int("earnedCoins"),
+        json.int("wastedCoins"),
+        json.int("earnedCrystals"),
+        json.int("wastedCrystals"),
+        json.long("timeInApp"),
     )
 
     private fun skillToJson(model: SkillModel?): JsonObject {
@@ -328,11 +362,11 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun skillFromJson(json: JsonObject) = SkillModel(
-        json["id"].asInt,
-        json["title"].asString,
-        json["attribute"].asInt,
-        json["iconId"].asInt,
-        json["progress"].asInt,
+        json.int("id"),
+        json.string("title"),
+        json.int("attribute"),
+        json.int("iconId"),
+        json.int("progress"),
     )
 
     private fun settingsToJson(model: SettingsModel?): JsonObject {
@@ -345,10 +379,10 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun settingsFromJson(json: JsonObject) = SettingsModel(
-        json["showTitleNav"].asBoolean,
-        json["showNewTaskNotification"].asBoolean,
+        json.boolean("showTitleNav"),
+        json.boolean("showNewTaskNotification"),
         "-1",
-        json["showHeaddress"].asBoolean,
+        json.boolean("showHeaddress"),
     )
 
     private fun productToJson(model: IncompleteProductModel?): JsonObject {
@@ -360,9 +394,9 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun productFromJson(json: JsonObject) = IncompleteProductModel(
-        json["id"].asInt,
-        json["type"].asInt,
-        json["countParts"].asInt,
+        json.int("id"),
+        json.int("type"),
+        json.int("countParts"),
     )
 
     private fun notificationToJson(model: NotificationModel?): JsonObject {
@@ -375,10 +409,10 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun notificationFromJson(json: JsonObject) = NotificationModel(
-        json["id"].asInt,
-        json["title"].asString,
-        json["content"].asString,
-        json["time"].asLong,
+        json.int("id"),
+        json.string("title"),
+        json.string("content"),
+        json.long("time"),
     )
 
     private fun heroToJson(model: HeroModel?): JsonObject {
@@ -408,26 +442,26 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun heroFromJson(json: JsonObject) = HeroModel(
-        json["name"].asString,
-        json["progress"].asInt,
-        json["gender"].asInt,
-        json["coins"].asInt,
-        json["crystals"].asInt,
-        json["strength"].asInt,
-        json["intellect"].asInt,
-        json["creation"].asInt,
-        json["health"].asInt,
-        json["location"].asInt,
-        json["backWeapon"].asInt,
-        json["ears"].asInt,
-        json["body"].asInt,
-        json["extras"].asInt,
-        json["beard"].asInt,
-        json["eyes"].asInt,
-        json["brows"].asInt,
-        json["hair"].asInt,
-        json["colorBody"].asInt,
-        json["colorHair"].asInt,
+        json.string("name"),
+        json.int("progress"),
+        json.int("gender"),
+        json.int("coins"),
+        json.int("crystals"),
+        json.int("strength"),
+        json.int("intellect"),
+        json.int("creation"),
+        json.int("health"),
+        json.int("location"),
+        json.int("backWeapon"),
+        json.int("ears"),
+        json.int("body"),
+        json.int("extras"),
+        json.int("beard"),
+        json.int("eyes"),
+        json.int("brows"),
+        json.int("hair"),
+        json.int("colorBody"),
+        json.int("colorHair"),
     )
 
     private fun creatorToJson(model: CreatorModel?): JsonObject {
@@ -438,7 +472,7 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun creatorFromJson(json: JsonObject) = CreatorModel(
-        JsonUtils.boolListFromJsonArray(json["learnList"].asJsonArray),
+        JsonUtils.boolListFromJsonArray(json.array("learnList")),
     )
 
     private fun achievementToJson(model: IncompleteAchievementModel?): JsonObject {
@@ -449,8 +483,8 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun achievementFromJson(json: JsonObject) = IncompleteAchievementModel(
-        json["id"].asInt,
-        json["isAchieved"].asBoolean,
+        json.int("id"),
+        json.boolean("isAchieved"),
     )
 
     private fun challengeToJson(model: ChallengeModel?): JsonObject {
@@ -468,15 +502,15 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun challengeFromJson(json: JsonObject) = ChallengeModel(
-        json["id"].asInt,
-        json["title"].asString,
-        challengeTasksFromJsonArray(json["tasks"].asJsonArray),
-        json["iconId"].asInt,
-        json["isActive"].asBoolean,
-        json["currentDay"].asInt,
-        json["needDays"].asInt,
-        json["countFails"].asInt,
-        json["countCompletes"].asInt,
+        json.int("id"),
+        json.string("title"),
+        challengeTasksFromJsonArray(json.array("tasks")),
+        json.int("iconId"),
+        json.boolean("isActive"),
+        json.int("currentDay"),
+        json.int("needDays"),
+        json.int("countFails"),
+        json.int("countCompletes"),
     )
 
     private fun challengeTaskToJson(model: ChallengeTaskModel?): JsonObject {
@@ -488,9 +522,9 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun challengeTaskFromJson(json: JsonObject) = ChallengeTaskModel(
-        json["id"].asInt,
-        currentTaskFromJson(json["currentTask"].asJsonObject),
-        json["isCompleted"].asBoolean,
+        json.int("id"),
+        currentTaskFromJson(json.obj("currentTask")),
+        json.boolean("isCompleted"),
     )
 
     private fun repeatableTaskToJson(model: RepeatableTaskModel?): JsonObject {
@@ -503,13 +537,13 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun repeatableTaskFromJson(json: JsonObject) = RepeatableTaskModel(
-        json["id"].asInt,
-        json["content"].asString,
-        json["difficulty"].asInt,
-        json["skillId"].asInt,
-        JsonUtils.boolListFromJsonArray(json["copyDays"].asJsonArray),
-        json["copyTime"].asLong,
-        json["notCreateIfExists"].asBoolean,
+        json.int("id"),
+        json.string("content"),
+        json.int("difficulty"),
+        json.int("skillId"),
+        JsonUtils.boolListFromJsonArray(json.array("copyDays")),
+        json.long("copyTime"),
+        json.boolean("notCreateIfExists"),
     )
 
     private fun completedTaskToJson(model: CompletedTaskModel?): JsonObject {
@@ -521,12 +555,12 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun completedTaskFromJson(json: JsonObject) = CompletedTaskModel(
-        json["id"].asInt,
-        json["content"].asString,
-        json["difficulty"].asInt,
-        json["skillId"].asInt,
-        json["completionDate"].asLong,
-        json["isDeleted"].asBoolean,
+        json.int("id"),
+        json.string("content"),
+        json.int("difficulty"),
+        json.int("skillId"),
+        json.long("completionDate"),
+        json.boolean("isDeleted"),
     )
 
     private fun currentTaskToJson(model: CurrentTaskModel?): JsonObject {
@@ -537,11 +571,11 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun currentTaskFromJson(json: JsonObject) = CurrentTaskModel(
-        json["id"].asInt,
-        json["content"].asString,
-        json["difficulty"].asInt,
-        json["skillId"].asInt,
-        JsonUtils.intListFromJsonArray(json["notificationIds"].asJsonArray),
+        json.int("id"),
+        json.string("content"),
+        json.int("difficulty"),
+        json.int("skillId"),
+        JsonUtils.intListFromJsonArray(json.array("notificationIds")),
     )
 
     private fun taskToJson(model: TaskModel?): JsonObject {
@@ -558,5 +592,34 @@ class AppStateLogic(core: Core) : Logic(core) {
         if (model == null) return json
         json.addProperty("id", model.id)
         return json
+    }
+
+    private fun JsonObject.int(name: String): Int = get(name)?.takeIf { !it.isJsonNull }?.asInt ?: 0
+
+    private fun JsonObject.long(name: String): Long = get(name)?.takeIf { !it.isJsonNull }?.asLong ?: 0L
+
+    private fun JsonObject.string(name: String): String = get(name)?.takeIf { !it.isJsonNull }?.asString ?: ""
+
+    private fun JsonObject.boolean(name: String): Boolean = get(name)?.takeIf { !it.isJsonNull }?.asBoolean ?: false
+
+    private fun JsonObject.array(name: String): JsonArray = when {
+        !has(name) || get(name).isJsonNull -> JsonArray()
+        else -> get(name).asJsonArray
+    }
+
+    private fun JsonObject.obj(name: String): JsonObject = when {
+        !has(name) || get(name).isJsonNull -> JsonObject()
+        else -> get(name).asJsonObject
+    }
+
+    companion object {
+        private const val FORMAT_VERSION = 1
+
+        private val REQUIRED_SINGLETON_KEYS = listOf(
+            "creator",
+            "hero",
+            "settings",
+            "status",
+        )
     }
 }

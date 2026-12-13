@@ -58,12 +58,13 @@ class SkillMakerDialog : MakerDialog<SkillModel>(R.layout.skill_maker_dialog) {
         inputTitle.setText(model!!.title)
         spinnerAttributes.setSelection(model!!.attribute)
         icon.setImageResource(model!!.iconRes())
-        icon.contentDescription = model!!.iconId.toString()
+        icon.tag = model!!.iconId
+        icon.contentDescription = MainActivity.ui!!.getString(R.string.select_icon)
     }
 
     override fun done(): SkillModel {
         model!!.title = inputTitle.text.toString()
-        model!!.iconId = icon.contentDescription.toString().toInt()
+        model!!.iconId = icon.tag as Int
         model!!.attribute = spinnerAttributes.selectedItemPosition
         return if (modeCreate) {
             MainActivity.core!!.skillsLogic.create(model!!)
@@ -103,7 +104,7 @@ class SkillMakerDialog : MakerDialog<SkillModel>(R.layout.skill_maker_dialog) {
 
     private fun setIcon(iconId: Int) {
         icon.setImageResource(getIcon(iconId))
-        icon.contentDescription = iconId.toString() + ""
+        icon.tag = iconId
     }
 
     companion object {

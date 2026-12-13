@@ -27,9 +27,21 @@ class MainNavigationFragment(container: ViewGroup) :
         navigation = IconNavigationFragment(IconNavigationFragment.BOTTOM, fragmentContainer)
         navigation.isHandleWindowInsets = true
         navigation.replace()
-        navigation.addButton(TASKS, R.drawable.nav_tasks) { setNav(TASKS) }
-        navigation.addButton(SKILLS, R.drawable.nav_skills) { setNav(SKILLS) }
-        navigation.addButton(HERO, R.drawable.nav_hero) { setNav(HERO) }
+        navigation.addButton(
+            TASKS,
+            R.drawable.nav_tasks,
+            MainActivity.ui!!.getString(R.string.tasks),
+        ) { setNav(TASKS) }
+        navigation.addButton(
+            SKILLS,
+            R.drawable.nav_skills,
+            MainActivity.ui!!.getString(R.string.skills),
+        ) { setNav(SKILLS) }
+        navigation.addButton(
+            HERO,
+            R.drawable.nav_hero,
+            MainActivity.ui!!.getString(R.string.hero),
+        ) { setNav(HERO) }
     }
 
     private fun setNav(id: Int) {

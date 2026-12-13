@@ -18,9 +18,21 @@ class SkillsNav : NavFragment(R.layout.skills_nav) {
     override fun start() {
         navigation = IconNavigationFragment(IconNavigationFragment.TOP, navigationContainer)
         navigation.replace()
-        navigation.addButton(SKILLS, R.drawable.nav_skills) { setNav(SKILLS) }
-        navigation.addButton(CHALLENGES, R.drawable.nav_challenges) { setNav(CHALLENGES) }
-        navigation.addButton(ACHIEVEMENTS, R.drawable.nav_achievements) { setNav(ACHIEVEMENTS) }
+        navigation.addButton(
+            SKILLS,
+            R.drawable.nav_skills,
+            MainActivity.ui!!.getString(R.string.skills),
+        ) { setNav(SKILLS) }
+        navigation.addButton(
+            CHALLENGES,
+            R.drawable.nav_challenges,
+            MainActivity.ui!!.getString(R.string.challenges),
+        ) { setNav(CHALLENGES) }
+        navigation.addButton(
+            ACHIEVEMENTS,
+            R.drawable.nav_achievements,
+            MainActivity.ui!!.getString(R.string.achievements),
+        ) { setNav(ACHIEVEMENTS) }
         select(SKILLS)
     }
 

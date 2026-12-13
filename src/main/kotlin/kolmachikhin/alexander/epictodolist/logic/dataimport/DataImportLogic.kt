@@ -10,6 +10,7 @@ import kolmachikhin.alexander.epictodolist.App.Companion.runOnMainThread
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
+import java.io.BufferedReader
 import java.io.File
 
 class DataImportLogic(core: Core) : Logic(core) {
@@ -22,10 +23,7 @@ class DataImportLogic(core: Core) : Logic(core) {
             try {
                 val json = readJson(uri)
                 backupCurrentState()
-                core.notificationsLogic.cancelAll()
-                core.repeatableTasksLogic.cancelAll()
-                core.challengesLogic.cancelAll()
-                core.appStateLogic.applyAppStateFromJson(json)
+                applyJson(json)
                 runOnMainThread { callback.onCompleted() }
             } catch (expected: Throwable) {
                 core.restartLogic.checkAll()
@@ -34,12 +32,40 @@ class DataImportLogic(core: Core) : Logic(core) {
         }
     }
 
+    fun restoreLastBackup(callback: ImportDataCallback) {
+        runOnBackgroundThread {
+            try {
+                val file = latestBackup()
+                    ?: throw IllegalStateException(getString(R.string.import_error_backup_not_found))
+                val json = readJson(file)
+                backupCurrentState()
+                applyJson(json)
+                runOnMainThread { callback.onCompleted() }
+            } catch (expected: Throwable) {
+                core.restartLogic.checkAll()
+                runOnMainThread { callback.onError(expected) }
+            }
+        }
+    }
+
+    private fun applyJson(json: JsonObject) {
+        core.notificationsLogic.cancelAll()
+        core.repeatableTasksLogic.cancelAll()
+        core.challengesLogic.cancelAll()
+        core.appStateLogic.applyAppStateFromJson(json)
+        Core.destroy()
+    }
+
     private fun readJson(uri: Uri): JsonObject {
         val stream = context.contentResolver.openInputStream(uri)
             ?: throw IllegalArgumentException(getString(R.string.import_error_invalid_file))
-        val json = stream.bufferedReader(Charsets.UTF_8).use { reader ->
-            Gson().fromJson(reader, JsonObject::class.java)
-        }
+        return readJson(stream.bufferedReader(Charsets.UTF_8))
+    }
+
+    private fun readJson(file: File): JsonObject = readJson(file.bufferedReader(Charsets.UTF_8))
+
+    private fun readJson(reader: BufferedReader): JsonObject {
+        val json = reader.use { Gson().fromJson(it, JsonObject::class.java) }
         return json ?: throw IllegalArgumentException(getString(R.string.import_error_invalid_file))
     }
 
@@ -54,7 +80,24 @@ class DataImportLogic(core: Core) : Logic(core) {
             .create()
             .toJson(core.appStateLogic.appStateJson())
         backupFile.writeText(json)
+        pruneBackups(backupDir)
         Log.i(TAG, "Import backup: ${backupFile.absolutePath}")
+    }
+
+    private fun latestBackup(): File? = File(context.filesDir, BACKUP_DIR)
+        .listFiles()
+        ?.filter { it.isFile && it.extension == "json" }
+        ?.maxByOrNull { it.lastModified() }
+
+    private fun pruneBackups(backupDir: File) {
+        val backups = backupDir
+            .listFiles()
+            ?.filter { it.isFile && it.extension == "json" }
+            ?.sortedByDescending { it.lastModified() }
+            ?: return
+        for (file in backups.drop(MAX_BACKUPS)) {
+            file.delete()
+        }
     }
 
     override fun postInit() {}
@@ -71,5 +114,6 @@ class DataImportLogic(core: Core) : Logic(core) {
     companion object {
         private const val TAG = "EpicTodoList"
         private const val BACKUP_DIR = "import_backups"
+        private const val MAX_BACKUPS = 3
     }
 }

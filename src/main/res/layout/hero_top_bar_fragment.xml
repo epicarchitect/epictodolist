@@ -3,7 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/BackgroundLayout"
-    android:layout_height="44dp"
+    android:layout_height="wrap_content"
+    android:minHeight="44dp"
     android:padding="@dimen/small_margin">
 
     <LinearLayout
@@ -53,7 +54,7 @@
             android:layout_marginEnd="@dimen/small_margin"
             tools:text="0" />
 
-        <ImageView android:contentDescription="@null"
+        <ImageView android:contentDescription="@string/get_crystals"
             android:id="@+id/button_add_crystals"
             style="@style/SmallIcon"
             app:srcCompat="@drawable/ic_play" />

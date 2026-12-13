@@ -160,6 +160,16 @@
     <string name="import_data_confirmation">Импорт заменит все текущие данные. Резервная копия будет создана автоматически. Продолжить?</string>
     <string name="import_error_invalid_file">Некорректный файл резервной копии</string>
     <string name="import_error_backup_failed">Не удалось создать резервную копию</string>
+    <string name="import_error_backup_not_found">Резервная копия импорта не найдена</string>
+    <string name="import_error_unsupported_version">Резервная копия создана более новой версией приложения</string>
+    <string name="restore_backup">Восстановить последний бэкап</string>
+    <string name="back">Назад</string>
+    <string name="add_skill">Добавить навык</string>
+    <string name="add_challenge">Добавить вызов</string>
+    <string name="edit_hero">Редактировать героя</string>
+    <string name="music">Музыка</string>
+    <string name="toggle_headdress">Показать или скрыть головной убор</string>
+    <string name="get_crystals">Получить кристаллы</string>
     <string name="error">Ошибка</string>
     <string name="i_don_t_want_to_get_100_crystals_i_want_to_play_fair">Я не хочу 100 кристаллов, я хочу играть честно!</string>
 

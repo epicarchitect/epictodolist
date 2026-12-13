@@ -46,7 +46,7 @@
                             android:layout_weight="1"
                             android:gravity="start">
 
-                            <ImageView android:contentDescription="@null"
+                            <ImageView android:contentDescription="@string/theme"
                                 android:id="@+id/container_theme"
                                 style="@style/ImageView"
                                 android:layout_width="60dp"
@@ -56,7 +56,7 @@
                                 android:padding="@dimen/margin"
                                 app:srcCompat="@drawable/ic_void" />
 
-                            <ImageView android:contentDescription="@null"
+                            <ImageView android:contentDescription="@string/weapon"
                                 android:id="@+id/container_weapon"
                                 style="@style/ImageView"
                                 android:layout_width="60dp"
@@ -73,7 +73,7 @@
                             android:layout_weight="1"
                             android:gravity="end">
 
-                            <ImageView android:contentDescription="@null"
+                            <ImageView android:contentDescription="@string/costume"
                                 android:id="@+id/container_costume"
                                 style="@style/ImageView"
                                 android:layout_width="60dp"
@@ -83,7 +83,7 @@
                                 android:padding="@dimen/margin"
                                 app:srcCompat="@drawable/ic_void" />
 
-                            <ImageView android:contentDescription="@null"
+                            <ImageView android:contentDescription="@string/location"
                                 android:id="@+id/container_location"
                                 style="@style/ImageView"
                                 android:layout_width="60dp"
