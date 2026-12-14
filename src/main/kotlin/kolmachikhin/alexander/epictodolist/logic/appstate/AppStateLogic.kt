@@ -1,6 +1,7 @@
 package kolmachikhin.alexander.epictodolist.logic.appstate
 
 import com.google.gson.JsonArray
+import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import kolmachikhin.alexander.epictodolist.BuildConfig
 import kolmachikhin.alexander.epictodolist.R
@@ -10,7 +11,6 @@ import kolmachikhin.alexander.epictodolist.database.achievements.AchievementsRep
 import kolmachikhin.alexander.epictodolist.database.achievements.IncompleteAchievementModel
 import kolmachikhin.alexander.epictodolist.database.challenges.ChallengeModel
 import kolmachikhin.alexander.epictodolist.database.challenges.ChallengeTaskModel
-import kolmachikhin.alexander.epictodolist.database.challenges.ChallengesRepository
 import kolmachikhin.alexander.epictodolist.database.creator.CreatorModel
 import kolmachikhin.alexander.epictodolist.database.creator.CreatorRepository
 import kolmachikhin.alexander.epictodolist.database.hero.HeroModel
@@ -27,11 +27,8 @@ import kolmachikhin.alexander.epictodolist.database.status.StatusModel
 import kolmachikhin.alexander.epictodolist.database.status.StatusRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.TaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTaskModel
-import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTasksRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
-import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTasksRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
-import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTasksRepository
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.ui.drag.ModelOrderManager
@@ -39,8 +36,9 @@ import kolmachikhin.alexander.epictodolist.util.json.JsonUtils
 
 class AppStateLogic(core: Core) : Logic(core) {
 
+    private val database by lazy { AppDatabase.getInstance(context) }
+
     private val achievementsRepository by lazy { AchievementsRepository.getInstance(context) }
-    private val challengesRepository by lazy { ChallengesRepository.getInstance(context) }
     private val creatorRepository by lazy { CreatorRepository.getInstance(context) }
     private val heroRepository by lazy { HeroRepository.getInstance(context) }
     private val notificationsRepository by lazy { NotificationsRepository.getInstance(context) }
@@ -48,9 +46,6 @@ class AppStateLogic(core: Core) : Logic(core) {
     private val settingsRepository by lazy { SettingsRepository.getInstance(context) }
     private val skillsRepository by lazy { SkillsRepository.getInstance(context) }
     private val statusRepository by lazy { StatusRepository.getInstance(context) }
-    private val completedTasksRepository by lazy { CompletedTasksRepository.getInstance(context) }
-    private val currentTasksRepository by lazy { CurrentTasksRepository.getInstance(context) }
-    private val repeatableTasksRepository by lazy { RepeatableTasksRepository.getInstance(context) }
     private val currentTasksOrderManager by lazy {
         ModelOrderManager<CurrentTaskModel>(
             context,
@@ -82,13 +77,15 @@ class AppStateLogic(core: Core) : Logic(core) {
 
     fun applyAppStateFromJson(json: JsonObject) {
         val state = try {
-            appStateFromJson(json)
+            AppStateImportNormalizer.normalize(
+                appStateFromJson(json),
+                legacy = readFormatVersion(json) < FORMAT_VERSION,
+            )
         } catch (expected: IllegalArgumentException) {
             throw expected
         } catch (expected: Exception) {
             throw IllegalArgumentException(getString(R.string.import_error_invalid_file), expected)
         }
-        val database = AppDatabase.getInstance(context)
         database.runInTransaction {
             database.incompleteAchievementsDao().clear()
             database.challengesDao().clear()
@@ -103,7 +100,7 @@ class AppStateLogic(core: Core) : Logic(core) {
             database.settingsDao().clear()
             database.statusDao().clear()
             database.incompleteAchievementsDao().saveList(state.achievements)
-            database.challengesDao().saveList(state.challenges)
+            database.challengesDao().insertList(state.challenges)
             database.creatorDao().save(state.creator)
             database.heroDao().save(state.hero)
             database.notificationsDao().saveList(state.notifications)
@@ -111,9 +108,9 @@ class AppStateLogic(core: Core) : Logic(core) {
             database.settingsDao().save(state.settings)
             database.skillsDao().saveList(state.skills)
             database.statusDao().save(state.status)
-            database.completedTasksDao().saveList(state.completedTasks)
-            database.currentTasksDao().saveList(state.currentTasks)
-            database.repeatableTasksDao().saveList(state.repeatableTasks)
+            database.completedTasksDao().insertList(state.completedTasks)
+            database.currentTasksDao().insertList(state.currentTasks)
+            database.repeatableTasksDao().insertList(state.repeatableTasks)
         }
         currentTasksOrderManager.save(state.currentTasksOrder)
         repeatableTasksOrderManager.save(state.repeatableTasksOrder)
@@ -125,7 +122,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         get() = AppState(
             BuildConfig.VERSION_CODE,
             achievementsRepository.incompleteLiveList.value!!,
-            challengesRepository.liveList.value!!,
+            database.challengesDao().getList(),
             creatorRepository.creator,
             heroRepository.hero!!,
             notificationsRepository.liveList.value!!,
@@ -133,9 +130,9 @@ class AppStateLogic(core: Core) : Logic(core) {
             settingsRepository.settings,
             skillsRepository.liveList.value!!,
             statusRepository.status,
-            completedTasksRepository.liveList.value!!,
-            currentTasksRepository.liveList.value!!,
-            repeatableTasksRepository.liveList.value!!,
+            database.completedTasksDao().getList(),
+            database.currentTasksDao().getListIncludingDeleted(),
+            database.repeatableTasksDao().getList(),
             currentTasksOrderManager.savedOrderIdList,
             repeatableTasksOrderManager.savedOrderIdList,
             challengesOrderManager.savedOrderIdList,
@@ -204,14 +201,16 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     private fun validateFormatVersion(json: JsonObject) {
-        val formatVersion = json.get("formatVersion")
-            ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
-            ?.asInt
-            ?: FORMAT_VERSION
+        val formatVersion = readFormatVersion(json)
         if (formatVersion > FORMAT_VERSION) {
             throw IllegalArgumentException(getString(R.string.import_error_unsupported_version))
         }
     }
+
+    private fun readFormatVersion(json: JsonObject): Int = json.get("formatVersion")
+        ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+        ?.asInt
+        ?: 1
 
     private fun achievementsToJson(models: List<IncompleteAchievementModel>?): JsonArray {
         val array = JsonArray()
@@ -344,10 +343,10 @@ class AppStateLogic(core: Core) : Logic(core) {
 
     private fun statusFromJson(json: JsonObject) = StatusModel(
         json.int("idCounter"),
-        json.int("earnedCoins"),
         json.int("wastedCoins"),
-        json.int("earnedCrystals"),
+        json.int("earnedCoins"),
         json.int("wastedCrystals"),
+        json.int("earnedCrystals"),
         json.long("timeInApp"),
     )
 
@@ -494,6 +493,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         json.addProperty("iconId", model.iconId)
         json.addProperty("isActive", model.isActive)
         json.addProperty("currentDay", model.currentDay)
+        addNullableLong(json, "currentDayStartEpochDay", model.currentDayStartEpochDay)
         json.addProperty("needDays", model.needDays)
         json.addProperty("countFails", model.countFails)
         json.addProperty("countCompletes", model.countCompletes)
@@ -511,7 +511,9 @@ class AppStateLogic(core: Core) : Logic(core) {
         json.int("needDays"),
         json.int("countFails"),
         json.int("countCompletes"),
-    )
+    ).apply {
+        currentDayStartEpochDay = json.longOrNull("currentDayStartEpochDay")
+    }
 
     private fun challengeTaskToJson(model: ChallengeTaskModel?): JsonObject {
         val json = modelToJson(model)
@@ -532,6 +534,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         if (model == null) return json
         json.addProperty("copyTime", model.copyTime)
         json.addProperty("notCreateIfExists", model.notCreateIfExists)
+        addNullableLong(json, "nextOccurrenceEpochDay", model.nextOccurrenceEpochDay)
         json.add("copyDays", JsonUtils.boolListToJsonArray(model.copyDays!!))
         return json
     }
@@ -544,13 +547,16 @@ class AppStateLogic(core: Core) : Logic(core) {
         JsonUtils.boolListFromJsonArray(json.array("copyDays")),
         json.long("copyTime"),
         json.boolean("notCreateIfExists"),
-    )
+    ).apply {
+        nextOccurrenceEpochDay = json.longOrNull("nextOccurrenceEpochDay")
+    }
 
     private fun completedTaskToJson(model: CompletedTaskModel?): JsonObject {
         val json = taskToJson(model)
         if (model == null) return json
         json.addProperty("completionDate", model.completionDate)
         json.addProperty("isDeleted", model.isDeleted)
+        addOccurrenceJson(json, model)
         return json
     }
 
@@ -561,12 +567,18 @@ class AppStateLogic(core: Core) : Logic(core) {
         json.int("skillId"),
         json.long("completionDate"),
         json.boolean("isDeleted"),
-    )
+    ).apply {
+        sourceType = json.intOrNull("sourceType")
+        sourceId = json.intOrNull("sourceId")
+        occurrenceEpochDay = json.longOrNull("occurrenceEpochDay")
+    }
 
     private fun currentTaskToJson(model: CurrentTaskModel?): JsonObject {
         val json = taskToJson(model)
         if (model == null) return json
         json.add("notificationIds", JsonUtils.intListToJsonArray(model.notificationIds!!))
+        json.addProperty("isDeleted", model.isDeleted)
+        addOccurrenceJson(json, model)
         return json
     }
 
@@ -576,7 +588,12 @@ class AppStateLogic(core: Core) : Logic(core) {
         json.int("difficulty"),
         json.int("skillId"),
         JsonUtils.intListFromJsonArray(json.array("notificationIds")),
-    )
+    ).apply {
+        isDeleted = json.boolean("isDeleted")
+        sourceType = json.intOrNull("sourceType")
+        sourceId = json.intOrNull("sourceId")
+        occurrenceEpochDay = json.longOrNull("occurrenceEpochDay")
+    }
 
     private fun taskToJson(model: TaskModel?): JsonObject {
         val json = modelToJson(model)
@@ -602,6 +619,40 @@ class AppStateLogic(core: Core) : Logic(core) {
 
     private fun JsonObject.boolean(name: String): Boolean = get(name)?.takeIf { !it.isJsonNull }?.asBoolean ?: false
 
+    private fun JsonObject.intOrNull(name: String): Int? = get(name)?.takeIf { !it.isJsonNull }?.asInt
+
+    private fun JsonObject.longOrNull(name: String): Long? = get(name)?.takeIf { !it.isJsonNull }?.asLong
+
+    private fun addNullableInt(
+        json: JsonObject,
+        name: String,
+        value: Int?,
+    ) {
+        if (value == null) json.add(name, JsonNull.INSTANCE) else json.addProperty(name, value)
+    }
+
+    private fun addNullableLong(
+        json: JsonObject,
+        name: String,
+        value: Long?,
+    ) {
+        if (value == null) json.add(name, JsonNull.INSTANCE) else json.addProperty(name, value)
+    }
+
+    private fun addOccurrenceJson(
+        json: JsonObject,
+        task: TaskModel,
+    ) {
+        val current = task as? CurrentTaskModel
+        val completed = task as? CompletedTaskModel
+        val sourceType = current?.sourceType ?: completed?.sourceType
+        val sourceId = current?.sourceId ?: completed?.sourceId
+        val occurrence = current?.occurrenceEpochDay ?: completed?.occurrenceEpochDay
+        addNullableInt(json, "sourceType", sourceType)
+        addNullableInt(json, "sourceId", sourceId)
+        addNullableLong(json, "occurrenceEpochDay", occurrence)
+    }
+
     private fun JsonObject.array(name: String): JsonArray = when {
         !has(name) || get(name).isJsonNull -> JsonArray()
         else -> get(name).asJsonArray
@@ -613,7 +664,7 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     companion object {
-        private const val FORMAT_VERSION = 1
+        private const val FORMAT_VERSION = 2
 
         private val REQUIRED_SINGLETON_KEYS = listOf(
             "creator",

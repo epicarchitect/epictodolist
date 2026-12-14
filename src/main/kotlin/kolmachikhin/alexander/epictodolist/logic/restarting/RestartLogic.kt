@@ -1,13 +1,15 @@
 package kolmachikhin.alexander.epictodolist.logic.restarting
 
+import android.app.AlarmManager
 import android.app.PendingIntent
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import kolmachikhin.alexander.epictodolist.App
+import kolmachikhin.alexander.epictodolist.database.AppDatabase
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
-import kolmachikhin.alexander.epictodolist.logic.challenges.ChallengeChecker
 import kolmachikhin.alexander.epictodolist.logic.notifications.NotificationSender
-import kolmachikhin.alexander.epictodolist.logic.tasks.repeatable.RepeatableTasksScheduler
 
 class RestartLogic(core: Core) : Logic(core) {
 
@@ -19,12 +21,24 @@ class RestartLogic(core: Core) : Logic(core) {
 
     override fun attachRef() {}
 
-    fun checkAll() {
+    fun checkAll(callback: () -> Unit = {}) {
         App.runOnBackgroundThread {
-            checkNotifications()
-            checkRepeatableTasks()
-            checkActiveChallenges()
+            try {
+                restoreNotificationsAndCancelLegacy()
+                val result = core.currentTasksLogic.reconcileData()
+                App.runOnMainThread {
+                    core.currentTasksLogic.applyReconcileResult(result)
+                    callback()
+                }
+            } catch (expected: Throwable) {
+                App.runOnMainThread { throw IllegalStateException("Restart reconcile failed", expected) }
+            }
         }
+    }
+
+    private fun restoreNotificationsAndCancelLegacy() {
+        checkNotifications()
+        cancelLegacyAlarms()
     }
 
     private fun checkNotifications() {
@@ -35,20 +49,30 @@ class RestartLogic(core: Core) : Logic(core) {
         }
     }
 
-    private fun checkRepeatableTasks() {
-        for (task in core.repeatableTasksLogic.repeatableTasks) {
-            if (!isAlarmExists(task.id, RepeatableTasksScheduler::class.java)) {
-                core.repeatableTasksLogic.installRepeatableTask(task)
-            }
+    private fun cancelLegacyAlarms() {
+        val database = AppDatabase.getInstance(context)
+        for (task in database.repeatableTasksDao().getList()) {
+            cancelLegacyAlarm(task.id, LEGACY_REPEATABLE_RECEIVER)
+        }
+        for (challenge in database.challengesDao().getList()) {
+            cancelLegacyAlarm(challenge.id, LEGACY_CHALLENGE_RECEIVER)
         }
     }
 
-    private fun checkActiveChallenges() {
-        for (challenge in core.challengesLogic.activeChallenges) {
-            if (!isAlarmExists(challenge.id, ChallengeChecker::class.java)) {
-                core.challengesLogic.installChallengeChecker(challenge)
-            }
-        }
+    private fun cancelLegacyAlarm(
+        requestCode: Int,
+        receiverName: String,
+    ) {
+        val intent = Intent().setComponent(ComponentName(context, receiverName))
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+        ) ?: return
+        val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        manager.cancel(pendingIntent)
+        pendingIntent.cancel()
     }
 
     private fun isAlarmExists(
@@ -60,4 +84,11 @@ class RestartLogic(core: Core) : Logic(core) {
         Intent(context, cls),
         PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
     ) != null
+
+    companion object {
+        private const val LEGACY_REPEATABLE_RECEIVER =
+            "kolmachikhin.alexander.epictodolist.logic.tasks.repeatable.RepeatableTasksScheduler"
+        private const val LEGACY_CHALLENGE_RECEIVER =
+            "kolmachikhin.alexander.epictodolist.logic.challenges.ChallengeChecker"
+    }
 }

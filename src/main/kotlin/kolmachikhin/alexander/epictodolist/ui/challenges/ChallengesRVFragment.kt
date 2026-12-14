@@ -46,16 +46,13 @@ class ChallengesRVFragment(
 
         init {
             set(buttonEdit) {
-                ChallengeMakerDialog.open(challenge) { newChallenge ->
-                    updateItem(newChallenge, adapterPosition)
-                }
+                ChallengeMakerDialog.open(challenge) {}
                 closeAllItems()
             }
             set(buttonDelete) {
                 ConfirmDialog.open { yes ->
                     if (yes) {
                         MainActivity.core!!.challengesLogic.delete(challenge)
-                        deleteItem(adapterPosition)
                     }
                     closeAllItems()
                 }
@@ -69,16 +66,8 @@ class ChallengesRVFragment(
                     if (yes) {
                         if (challenge.isActive) {
                             MainActivity.core!!.challengesLogic.fail(challenge)
-                            updateItem(
-                                MainActivity.core!!.challengesLogic.findById(challenge.id),
-                                adapterPosition,
-                            )
                         } else {
                             MainActivity.core!!.challengesLogic.restart(challenge)
-                            updateItem(
-                                MainActivity.core!!.challengesLogic.findById(challenge.id),
-                                adapterPosition,
-                            )
                         }
                     }
                 }

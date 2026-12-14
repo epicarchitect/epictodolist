@@ -88,6 +88,12 @@
                 android:text="@string/restore_backup" />
 
             <Button
+                android:id="@+id/button_permission_entry"
+                style="@style/Button"
+                android:layout_marginTop="@dimen/small_margin"
+                android:text="@string/permission_hint_entry" />
+
+            <Button
                 android:id="@+id/button_privacy_policy_settings"
                 style="@style/Button"
                 android:layout_marginTop="@dimen/small_margin"

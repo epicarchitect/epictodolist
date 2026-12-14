@@ -92,6 +92,20 @@ abstract class RVFragment<M, VH : RVViewHolder<M>>(
         checkEmptyMessage()
     }
 
+    fun replaceList(newList: List<M>) {
+        val oldSize = list.size
+        list = ArrayList(newList)
+        when {
+            oldSize == list.size && oldSize > 0 -> rva.notifyItemRangeChanged(0, oldSize)
+
+            else -> {
+                if (oldSize > 0) rva.notifyItemRangeRemoved(0, oldSize)
+                if (list.isNotEmpty()) rva.notifyItemRangeInserted(0, list.size)
+            }
+        }
+        checkEmptyMessage()
+    }
+
     fun updateItem(
         m: M,
         position: Int,

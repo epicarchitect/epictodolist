@@ -52,9 +52,7 @@ class RepeatableTasksRVFragment(
             }
 
             set(buttonEdit) {
-                RepeatableTaskMakerDialog.open(task) {
-                    updateItem(it, adapterPosition)
-                }
+                RepeatableTaskMakerDialog.open(task) {}
                 closeAllItems()
             }
 
@@ -62,7 +60,6 @@ class RepeatableTasksRVFragment(
                 ConfirmDialog.open { yes ->
                     if (yes) {
                         MainActivity.core!!.repeatableTasksLogic.delete(task)
-                        deleteItem(adapterPosition)
                     }
                 }
                 closeAllItems()

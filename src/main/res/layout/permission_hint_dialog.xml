@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_layout"
+    style="@style/FrameLayout">
+
+    <FrameLayout style="@style/ShadowLayoutDialog" />
+
+    <FrameLayout style="@style/MainLayoutDialog">
+
+        <include layout="@layout/border_layout" />
+
+        <LinearLayout style="@style/BackgroundLayoutDialog">
+
+            <include layout="@layout/title_bar" />
+
+            <ScrollView style="@style/ScrollView">
+
+                <LinearLayout
+                    style="@style/InnerLayoutScrollViewDialog"
+                    android:gravity="center">
+
+                    <TextView
+                        style="@style/TextView"
+                        android:layout_width="match_parent"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/permission_hint_exact" />
+
+                    <TextView
+                        android:id="@+id/tv_permission_exact_status"
+                        style="@style/SecondaryTextView"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/small_margin"
+                        android:drawablePadding="@dimen/small_margin"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/button_permission_exact"
+                        style="@style/Button"
+                        android:layout_marginTop="@dimen/margin"
+                        android:text="@string/permission_hint_exact_button" />
+
+                    <TextView
+                        style="@style/TextView"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="@dimen/big_margin"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/permission_hint_background" />
+
+                    <TextView
+                        android:id="@+id/tv_permission_background_status"
+                        style="@style/SecondaryTextView"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/small_margin"
+                        android:drawablePadding="@dimen/small_margin"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/button_permission_background"
+                        style="@style/Button"
+                        android:layout_marginTop="@dimen/margin"
+                        android:text="@string/permission_hint_background_button" />
+
+                    <TextView
+                        style="@style/SecondaryTextView"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="@dimen/margin"
+                        android:gravity="center"
+                        android:text="@string/permission_hint_note" />
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -10,6 +10,36 @@
         android:orientation="vertical">
 
         <LinearLayout
+            android:id="@+id/reminder_permission_banner"
+            style="@style/HorizontalLinearLayout"
+            android:layout_margin="@dimen/margin"
+            android:layout_marginBottom="0dp"
+            android:background="@drawable/border"
+            android:foreground="?attr/selectableItemBackground"
+            android:padding="@dimen/margin"
+            android:visibility="gone">
+
+            <ImageView
+                android:contentDescription="@null"
+                style="@style/SmallIcon"
+                app:srcCompat="@drawable/ic_notification" />
+
+            <TextView
+                style="@style/TextView"
+                android:layout_width="0dp"
+                android:layout_marginStart="@dimen/small_margin"
+                android:layout_weight="1"
+                android:text="@string/permission_banner" />
+
+            <ImageView
+                android:id="@+id/button_permission_banner_dismiss"
+                android:contentDescription="@null"
+                style="@style/SmallIcon"
+                app:srcCompat="@drawable/ic_close" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/update_offer"
             style="@style/HorizontalLinearLayout"
             android:layout_margin="@dimen/margin"

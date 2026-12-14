@@ -2,11 +2,9 @@ package kolmachikhin.alexander.epictodolist.logic.tasks.completed
 
 import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTasksRepository
-import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.logic.Observer
-import kolmachikhin.alexander.epictodolist.logic.tasks.current.CurrentTasksLogic
 import kolmachikhin.alexander.epictodolist.ui.graphs.progress.Interval
 import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 
@@ -48,12 +46,10 @@ class CompletedTasksLogic(core: Core) : Logic(core) {
             return list
         }
 
-    override fun postInit() {
-        core.currentTasksLogic
-            .observer
-            .addListener(CurrentTasksLogic.COMPLETE) { task ->
-                create(task)
-            }
+    override fun postInit() {}
+
+    fun reload() {
+        completedTasks = ArrayList(repository.getList())
     }
 
     override fun attachRef() {
@@ -72,18 +68,16 @@ class CompletedTasksLogic(core: Core) : Logic(core) {
         return count
     }
 
-    fun create(task: CurrentTaskModel?): CompletedTaskModel = create(CompletedTaskModel(task!!))
-
     fun create(task: CompletedTaskModel): CompletedTaskModel {
         tasks.add(0, task)
-        repository.save(task)
+        repository.insert(task)
         observer.notify(CREATE, task)
         return task
     }
 
     fun delete(task: CompletedTaskModel): CompletedTaskModel {
         task.isDeleted = true
-        repository.save(task)
+        repository.update(task)
         observer.notify(DELETE, task)
         return task
     }

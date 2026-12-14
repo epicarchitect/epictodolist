@@ -10,23 +10,23 @@ class RepeatableTasksRepository internal constructor(context: Context) {
     private val dao = AppDatabase.getInstance(context).repeatableTasksDao()
     val liveList = dao.getLiveList().map { ArrayList(it) }
 
-    fun save(model: RepeatableTaskModel) {
-        App.runOnBackgroundThread { dao.save(model) }
+    fun insert(model: RepeatableTaskModel) {
+        App.runOnBackgroundThread { dao.insert(model) }
     }
 
-    fun saveList(list: List<RepeatableTaskModel>) {
-        App.runOnBackgroundThread { dao.saveList(list) }
+    fun update(model: RepeatableTaskModel) {
+        App.runOnBackgroundThread { dao.update(model) }
     }
 
     fun delete(model: RepeatableTaskModel) {
-        App.runOnBackgroundThread { dao.delete(model) }
+        App.runOnBackgroundThread { dao.deleteById(model.id) }
     }
 
     companion object {
         var instance: RepeatableTasksRepository? = null
 
         fun getInstance(context: Context): RepeatableTasksRepository {
-            if (instance == null) instance = RepeatableTasksRepository(context)
+            if (instance == null) instance = RepeatableTasksRepository(context.applicationContext)
             return instance!!
         }
     }

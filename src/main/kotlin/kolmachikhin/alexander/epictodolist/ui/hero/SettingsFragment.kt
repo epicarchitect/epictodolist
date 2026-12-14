@@ -38,6 +38,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
     private lateinit var buttonExportData: Button
     private lateinit var buttonImportData: Button
     private lateinit var buttonRestoreBackup: Button
+    private lateinit var buttonPermissionEntry: Button
     private lateinit var buttonPrivacyPolicy: Button
     private lateinit var buttonRemoveHero: Button
     private lateinit var buttonBack: ImageView
@@ -63,6 +64,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
         buttonExportData = find(R.id.button_export_data)
         buttonImportData = find(R.id.button_import_data)
         buttonRestoreBackup = find(R.id.button_restore_backup)
+        buttonPermissionEntry = find(R.id.button_permission_entry)
         buttonPrivacyPolicy = find(R.id.button_privacy_policy_settings)
         buttonRemoveHero = find(R.id.button_remove_hero)
         fontBar = find(R.id.font_bar)
@@ -85,6 +87,7 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
         val settings = MainActivity.core!!.settingsLogic.getSettings()
         checkPromptNav.isChecked = settings.showTitleNav
         checkNewTaskNotification.isChecked = settings.showNewTaskNotification
+        setupPermissionButton()
         fontScale = MainActivity.ui!!.fontMaster.fontScale
         fontExample.setTextSize(TypedValue.COMPLEX_UNIT_PX, MainActivity.ui!!.dp(16) * fontScale)
         setFontBarProgress()
@@ -190,6 +193,12 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
         }
     }
 
+    private fun setupPermissionButton() {
+        set(buttonPermissionEntry) {
+            PermissionHintDialog.open()
+        }
+    }
+
     private fun setupDoneButton() {
         set(buttonDone) {
             MainActivity.ui!!.fontMaster.saveFontScale(fontScale)
@@ -231,8 +240,6 @@ class SettingsFragment(container: ViewGroup) : UIFragment(R.layout.settings_frag
 
     private fun clearAllData() {
         MainActivity.core!!.notificationsLogic.cancelAll()
-        MainActivity.core!!.repeatableTasksLogic.cancelAll()
-        MainActivity.core!!.challengesLogic.cancelAll()
         MainActivity.core!!.appStateLogic.clearOrder()
         App.runOnBackgroundThread {
             try {

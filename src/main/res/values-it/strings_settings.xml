@@ -12,4 +12,16 @@
     <string name="show_title_nav">Mostra il titolo quando passo su una nuova pagina</string>
     <string name="new_task_notification">Mandami notifiche sui nuovi compiti ricorrenti</string>
 
+    <string name="permission_hint_title">Promemoria puntuali</string>
+    <string name="permission_hint_exact">Consenti sveglie esatte affinché i promemoria scattino al minuto stabilito.</string>
+    <string name="permission_hint_background">Apri le impostazioni di ottimizzazione della batteria, seleziona l\'app e consenti l\'attività in background affinché promemoria e widget si aggiornino quando l\'app è chiusa.</string>
+    <string name="permission_hint_note">I compiti ricorrenti vengono comunque creati alla prossima apertura dell\'app.</string>
+    <string name="permission_hint_exact_button">Consenti sveglie esatte</string>
+    <string name="permission_hint_background_button">Apri impostazioni batteria</string>
+    <string name="permission_hint_entry">Autorizzazioni promemoria</string>
+    <string name="permission_banner">I promemoria possono ritardare: imposta le autorizzazioni</string>
+    <string name="permission_status">Stato: %1$s</string>
+    <string name="permission_status_enabled">Abilitato</string>
+    <string name="permission_status_disabled">Disabilitato</string>
+
 </resources>

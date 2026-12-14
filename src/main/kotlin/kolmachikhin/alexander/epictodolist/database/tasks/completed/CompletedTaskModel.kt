@@ -2,15 +2,27 @@ package kolmachikhin.alexander.epictodolist.database.tasks.completed
 
 import androidx.room.Entity
 import androidx.room.Ignore
+import androidx.room.Index
 import kolmachikhin.alexander.epictodolist.database.tasks.TaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
 
-@Entity(tableName = "completed_tasks")
+@Entity(
+    tableName = "completed_tasks",
+    indices = [
+        Index(
+            value = ["sourceType", "sourceId", "occurrenceEpochDay"],
+            unique = true,
+        ),
+    ],
+)
 class CompletedTaskModel : TaskModel {
 
     var completionDate: Long = -1
     var isDeleted = false
+    var sourceType: Int? = null
+    var sourceId: Int? = null
+    var occurrenceEpochDay: Long? = null
 
     @Ignore
     constructor(
@@ -44,6 +56,9 @@ class CompletedTaskModel : TaskModel {
     @Ignore
     constructor(task: CurrentTaskModel) : super(task) {
         completionDate = TimeMaster.currentTimeInMillis
+        sourceType = task.sourceType
+        sourceId = task.sourceId
+        occurrenceEpochDay = task.occurrenceEpochDay
     }
 
     constructor()

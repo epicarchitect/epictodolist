@@ -77,14 +77,13 @@ class StatusLogic(core: Core) : Logic(core) {
 
     val nextId: Int
         get() {
-            val status = status
-            status.idCounter++
-            update(status)
-            return status.idCounter
+            val id = repository.allocateNextId()
+            observer.notify(UPDATE, status)
+            return id
         }
 
     fun update(status: StatusModel): StatusModel {
-        repository.save(status)
+        if (repository.updateValues(status) == 0) repository.save(status)
         observer.notify(UPDATE, status)
         return status
     }

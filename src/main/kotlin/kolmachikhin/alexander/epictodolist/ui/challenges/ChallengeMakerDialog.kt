@@ -41,7 +41,12 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
         super.start()
         challengesTasksRVFragment = ChallengesTasksRVFragment(rvContainer)
         challengesTasksRVFragment.list = model!!.tasks!!
+        challengesTasksRVFragment.allowStructureEdit = !(modeEdit && model!!.isActive)
         challengesTasksRVFragment.replace()
+        if (modeEdit && model!!.isActive) {
+            etCountDays.isEnabled = false
+            buttonAddTask.visibility = android.view.View.GONE
+        }
         set(icon) {
             IconDialog.open { iconId ->
                 setIcon(iconId)
@@ -78,14 +83,6 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
         }
         model!!.needDays = countDays
         model!!.tasks = challengesTasksRVFragment.list
-        if (modeEdit) {
-            MainActivity.core!!.challengesLogic.cancelChallengeChecker(model!!)
-            for (task in model!!.tasks!!) {
-                task.id = MainActivity.core!!.statusLogic.nextId
-                task.currentTask.id = task.id
-            }
-            MainActivity.core!!.challengesLogic.installChallengeChecker(model!!)
-        }
         return if (modeEdit) {
             MainActivity.core!!.challengesLogic.update(model!!)
         } else {

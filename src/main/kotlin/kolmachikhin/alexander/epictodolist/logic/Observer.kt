@@ -18,6 +18,13 @@ class Observer<M> {
         return this
     }
 
+    fun removeListener(
+        event: Int,
+        listener: Listener<M>,
+    ) {
+        listeners[event]?.remove(listener)
+    }
+
     private fun getListeners(event: Int): ArrayList<Listener<M>> {
         val list = listeners[event]
         return list ?: ArrayList()

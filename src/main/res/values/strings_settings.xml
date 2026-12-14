@@ -12,4 +12,16 @@
     <string name="show_title_nav">Show title when switching to a new tab</string>
     <string name="new_task_notification">Send notification of new scheduled tasks</string>
 
+    <string name="permission_hint_title">Timely reminders</string>
+    <string name="permission_hint_exact">Allow exact alarms so reminders fire at the scheduled minute.</string>
+    <string name="permission_hint_background">Open battery optimization settings, select the app and allow background activity so reminders and the widget can update while the app is closed.</string>
+    <string name="permission_hint_note">Repeating tasks are still created when you next open the app.</string>
+    <string name="permission_hint_exact_button">Allow exact alarms</string>
+    <string name="permission_hint_background_button">Open battery settings</string>
+    <string name="permission_hint_entry">Reminder permissions</string>
+    <string name="permission_banner">Reminders may be delayed — set up permissions</string>
+    <string name="permission_status">Status: %1$s</string>
+    <string name="permission_status_enabled">Enabled</string>
+    <string name="permission_status_disabled">Disabled</string>
+
 </resources>

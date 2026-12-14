@@ -31,10 +31,21 @@ class TaskListWidget : AppWidgetProvider() {
         super.onUpdate(context, manager, appWidgetIds)
         Log.d("test", "onUpdate")
         this.context = context
+        reconcileAndUpdate(manager, appWidgetIds)
+    }
+
+    private fun reconcileAndUpdate(
+        manager: AppWidgetManager,
+        appWidgetIds: IntArray,
+        onDone: () -> Unit = {},
+    ) {
         Core.with(context) { core ->
             MainActivity.core = core
             this.core = core
-            updateAllWidgets(manager, appWidgetIds)
+            core.currentTasksLogic.reconcile {
+                updateAllWidgets(manager, appWidgetIds)
+                onDone()
+            }
         }
     }
 
@@ -198,15 +209,17 @@ class TaskListWidget : AppWidgetProvider() {
         context: Context,
         intent: Intent,
     ) {
-        super.onReceive(context, intent)
         this.context = context
-        Core.with(context) { core ->
-            MainActivity.core = core
-            this.core = core
-            val manager = AppWidgetManager.getInstance(context)
-            val widget = ComponentName(context, TaskListWidget::class.java)
-            updateAllWidgets(manager, manager.getAppWidgetIds(widget))
+        val manager = AppWidgetManager.getInstance(context)
+        val pendingResult = goAsync()
+        if (intent.action == AppWidgetManager.ACTION_APPWIDGET_UPDATE) {
+            val ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS) ?: intArrayOf()
+            reconcileAndUpdate(manager, ids) { pendingResult.finish() }
+            return
         }
+        super.onReceive(context, intent)
+        val widget = ComponentName(context, TaskListWidget::class.java)
+        reconcileAndUpdate(manager, manager.getAppWidgetIds(widget)) { pendingResult.finish() }
     }
 
     companion object {

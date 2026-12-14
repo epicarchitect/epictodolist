@@ -12,4 +12,16 @@
     <string name="show_title_nav">Показывать название при переключении на новую вкладку</string>
     <string name="new_task_notification">Присылать уведомление о появлении новых запланированных заданий</string>
 
+    <string name="permission_hint_title">Своевременные напоминания</string>
+    <string name="permission_hint_exact">Разрешите точные будильники, чтобы напоминания срабатывали в назначенную минуту.</string>
+    <string name="permission_hint_background">В настройках оптимизации батареи выберите приложение и разрешите фоновую активность, чтобы напоминания и виджет обновлялись при закрытом приложении.</string>
+    <string name="permission_hint_note">Повторяющиеся задачи всё равно создаются при следующем открытии приложения.</string>
+    <string name="permission_hint_exact_button">Разрешить точные будильники</string>
+    <string name="permission_hint_background_button">Открыть настройки батареи</string>
+    <string name="permission_hint_entry">Разрешения для напоминаний</string>
+    <string name="permission_banner">Напоминания могут опаздывать — настроить разрешения</string>
+    <string name="permission_status">Статус: %1$s</string>
+    <string name="permission_status_enabled">Включено</string>
+    <string name="permission_status_disabled">Выключено</string>
+
 </resources>

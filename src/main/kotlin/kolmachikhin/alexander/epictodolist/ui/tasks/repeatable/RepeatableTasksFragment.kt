@@ -6,6 +6,8 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
+import kolmachikhin.alexander.epictodolist.logic.Observer
+import kolmachikhin.alexander.epictodolist.logic.tasks.repeatable.RepeatableTasksLogic
 import kolmachikhin.alexander.epictodolist.storage.creator.learning.LearnMessageStorage
 import kolmachikhin.alexander.epictodolist.storage.products.FeaturesStorage
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
@@ -16,6 +18,7 @@ import kolmachikhin.alexander.epictodolist.ui.drag.DragHelper
 import kolmachikhin.alexander.epictodolist.ui.drag.ModelOrderManager
 import kolmachikhin.alexander.epictodolist.ui.products.LockedProductFragment
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
+import java.lang.ref.WeakReference
 
 class RepeatableTasksFragment(container: ViewGroup) :
     UIFragment(R.layout.repeatable_tasks_fragment, container) {
@@ -26,6 +29,7 @@ class RepeatableTasksFragment(container: ViewGroup) :
     private lateinit var unlockContainer: FrameLayout
     private lateinit var rvContainer: FrameLayout
     private lateinit var repeatableTasksRVFragment: RepeatableTasksRVFragment
+    private var refreshListener: Observer.Listener<RepeatableTaskModel>? = null
 
     override fun findViews() {
         buttonCreate = find(R.id.button_create)
@@ -35,9 +39,7 @@ class RepeatableTasksFragment(container: ViewGroup) :
 
     override fun start() {
         set(buttonCreate) {
-            RepeatableTaskMakerDialog.open {
-                repeatableTasksRVFragment.addItem(it)
-            }
+            RepeatableTaskMakerDialog.open {}
         }
 
         if (MainActivity.core!!.productsLogic.isRepeatableTasksUnlocked) {
@@ -65,9 +67,39 @@ class RepeatableTasksFragment(container: ViewGroup) :
             orderManager.sorted(MainActivity.core!!.repeatableTasksLogic.repeatableTasks)
         repeatableTasksRVFragment.replace()
         DragHelper.addDrag(repeatableTasksRVFragment, orderManager)
+        registerObserver()
+    }
+
+    private fun registerObserver() {
+        refreshListener?.let { removeObserver(it) }
+        val reference = WeakReference(this)
+        val listener = Observer.Listener<RepeatableTaskModel> { reference.get()?.refreshTasks() }
+        refreshListener = listener
+        MainActivity.core!!.repeatableTasksLogic.observer
+            .addListener(RepeatableTasksLogic.CREATE, listener)
+            .addListener(RepeatableTasksLogic.UPDATE, listener)
+            .addListener(RepeatableTasksLogic.DELETE, listener)
+    }
+
+    private fun removeObserver(listener: Observer.Listener<RepeatableTaskModel>) {
+        MainActivity.core?.repeatableTasksLogic?.observer
+            ?.removeListener(RepeatableTasksLogic.CREATE, listener)
+        MainActivity.core?.repeatableTasksLogic?.observer
+            ?.removeListener(RepeatableTasksLogic.UPDATE, listener)
+        MainActivity.core?.repeatableTasksLogic?.observer
+            ?.removeListener(RepeatableTasksLogic.DELETE, listener)
+    }
+
+    private fun refreshTasks() {
+        if (!::repeatableTasksRVFragment.isInitialized) return
+        repeatableTasksRVFragment.replaceList(
+            orderManager.sorted(MainActivity.core!!.repeatableTasksLogic.repeatableTasks),
+        )
     }
 
     override fun remove() {
+        refreshListener?.let { removeObserver(it) }
+        refreshListener = null
         Animations.hideView(container) { super.remove() }
     }
 

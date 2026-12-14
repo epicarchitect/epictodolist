@@ -48,13 +48,11 @@ class CurrentTasksRVFragment(container: ViewGroup) :
             }
             set(buttonDone) {
                 MainActivity.core!!.currentTasksLogic.complete(task)
-                deleteItem(adapterPosition)
                 closeAllItems()
             }
             set(buttonEdit) {
                 CurrentTaskMakerDialog.open(task) { newTask ->
                     MainActivity.core!!.currentTasksLogic.update(newTask)
-                    updateItem(newTask, adapterPosition)
                 }
                 closeAllItems()
             }
@@ -62,7 +60,6 @@ class CurrentTasksRVFragment(container: ViewGroup) :
                 ConfirmDialog.open { yes ->
                     if (yes) {
                         MainActivity.core!!.currentTasksLogic.delete(task)
-                        deleteItem(adapterPosition)
                     }
                 }
                 closeAllItems()

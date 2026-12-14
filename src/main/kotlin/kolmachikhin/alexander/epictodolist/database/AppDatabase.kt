@@ -16,6 +16,7 @@ import kolmachikhin.alexander.epictodolist.database.hero.HeroModel
 import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_3_4
 import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_4_5
 import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_5_6
+import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_6_7
 import kolmachikhin.alexander.epictodolist.database.notifications.NotificationModel
 import kolmachikhin.alexander.epictodolist.database.notifications.NotificationsDao
 import kolmachikhin.alexander.epictodolist.database.products.IncompleteProductModel
@@ -48,7 +49,7 @@ import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableT
         SettingsModel::class,
         StatusModel::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = false,
 )
 @TypeConverters(
@@ -82,7 +83,7 @@ abstract class AppDatabase : RoomDatabase() {
                         "epic_db",
                     )
                         .allowMainThreadQueries()
-                        .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                        .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
                         .build()
             }
             return instance!!

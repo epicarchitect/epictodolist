@@ -50,8 +50,6 @@ class DataImportLogic(core: Core) : Logic(core) {
 
     private fun applyJson(json: JsonObject) {
         core.notificationsLogic.cancelAll()
-        core.repeatableTasksLogic.cancelAll()
-        core.challengesLogic.cancelAll()
         core.appStateLogic.applyAppStateFromJson(json)
         Core.destroy()
     }

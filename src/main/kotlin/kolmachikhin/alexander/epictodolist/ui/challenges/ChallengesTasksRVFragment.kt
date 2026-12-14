@@ -21,6 +21,8 @@ class ChallengesTasksRVFragment(
     container,
 ) {
 
+    var allowStructureEdit = true
+
     init {
         onEmptyMessage = MainActivity.ui!!.getString(R.string.there_are_no_tasks)
     }
@@ -51,6 +53,7 @@ class ChallengesTasksRVFragment(
             val skill = MainActivity.core!!.skillsLogic.findById(currentTask.skillId)
             content.text = currentTask.content
             icon.setImageResource(skill.iconRes())
+            buttonDelete.visibility = if (allowStructureEdit) View.VISIBLE else View.GONE
         }
     }
 }

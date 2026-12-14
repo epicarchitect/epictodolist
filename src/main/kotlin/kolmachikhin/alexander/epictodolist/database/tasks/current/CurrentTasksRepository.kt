@@ -10,23 +10,23 @@ class CurrentTasksRepository internal constructor(context: Context) {
     private val dao = AppDatabase.getInstance(context).currentTasksDao()
     val liveList = dao.getLiveList().map { ArrayList(it) }
 
-    fun save(model: CurrentTaskModel) {
-        App.runOnBackgroundThread { dao.save(model) }
+    fun insert(model: CurrentTaskModel) {
+        App.runOnBackgroundThread { dao.insert(model) }
     }
 
-    fun saveList(list: List<CurrentTaskModel>) {
-        App.runOnBackgroundThread { dao.saveList(list) }
+    fun update(model: CurrentTaskModel) {
+        App.runOnBackgroundThread { dao.update(model) }
     }
 
     fun delete(model: CurrentTaskModel) {
-        App.runOnBackgroundThread { dao.delete(model) }
+        App.runOnBackgroundThread { dao.deleteActiveById(model.id) }
     }
 
     companion object {
         var instance: CurrentTasksRepository? = null
 
         fun getInstance(context: Context): CurrentTasksRepository {
-            if (instance == null) instance = CurrentTasksRepository(context)
+            if (instance == null) instance = CurrentTasksRepository(context.applicationContext)
             return instance!!
         }
     }

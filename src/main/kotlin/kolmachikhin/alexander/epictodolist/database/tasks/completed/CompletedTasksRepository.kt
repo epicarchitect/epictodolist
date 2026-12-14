@@ -10,23 +10,21 @@ class CompletedTasksRepository internal constructor(context: Context) {
     private val dao = AppDatabase.getInstance(context).completedTasksDao()
     val liveList = dao.getLiveList().map { ArrayList(it) }
 
-    fun save(model: CompletedTaskModel) {
-        App.runOnBackgroundThread { dao.save(model) }
+    fun getList(): List<CompletedTaskModel> = dao.getList()
+
+    fun insert(model: CompletedTaskModel) {
+        App.runOnBackgroundThread { dao.insert(model) }
     }
 
-    fun saveList(list: List<CompletedTaskModel>) {
-        App.runOnBackgroundThread { dao.saveList(list) }
-    }
-
-    fun delete(model: CompletedTaskModel) {
-        App.runOnBackgroundThread { dao.delete(model) }
+    fun update(model: CompletedTaskModel) {
+        App.runOnBackgroundThread { dao.update(model) }
     }
 
     companion object {
         var instance: CompletedTasksRepository? = null
 
         fun getInstance(context: Context): CompletedTasksRepository {
-            if (instance == null) instance = CompletedTasksRepository(context)
+            if (instance == null) instance = CompletedTasksRepository(context.applicationContext)
             return instance!!
         }
     }

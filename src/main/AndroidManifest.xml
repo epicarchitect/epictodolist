@@ -43,10 +43,6 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".logic.challenges.ChallengeChecker" />
-
-        <receiver android:name=".logic.tasks.repeatable.RepeatableTasksScheduler" />
-
         <receiver android:name=".logic.notifications.NotificationSender" />
 
         <receiver
