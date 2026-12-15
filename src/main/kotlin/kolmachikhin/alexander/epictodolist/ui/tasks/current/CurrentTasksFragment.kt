@@ -61,7 +61,6 @@ class CurrentTasksFragment(container: ViewGroup) :
         setupPermissionBanner()
         setTasks()
         registerObserver()
-        MainActivity.core!!.currentTasksLogic.reconcile { refreshTasks() }
         CreatorLearnDialog.openIfNotLearned(LearnMessageStorage.CURRENT_TASKS_NAV)
     }
 
@@ -129,6 +128,7 @@ class CurrentTasksFragment(container: ViewGroup) :
                 ?.removeListener(CurrentTasksLogic.DELETE, listener)
         }
         refreshListener = null
+        MainActivity.core?.storeLogic?.removeUpdateListener(updateOfferListener)
         lifecycleObserver?.let { MainActivity.activity?.lifecycle?.removeObserver(it) }
         lifecycleObserver = null
         Animations.hideView(container) { super.remove() }

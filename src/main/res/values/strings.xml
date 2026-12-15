@@ -129,6 +129,7 @@
     <string name="the_day_is_completed_successfully">The day is completed successfully!</string>
     <string name="add_task">Add task</string>
     <string name="number_of_days">Number of days</string>
+    <string name="challenge_validation_error">Enter a number of days greater than zero and add at least one task.</string>
     <string name="no_skills">There are no skills.</string>
     <string name="there_are_no_completed_tasks">There are no completed tasks.</string>
     <string name="there_are_no_current_tasks">There are no current tasks.</string>

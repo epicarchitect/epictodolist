@@ -38,6 +38,7 @@ import java.time.ZoneId
 class MainActivity : AppCompatActivity() {
 
     private var loadingFragment: LoadingFragment? = null
+    private var skipResumeReconcile = true
     private val handler = Handler(Looper.getMainLooper())
     private val reconcileRunnable = Runnable {
         core?.currentTasksLogic?.reconcile { scheduleNextReconcile() }
@@ -191,8 +192,11 @@ class MainActivity : AppCompatActivity() {
         if (core != null) {
             core!!.statusLogic.startTimeUsing()
             core!!.storeLogic.onResume()
-            core!!.currentTasksLogic.reconcile { scheduleNextReconcile() }
+            if (!skipResumeReconcile) {
+                core!!.currentTasksLogic.reconcile { scheduleNextReconcile() }
+            }
         }
+        skipResumeReconcile = false
         ui!!.soundMaster.playBackground()
     }
 

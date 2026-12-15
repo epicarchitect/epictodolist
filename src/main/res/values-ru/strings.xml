@@ -128,6 +128,7 @@
     <string name="the_day_is_completed_successfully">День завершен успешно!</string>
     <string name="add_task">Добавить задание</string>
     <string name="number_of_days">Количество дней</string>
+    <string name="challenge_validation_error">Укажите количество дней больше нуля и добавьте хотя бы одну задачу.</string>
     <string name="no_skills">Навыки отсутствуют.</string>
     <string name="there_are_no_completed_tasks">Выполненные задания отсутствуют.</string>
     <string name="there_are_no_current_tasks">Текущие задания отсутствуют.</string>

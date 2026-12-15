@@ -26,6 +26,7 @@ abstract class MakerDialog<M> : Dialog<M> {
     override fun start() {
         super.start()
         set(buttonDone) {
+            if (!validate()) return@set
             buttonDone.isClickable = false
             onDoneListener?.onDone(done())
             closeDialog()
@@ -39,6 +40,8 @@ abstract class MakerDialog<M> : Dialog<M> {
     }
 
     protected abstract fun done(): M
+
+    protected open fun validate(): Boolean = true
 
     fun setModeCreate() {
         modeCreate = true

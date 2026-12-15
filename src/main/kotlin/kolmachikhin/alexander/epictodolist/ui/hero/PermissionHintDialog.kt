@@ -1,13 +1,14 @@
 package kolmachikhin.alexander.epictodolist.ui.hero
 
-import android.os.Handler
-import android.os.Looper
 import android.widget.Button
 import android.widget.TextView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.ui.Dialog
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
+import java.lang.ref.WeakReference
 
 class PermissionHintDialog : Dialog<Any?>(R.layout.permission_hint_dialog) {
 
@@ -15,13 +16,7 @@ class PermissionHintDialog : Dialog<Any?>(R.layout.permission_hint_dialog) {
     private lateinit var buttonBackground: Button
     private lateinit var tvExactStatus: TextView
     private lateinit var tvBackgroundStatus: TextView
-    private val handler = Handler(Looper.getMainLooper())
-    private val statusUpdater = object : Runnable {
-        override fun run() {
-            refreshStatuses()
-            handler.postDelayed(this, STATUS_UPDATE_INTERVAL_MS)
-        }
-    }
+    private var lifecycleObserver: LifecycleEventObserver? = null
 
     override fun findViews() {
         super.findViews()
@@ -42,8 +37,13 @@ class PermissionHintDialog : Dialog<Any?>(R.layout.permission_hint_dialog) {
             closeDialog()
             ReminderPermissions.openBackgroundSettings(MainActivity.activity!!)
         }
+        val reference = WeakReference(this)
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) reference.get()?.refreshStatuses()
+        }
+        lifecycleObserver = observer
+        MainActivity.activity!!.lifecycle.addObserver(observer)
         refreshStatuses()
-        handler.postDelayed(statusUpdater, STATUS_UPDATE_INTERVAL_MS)
     }
 
     private fun refreshStatuses() {
@@ -68,22 +68,21 @@ class PermissionHintDialog : Dialog<Any?>(R.layout.permission_hint_dialog) {
     }
 
     override fun closeDialog() {
-        stopStatusUpdates()
+        removeLifecycleObserver()
         super.closeDialog()
     }
 
     override fun remove() {
-        stopStatusUpdates()
+        removeLifecycleObserver()
         super.remove()
     }
 
-    private fun stopStatusUpdates() {
-        handler.removeCallbacks(statusUpdater)
+    private fun removeLifecycleObserver() {
+        lifecycleObserver?.let { MainActivity.activity?.lifecycle?.removeObserver(it) }
+        lifecycleObserver = null
     }
 
     companion object {
-        private const val STATUS_UPDATE_INTERVAL_MS = 1000L
-
         fun open() {
             PermissionHintDialog().openDialog()
         }

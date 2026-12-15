@@ -279,7 +279,7 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
     }
 
     fun update(task: CurrentTaskModel): CurrentTaskModel {
-        var updated = task
+        var updated: CurrentTaskModel? = null
         database.runInTransaction {
             val fresh = database.currentTasksDao().getById(task.id)
             if (fresh == null || fresh.isDeleted) return@runInTransaction
@@ -291,8 +291,9 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
             updated = fresh
         }
         reload()
-        observer.notify(UPDATE, updated)
-        return updated
+        val updatedTask = updated ?: return task
+        observer.notify(UPDATE, updatedTask)
+        return updatedTask
     }
 
     fun delete(task: CurrentTaskModel): CurrentTaskModel {

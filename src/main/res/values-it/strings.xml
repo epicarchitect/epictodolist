@@ -129,6 +129,7 @@
     <string name="the_day_is_completed_successfully">Giornata completata!</string>
     <string name="add_task">Aggiungi compito.</string>
     <string name="number_of_days">Numero di giorni</string>
+    <string name="challenge_validation_error">Inserisci un numero di giorni maggiore di zero e aggiungi almeno un compito.</string>
     <string name="no_skills">Nessuna abilità.</string>
     <string name="there_are_no_completed_tasks">Nessun compito completato.</string>
     <string name="there_are_no_current_tasks">Nessuno compito attivo.</string>

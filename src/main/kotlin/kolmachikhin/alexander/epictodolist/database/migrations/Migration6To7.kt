@@ -21,6 +21,13 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
         createIndexes(db)
         val maxId = maxOf(maxRepeatableId, maxChallengeId, maxEntityId)
         db.execSQL("UPDATE status SET idCounter = MAX(idCounter, $maxId) WHERE id = 0")
+        db.execSQL(
+            """
+            INSERT INTO status (id, idCounter, wastedCoins, wastedCrystals, earnedCoins, earnedCrystals, timeInApp)
+            SELECT 0, $maxId, 0, 0, 0, 0, 0
+            WHERE NOT EXISTS (SELECT 1 FROM status WHERE id = 0)
+            """.trimIndent(),
+        )
     }
 
     private fun addColumns(db: SupportSQLiteDatabase) {

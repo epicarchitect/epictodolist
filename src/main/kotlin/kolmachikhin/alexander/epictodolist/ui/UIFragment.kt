@@ -19,6 +19,7 @@ abstract class UIFragment(
     abstract fun start()
 
     open fun add() {
+        view.tag = this
         container.addView(view)
         findViews()
         start()

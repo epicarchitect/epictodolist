@@ -34,6 +34,10 @@ class StoreLogic(core: Core) : Logic(core) {
         listener(isUpdateAvailable)
     }
 
+    fun removeUpdateListener(listener: (Boolean) -> Unit) {
+        updateListeners.removeAll { it.get() == null || it.get() == listener }
+    }
+
     fun onResume() {
         platform.checkForUpdate()
         notifyUpdateListeners()

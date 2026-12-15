@@ -20,11 +20,14 @@ object ReminderPermissions {
         core: Core,
     ): Boolean {
         val preferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return !preferences.getBoolean(KEY_BANNER_DISMISSED, false) && hasBannerTrigger(core)
+        if (preferences.getBoolean(KEY_BANNER_DISMISSED, false)) return false
+        val hasNotifications = core.notificationsLogic.getNotifications().isNotEmpty()
+        val hasRepeatables = core.repeatableTasksLogic.repeatableTasks.isNotEmpty()
+        val needsExactAlarms = hasNotifications && !isExactAlarmEnabled(context)
+        val needsBackground =
+            (hasNotifications || hasRepeatables) && !isBackgroundActivityEnabled(context)
+        return needsExactAlarms || needsBackground
     }
-
-    private fun hasBannerTrigger(core: Core): Boolean = core.repeatableTasksLogic.repeatableTasks.isNotEmpty() ||
-        core.notificationsLogic.getNotifications().isNotEmpty()
 
     fun dismissBanner(context: Context) {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit {

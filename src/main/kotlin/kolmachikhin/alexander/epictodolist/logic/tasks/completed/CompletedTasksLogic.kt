@@ -68,13 +68,6 @@ class CompletedTasksLogic(core: Core) : Logic(core) {
         return count
     }
 
-    fun create(task: CompletedTaskModel): CompletedTaskModel {
-        tasks.add(0, task)
-        repository.insert(task)
-        observer.notify(CREATE, task)
-        return task
-    }
-
     fun delete(task: CompletedTaskModel): CompletedTaskModel {
         task.isDeleted = true
         repository.update(task)
@@ -188,7 +181,6 @@ class CompletedTasksLogic(core: Core) : Logic(core) {
     }
 
     companion object {
-        const val CREATE = 0
         const val DELETE = 1
     }
 }

@@ -11,7 +11,6 @@ import kolmachikhin.alexander.epictodolist.logic.Observer
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import java.time.Instant
 import java.time.ZoneId
-import java.util.concurrent.Callable
 
 class RepeatableTasksLogic(core: Core) : Logic(core) {
 
@@ -60,19 +59,22 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
     fun update(task: RepeatableTaskModel): RepeatableTaskModel {
         val now = Instant.now()
         val zone = ZoneId.systemDefault()
+        var changed = false
         database.runInTransaction {
             val stored = database.repeatableTasksDao().getById(task.id)
-            val scheduleChanged =
-                stored == null ||
+            if (stored != null) {
+                val scheduleChanged =
                     stored.copyDays != task.copyDays ||
-                    stored.copyTime != task.copyTime
-            if (scheduleChanged) {
-                task.nextOccurrenceEpochDay = task.firstOccurrenceAfter(now, zone)
-            } else {
-                task.nextOccurrenceEpochDay = stored!!.nextOccurrenceEpochDay
+                        stored.copyTime != task.copyTime
+                if (scheduleChanged) {
+                    task.nextOccurrenceEpochDay = task.firstOccurrenceAfter(now, zone)
+                } else {
+                    task.nextOccurrenceEpochDay = stored.nextOccurrenceEpochDay
+                }
+                changed = database.repeatableTasksDao().update(task) == 1
             }
-            database.repeatableTasksDao().update(task)
         }
+        if (!changed) return task
         reload()
         observer.notify(UPDATE, task)
         MainActivity.rescheduleReconcileTimer()
@@ -88,13 +90,6 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
         MainActivity.rescheduleReconcileTimer()
         return task
     }
-
-    fun reconcile(
-        now: Instant,
-        zone: ZoneId,
-    ): ArrayList<CurrentTaskModel> = database.runInTransaction(
-        Callable { reconcileSession(database, now, zone) },
-    )
 
     fun reconcileSession(
         database: AppDatabase,

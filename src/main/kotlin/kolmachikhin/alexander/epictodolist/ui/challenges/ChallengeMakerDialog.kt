@@ -14,6 +14,7 @@ import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import kolmachikhin.alexander.epictodolist.ui.MakerDialog
 import kolmachikhin.alexander.epictodolist.ui.creator.CreatorLearnDialog.Companion.openIfNotLearned
 import kolmachikhin.alexander.epictodolist.ui.icons.IconDialog
+import kolmachikhin.alexander.epictodolist.ui.messages.MessageFragment
 import kolmachikhin.alexander.epictodolist.ui.tasks.current.CurrentTaskMakerDialog
 import kolmachikhin.alexander.epictodolist.util.icons.IconHelper.getIcon
 import kolmachikhin.alexander.epictodolist.util.ui.Clicks.set
@@ -70,6 +71,15 @@ class ChallengeMakerDialog : MakerDialog<ChallengeModel>(R.layout.challenge_make
         icon.setImageResource(model!!.iconRes())
         icon.tag = model!!.iconId
         icon.contentDescription = MainActivity.ui!!.getString(R.string.select_icon)
+    }
+
+    override fun validate(): Boolean {
+        val countDays = etCountDays.text.toString().toIntOrNull()
+        if (countDays == null || countDays <= 0 || challengesTasksRVFragment.list.isEmpty()) {
+            MessageFragment.show(MainActivity.ui!!.getString(R.string.challenge_validation_error))
+            return false
+        }
+        return true
     }
 
     override fun done(): ChallengeModel {

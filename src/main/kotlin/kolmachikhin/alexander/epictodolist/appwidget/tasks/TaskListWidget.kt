@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
@@ -23,17 +22,6 @@ class TaskListWidget : AppWidgetProvider() {
     private lateinit var context: Context
     private lateinit var core: Core
 
-    override fun onUpdate(
-        context: Context,
-        manager: AppWidgetManager,
-        appWidgetIds: IntArray,
-    ) {
-        super.onUpdate(context, manager, appWidgetIds)
-        Log.d("test", "onUpdate")
-        this.context = context
-        reconcileAndUpdate(manager, appWidgetIds)
-    }
-
     private fun reconcileAndUpdate(
         manager: AppWidgetManager,
         appWidgetIds: IntArray,
@@ -43,8 +31,11 @@ class TaskListWidget : AppWidgetProvider() {
             MainActivity.core = core
             this.core = core
             core.currentTasksLogic.reconcile {
-                updateAllWidgets(manager, appWidgetIds)
-                onDone()
+                try {
+                    updateAllWidgets(manager, appWidgetIds)
+                } finally {
+                    onDone()
+                }
             }
         }
     }
@@ -56,7 +47,6 @@ class TaskListWidget : AppWidgetProvider() {
         val rv = RemoteViews(context.packageName, R.layout.task_list_widget)
         setList(rv)
         appWidgetManager.updateAppWidget(appWidgetId, rv)
-        Log.d("test", "updateWidget")
     }
 
     private fun setList(rv: RemoteViews) {
@@ -66,12 +56,10 @@ class TaskListWidget : AppWidgetProvider() {
                 rv.setTextViewText(R.id.status, context.getString(R.string.there_are_no_tasks))
                 rv.setViewVisibility(R.id.list, View.GONE)
                 rv.setViewVisibility(R.id.status, View.VISIBLE)
-                Log.d("test", "core.currentTasksLogic.getCurrentTasks().size() == 0")
             } else {
                 rv.setRemoteAdapter(R.id.list, buildItems())
                 rv.setViewVisibility(R.id.status, View.GONE)
                 rv.setViewVisibility(R.id.list, View.VISIBLE)
-                Log.d("test", "core.currentTasksLogic.getCurrentTasks().size() != 0")
             }
         } else {
             rv.setViewVisibility(R.id.list, View.GONE)
@@ -212,17 +200,23 @@ class TaskListWidget : AppWidgetProvider() {
         this.context = context
         val manager = AppWidgetManager.getInstance(context)
         val pendingResult = goAsync()
-        if (intent.action == AppWidgetManager.ACTION_APPWIDGET_UPDATE) {
-            val ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS) ?: intArrayOf()
-            reconcileAndUpdate(manager, ids) { pendingResult.finish() }
-            return
-        }
-        super.onReceive(context, intent)
+        val action = intent.action
         val widget = ComponentName(context, TaskListWidget::class.java)
-        reconcileAndUpdate(manager, manager.getAppWidgetIds(widget)) { pendingResult.finish() }
+        val ids = if (action == AppWidgetManager.ACTION_APPWIDGET_UPDATE ||
+            action == ACTION_APPWIDGET_ENABLE_AND_UPDATE
+        ) {
+            intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS)
+                ?: manager.getAppWidgetIds(widget)
+        } else {
+            super.onReceive(context, intent)
+            manager.getAppWidgetIds(widget)
+        }
+        reconcileAndUpdate(manager, ids) { pendingResult.finish() }
     }
 
     companion object {
+        private const val ACTION_APPWIDGET_ENABLE_AND_UPDATE =
+            "android.appwidget.action.APPWIDGET_ENABLE_AND_UPDATE"
         const val UNLOCK = "unlock_task_list_widget"
 
         fun update(context: Context) {

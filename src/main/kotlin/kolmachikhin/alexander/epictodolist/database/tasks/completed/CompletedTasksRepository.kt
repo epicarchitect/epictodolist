@@ -12,10 +12,6 @@ class CompletedTasksRepository internal constructor(context: Context) {
 
     fun getList(): List<CompletedTaskModel> = dao.getList()
 
-    fun insert(model: CompletedTaskModel) {
-        App.runOnBackgroundThread { dao.insert(model) }
-    }
-
     fun update(model: CompletedTaskModel) {
         App.runOnBackgroundThread { dao.update(model) }
     }
