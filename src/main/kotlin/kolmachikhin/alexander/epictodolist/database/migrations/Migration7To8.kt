@@ -20,6 +20,7 @@ val MIGRATION_7_8 = object : Migration(7, 8) {
                 )
             """.trimIndent(),
         )
+        // nextOccurrenceEpochDay is the next legacy occurrence; start one weekly cycle earlier.
         db.execSQL(
             """
                 INSERT INTO `repeatable_tasks_new` (
@@ -36,7 +37,7 @@ val MIGRATION_7_8 = object : Migration(7, 8) {
                     `copyDays`,
                     `copyTime`,
                     `notCreateIfExists`,
-                    `nextOccurrenceEpochDay`,
+                    `nextOccurrenceEpochDay` - 7,
                     `content`,
                     `difficulty`,
                     `skillId`,
