@@ -25,6 +25,7 @@ class CreatorRateAppDialog : CreatorLearnDialog(MainActivity.dialogContainer!!) 
         add()
         Animations.showView(mainLayout, null)
         MainActivity.ui!!.hideKeyboard()
+        MainActivity.ui!!.fragmentStackMaster.add(this)
     }
 
     override fun findViews() {

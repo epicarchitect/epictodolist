@@ -175,6 +175,10 @@ class HeroMakerDialog : MakerDialog<HeroModel> {
     }
 
     override fun openDialog() {
+        // First-run hero creation is mandatory, so only the editor can be dismissed with Back.
+        if (modeEdit) {
+            MainActivity.ui!!.fragmentStackMaster.add(this)
+        }
         add()
         Animations.showView(mainLayout, null)
         MainActivity.ui!!.hideKeyboard()

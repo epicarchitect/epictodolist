@@ -74,7 +74,10 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
         (creatorFrame.parent as? View)?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             updateCreatorSize()
         }
-        set(buttonGotIt) { closeDialog() }
+        set(buttonGotIt) {
+            closeDialog()
+            listener?.onDone()
+        }
         set(buttonQuestion0) { setTvMessage(model!!.getAnswer(0)) }
         set(buttonQuestion1) { setTvMessage(model!!.getAnswer(1)) }
         set(buttonQuestion2) { setTvMessage(model!!.getAnswer(2)) }
@@ -117,6 +120,7 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
         replace()
         Animations.showView(mainLayout, null)
         ui!!.hideKeyboard()
+        ui!!.fragmentStackMaster.add(this)
     }
 
     override fun closeDialog() {
@@ -125,7 +129,6 @@ open class CreatorLearnDialog : Dialog<LearnMessage> {
         creatorFrame.startAnimation(NavigationAnimations.slideToDown)
         super.closeDialog()
         MainActivity.core!!.creatorLogic.learn(model!!.id)
-        listener?.onDone()
 
         if (isShouldRequestPostNotifications()) {
             MainActivity.requestPostNotificationsPermission()
