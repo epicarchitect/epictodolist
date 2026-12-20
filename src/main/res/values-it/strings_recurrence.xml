@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="recurrence">Ricorrenza</string>
+    <string name="recurrence_none">Aggiungi ricorrenza</string>
+    <string name="recurrence_settings">Impostazioni ricorrenza</string>
+    <string name="recurrence_every">Ogni</string>
+    <string name="recurrence_type_day">Giorno</string>
+    <string name="recurrence_type_week">Settimana</string>
+    <string name="recurrence_type_month">Mese</string>
+    <string name="recurrence_type_year">Anno</string>
+    <string name="recurrence_from_start_date">Dalla data di inizio</string>
+    <string name="recurrence_on_day">Nel giorno</string>
+    <string name="recurrence_on_day_of_week">Nel giorno della settimana</string>
+    <string name="recurrence_day_of_month">Giorno del mese</string>
+    <string name="recurrence_week_first">Primo</string>
+    <string name="recurrence_week_second">Secondo</string>
+    <string name="recurrence_week_third">Terzo</string>
+    <string name="recurrence_week_fourth">Quarto</string>
+    <string name="recurrence_week_fifth">Quinto</string>
+    <string name="recurrence_required">Seleziona ricorrenza</string>
+    <string name="recurrence_every_day">Ogni giorno</string>
+    <plurals name="recurrence_every_n_days">
+        <item quantity="one">Ogni %1$d giorno</item>
+        <item quantity="other">Ogni %1$d giorni</item>
+        <item quantity="many">Ogni %1$d giorni</item>
+    </plurals>
+    <string name="recurrence_every_week">Ogni settimana</string>
+    <plurals name="recurrence_every_n_weeks">
+        <item quantity="one">Ogni %1$d settimana</item>
+        <item quantity="other">Ogni %1$d settimane</item>
+        <item quantity="many">Ogni %1$d settimane</item>
+    </plurals>
+    <string name="recurrence_weekdays">nei giorni feriali</string>
+    <string name="recurrence_weekends">nei fine settimana</string>
+    <string name="recurrence_on_start_day">nel giorno di inizio</string>
+    <string name="recurrence_every_month">Ogni mese</string>
+    <plurals name="recurrence_every_n_months">
+        <item quantity="one">Ogni %1$d mese</item>
+        <item quantity="other">Ogni %1$d mesi</item>
+        <item quantity="many">Ogni %1$d mesi</item>
+    </plurals>
+    <string name="recurrence_every_year">Ogni anno</string>
+    <plurals name="recurrence_every_n_years">
+        <item quantity="one">Ogni %1$d anno</item>
+        <item quantity="other">Ogni %1$d anni</item>
+        <item quantity="many">Ogni %1$d anni</item>
+    </plurals>
+    <string name="recurrence_with_details">%1$s, %2$s</string>
+    <string name="recurrence_day_of_month_detail">giorno %1$d</string>
+    <string name="recurrence_day_of_week_detail">%1$s %2$s</string>
+    <string name="recurrence_clear">Cancella ricorrenza</string>
+
+</resources>

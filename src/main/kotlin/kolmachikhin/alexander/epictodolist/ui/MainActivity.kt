@@ -7,8 +7,6 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultCallback
@@ -30,19 +28,11 @@ import kolmachikhin.alexander.epictodolist.ui.hero.maker.HeroMakerDialog
 import kolmachikhin.alexander.epictodolist.ui.loading.LoadingFragment
 import kolmachikhin.alexander.epictodolist.ui.masters.FontMaster
 import kolmachikhin.alexander.epictodolist.ui.products.ProductDialog
-import java.time.Duration
-import java.time.Instant
-import java.time.ZoneId
 
 @SuppressLint("StaticFieldLeak")
 class MainActivity : AppCompatActivity() {
 
     private var loadingFragment: LoadingFragment? = null
-    private var skipResumeReconcile = true
-    private val handler = Handler(Looper.getMainLooper())
-    private val reconcileRunnable = Runnable {
-        core?.currentTasksLogic?.reconcile { scheduleNextReconcile() }
-    }
 
     private val requestPermissionsLauncherCallbacks =
         ArrayList<ActivityResultCallback<Map<String, Boolean>>>()
@@ -151,12 +141,12 @@ class MainActivity : AppCompatActivity() {
             core!!.taskListWidgetLogic.update()
             core!!.statusLogic.startTimeUsing()
             core!!.storeLogic.onResume()
-            core!!.restartLogic.checkAll {
-                loadingFragment?.close()
-                if (needsHeroCreation) {
-                    HeroMakerDialog.open(dialogContainer!!)
-                }
-                scheduleNextReconcile()
+            core!!.restartLogic.restoreSystemState()
+            core!!.challengesLogic.check()
+            loadingFragment?.close()
+            loadingFragment = null
+            if (needsHeroCreation) {
+                HeroMakerDialog.open(dialogContainer!!)
             }
 
             if (isPostNotificationsShouldBeRequested()) {
@@ -182,9 +172,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        handler.removeCallbacks(reconcileRunnable)
         if (core != null) core!!.statusLogic.endTimeUsing()
         ui!!.soundMaster.pauseBackground()
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        if (core != null) {
+            core!!.currentTasksLogic.reload()
+            core!!.challengesLogic.check()
+        }
     }
 
     override fun onResume() {
@@ -192,28 +189,8 @@ class MainActivity : AppCompatActivity() {
         if (core != null) {
             core!!.statusLogic.startTimeUsing()
             core!!.storeLogic.onResume()
-            if (!skipResumeReconcile) {
-                core!!.currentTasksLogic.reconcile { scheduleNextReconcile() }
-            }
         }
-        skipResumeReconcile = false
         ui!!.soundMaster.playBackground()
-    }
-
-    private fun scheduleNextReconcile() {
-        handler.removeCallbacks(reconcileRunnable)
-        val currentCore = core ?: return
-        val now = Instant.now()
-        val zone = ZoneId.systemDefault()
-        var next = now.atZone(zone).toLocalDate().plusDays(1)
-            .atStartOfDay(zone).toInstant()
-        for (task in currentCore.repeatableTasksLogic.repeatableTasks) {
-            val epochDay = task.nextOccurrenceEpochDay ?: continue
-            val due = task.dueAt(epochDay, zone)
-            if (due.isAfter(now) && due.isBefore(next)) next = due
-        }
-        val delay = maxOf(1000L, Duration.between(now, next).toMillis())
-        handler.postDelayed(reconcileRunnable, delay)
     }
 
     private fun checkIntentFromTaskListToUnlock(core: Core?) {
@@ -237,10 +214,6 @@ class MainActivity : AppCompatActivity() {
     companion object {
         var activity: MainActivity? = null
         var ui: UI? = null
-
-        fun rescheduleReconcileTimer() {
-            activity?.scheduleNextReconcile()
-        }
         var core: Core? = null
         var sideInsetLeft = 0
         var sideInsetRight = 0

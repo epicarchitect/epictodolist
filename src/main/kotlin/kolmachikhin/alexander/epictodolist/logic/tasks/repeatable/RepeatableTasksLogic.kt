@@ -2,14 +2,13 @@ package kolmachikhin.alexander.epictodolist.logic.tasks.repeatable
 
 import kolmachikhin.alexander.epictodolist.database.AppDatabase
 import kolmachikhin.alexander.epictodolist.database.status.StatusRepository
-import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTasksRepository
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.logic.Observer
-import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 class RepeatableTasksLogic(core: Core) : Logic(core) {
@@ -43,41 +42,39 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
     fun findById(id: Int) = findModel(tasks, id) ?: RepeatableTaskModel()
 
     fun create(task: RepeatableTaskModel): RepeatableTaskModel {
-        val now = Instant.now()
         val zone = ZoneId.systemDefault()
-        task.nextOccurrenceEpochDay = task.firstOccurrenceAfter(now, zone)
+        task.startEpochDay = LocalDate.now(zone).toEpochDay()
         database.runInTransaction {
             task.id = statusRepository.nextIdInTransaction()
             database.repeatableTasksDao().insert(task)
         }
         reload()
+        core.currentTasksLogic.reload()
         observer.notify(CREATE, task)
-        MainActivity.rescheduleReconcileTimer()
         return task
     }
 
     fun update(task: RepeatableTaskModel): RepeatableTaskModel {
-        val now = Instant.now()
         val zone = ZoneId.systemDefault()
         var changed = false
         database.runInTransaction {
             val stored = database.repeatableTasksDao().getById(task.id)
             if (stored != null) {
                 val scheduleChanged =
-                    stored.copyDays != task.copyDays ||
+                    stored.frequency != task.frequency ||
                         stored.copyTime != task.copyTime
                 if (scheduleChanged) {
-                    task.nextOccurrenceEpochDay = task.firstOccurrenceAfter(now, zone)
+                    task.startEpochDay = LocalDate.now(zone).toEpochDay()
                 } else {
-                    task.nextOccurrenceEpochDay = stored.nextOccurrenceEpochDay
+                    task.startEpochDay = stored.startEpochDay
                 }
                 changed = database.repeatableTasksDao().update(task) == 1
             }
         }
         if (!changed) return task
         reload()
+        core.currentTasksLogic.reload()
         observer.notify(UPDATE, task)
-        MainActivity.rescheduleReconcileTimer()
         return task
     }
 
@@ -86,64 +83,15 @@ class RepeatableTasksLogic(core: Core) : Logic(core) {
             database.repeatableTasksDao().deleteById(task.id)
         }
         reload()
+        core.currentTasksLogic.reload()
         observer.notify(DELETE, task)
-        MainActivity.rescheduleReconcileTimer()
         return task
     }
 
-    fun reconcileSession(
-        database: AppDatabase,
-        now: Instant,
-        zone: ZoneId,
-    ): ArrayList<CurrentTaskModel> {
-        val created = ArrayList<CurrentTaskModel>()
-        val rules = database.repeatableTasksDao().getList().sortedBy { it.id }
-        for (rule in rules) processRule(database, rule, now, zone, created)
-        return created
-    }
-
-    private fun processRule(
-        database: AppDatabase,
-        rule: RepeatableTaskModel,
-        now: Instant,
-        zone: ZoneId,
-        created: ArrayList<CurrentTaskModel>,
-    ) {
-        val cursor = rule.nextOccurrenceEpochDay
-        val latest = rule.latestOccurrenceAtOrBefore(now, zone)
-        if (cursor == null || latest == null || latest < cursor) return
-        val currentDao = database.currentTasksDao()
-        val completedDao = database.completedTasksDao()
-        val sourceId = rule.id
-        val exists =
-            currentDao.findByOccurrence(
-                CurrentTaskModel.SOURCE_REPEATABLE,
-                sourceId,
-                latest,
-            ) != null ||
-                completedDao.findByOccurrence(
-                    CurrentTaskModel.SOURCE_REPEATABLE,
-                    sourceId,
-                    latest,
-                ) != null
-        val blocked = rule.notCreateIfExists && currentDao.hasActiveTask(rule.content, rule.skillId)
-        if (!exists && !blocked) {
-            val currentTask = CurrentTaskModel(rule)
-            currentTask.id = statusRepository.nextIdInTransaction()
-            currentTask.sourceType = CurrentTaskModel.SOURCE_REPEATABLE
-            currentTask.sourceId = sourceId
-            currentTask.occurrenceEpochDay = latest
-            currentTask.isDeleted = false
-            currentDao.insert(currentTask)
-            created.add(currentTask)
-        }
-        rule.nextOccurrenceEpochDay = rule.nextOccurrenceAfter(latest)
-        database.repeatableTasksDao().update(rule)
-    }
-
     fun getNextDateCreate(task: RepeatableTaskModel): Long {
-        val epochDay = task.nextOccurrenceEpochDay ?: return -1
-        return task.dueAt(epochDay, ZoneId.systemDefault()).toEpochMilli()
+        val zone = ZoneId.systemDefault()
+        val epochDay = task.firstOccurrenceAfter(Instant.now(), zone) ?: return -1
+        return task.dueAt(epochDay, zone).toEpochMilli()
     }
 
     companion object {

@@ -86,7 +86,6 @@
     <string name="cancel">Cancella</string>
     <string name="rate_epic_to_do_list_on_play_market">Lascia un voto per Epic to-do list nello store di applicazioni.</string>
     <string name="remind_in">Ricordamelo per:</string>
-    <string name="new_task">Nuovo compito.</string>
     <string name="privacy_policy">Politica sulla privacy</string>
 
     <string name="analytics_consent_text">Aiutaci a migliorare l\'app: invia dati analitici e dati sugli arresti anomali in conformità con l\'&lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;informativa sulla privacy&lt;/a&gt;&lt;/u&gt;.</string>

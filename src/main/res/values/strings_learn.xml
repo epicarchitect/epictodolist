@@ -64,13 +64,13 @@
     <string name="learn_copy_task_maker_message">This is the window for creating a new repeatable task.</string>
 
     <string-array name="learn_copy_task_maker_questions">
-        <item>What are autocreate days?</item>
-        <item>What are autocreate time?</item>
+        <item>What is recurrence?</item>
+        <item>What is autocreate time?</item>
     </string-array>
 
     <string-array name="learn_copy_task_maker_answers">
-        <item>Autocreate days are the days when new tasks will appear.</item>
-        <item>This is the time when the task appears on the selected days.</item>
+        <item>Recurrence sets how often the task appears.</item>
+        <item>This is the time when the task appears on scheduled days.</item>
     </string-array>
 
     <!-- DIALOG -->

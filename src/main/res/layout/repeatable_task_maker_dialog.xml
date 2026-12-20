@@ -58,44 +58,34 @@
 
                     </LinearLayout>
 
-                    <TextView
-                        style="@style/TextView"
-                        android:text="@string/autocopy_days" />
+                    <LinearLayout
+                        android:id="@+id/recurrence_chip"
+                        style="@style/InputChip"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="@dimen/margin">
 
-                    <CheckBox
-                        android:id="@+id/check_monday"
-                        style="@style/CheckBox"
-                        android:text="@string/monday" />
+                        <ImageView
+                            android:id="@+id/iv_recurrence_icon"
+                            style="@style/SmallIcon"
+                            android:contentDescription="@null"
+                            app:srcCompat="@drawable/ic_repeat" />
 
-                    <CheckBox
-                        android:id="@+id/check_tuesday"
-                        style="@style/CheckBox"
-                        android:text="@string/tuesday" />
+                        <TextView
+                            android:id="@+id/tv_recurrence_label"
+                            style="@style/TextView"
+                            android:layout_width="0dp"
+                            android:layout_marginStart="@dimen/small_margin"
+                            android:layout_marginEnd="@dimen/small_margin"
+                            android:layout_weight="1"
+                            tools:text="Every week" />
 
-                    <CheckBox
-                        android:id="@+id/check_wednesday"
-                        style="@style/CheckBox"
-                        android:text="@string/wednesday" />
+                        <ImageView
+                            android:id="@+id/iv_recurrence_clear"
+                            style="@style/SmallIcon"
+                            android:contentDescription="@string/recurrence_clear"
+                            app:srcCompat="@drawable/ic_close" />
 
-                    <CheckBox
-                        android:id="@+id/check_thursday"
-                        style="@style/CheckBox"
-                        android:text="@string/thursday" />
-
-                    <CheckBox
-                        android:id="@+id/check_friday"
-                        style="@style/CheckBox"
-                        android:text="@string/friday" />
-
-                    <CheckBox
-                        android:id="@+id/check_saturday"
-                        style="@style/CheckBox"
-                        android:text="@string/saturday" />
-
-                    <CheckBox
-                        android:id="@+id/check_sunday"
-                        style="@style/CheckBox"
-                        android:text="@string/sunday" />
+                    </LinearLayout>
 
                     <LinearLayout tools:ignore="UseCompoundDrawables"
                         android:id="@+id/time_creation_layout"

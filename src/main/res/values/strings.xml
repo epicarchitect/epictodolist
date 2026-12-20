@@ -85,7 +85,6 @@
     <string name="cancel">Cancel</string>
     <string name="rate_epic_to_do_list_on_play_market">Rate Epic to-do list in the app store</string>
     <string name="remind_in">Remind in:</string>
-    <string name="new_task">New task</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="privacy_policy_url" translatable="false">https://epicarchitect.github.io/epictodolist/privacy.html</string>
     <string name="analytics_consent_text">Help us improve the app: send analytics and crash data in accordance with the &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;privacy policy&lt;/a&gt;&lt;/u&gt;.</string>

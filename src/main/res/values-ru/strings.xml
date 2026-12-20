@@ -85,7 +85,6 @@
     <string name="cancel">Отмена</string>
     <string name="rate_epic_to_do_list_on_play_market">Оценить Epic to-do list в магазине приложений</string>
     <string name="remind_in">Напомнить в:</string>
-    <string name="new_task">Новое задание</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
 
     <string name="analytics_consent_text">Помогите нам сделать приложение лучше: отправляйте аналитические данные и данные о сбоях в соответствии с &lt;u&gt;&lt;a href="https://epicarchitect.github.io/epictodolist/privacy.html"&gt;политикой конфиденциальности&lt;/a&gt;&lt;/u&gt;.</string>

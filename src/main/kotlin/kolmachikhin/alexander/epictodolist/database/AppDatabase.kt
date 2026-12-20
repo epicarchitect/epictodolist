@@ -17,6 +17,8 @@ import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_3_4
 import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_4_5
 import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_5_6
 import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_6_7
+import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_7_8
+import kolmachikhin.alexander.epictodolist.database.migrations.MIGRATION_8_9
 import kolmachikhin.alexander.epictodolist.database.notifications.NotificationModel
 import kolmachikhin.alexander.epictodolist.database.notifications.NotificationsDao
 import kolmachikhin.alexander.epictodolist.database.products.IncompleteProductModel
@@ -31,6 +33,7 @@ import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTas
 import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTasksDao
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTasksDao
+import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RecurrenceFrequencyConverter
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTasksDao
 
@@ -49,12 +52,13 @@ import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableT
         SettingsModel::class,
         StatusModel::class,
     ],
-    version = 7,
+    version = 9,
     exportSchema = false,
 )
 @TypeConverters(
     IntListConverter::class,
     BoolListConverter::class,
+    RecurrenceFrequencyConverter::class,
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -83,7 +87,14 @@ abstract class AppDatabase : RoomDatabase() {
                         "epic_db",
                     )
                         .allowMainThreadQueries()
-                        .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                        .addMigrations(
+                            MIGRATION_3_4,
+                            MIGRATION_4_5,
+                            MIGRATION_5_6,
+                            MIGRATION_6_7,
+                            MIGRATION_7_8,
+                            MIGRATION_8_9,
+                        )
                         .build()
             }
             return instance!!

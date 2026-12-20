@@ -21,17 +21,13 @@ class RestartLogic(core: Core) : Logic(core) {
 
     override fun attachRef() {}
 
-    fun checkAll(callback: () -> Unit = {}) {
+    fun restoreSystemState(callback: () -> Unit = {}) {
         App.runOnBackgroundThread {
             try {
                 restoreNotificationsAndCancelLegacy()
-                val result = core.currentTasksLogic.reconcileData()
-                App.runOnMainThread {
-                    core.currentTasksLogic.applyReconcileResult(result)
-                    callback()
-                }
+                App.runOnMainThread { callback() }
             } catch (expected: Throwable) {
-                App.runOnMainThread { throw IllegalStateException("Restart reconcile failed", expected) }
+                App.runOnMainThread { throw IllegalStateException("Restart check failed", expected) }
             }
         }
     }

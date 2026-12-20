@@ -7,7 +7,6 @@ import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableT
 import kolmachikhin.alexander.epictodolist.ui.MainActivity
 import kolmachikhin.alexander.epictodolist.ui.tasks.TaskDialog
 import kolmachikhin.alexander.epictodolist.util.time.TimeMaster
-import java.util.Locale
 
 class RepeatableTaskDialog : TaskDialog<RepeatableTaskModel>(R.layout.repeatable_task_dialog) {
 
@@ -31,22 +30,8 @@ class RepeatableTaskDialog : TaskDialog<RepeatableTaskModel>(R.layout.repeatable
 
     @SuppressLint("SetTextI18n")
     private fun setRepeatDays() {
-        val repeatDays = model!!.copyDays!!
-        val dayResources = intArrayOf(
-            R.string.monday,
-            R.string.tuesday,
-            R.string.wednesday,
-            R.string.thursday,
-            R.string.friday,
-            R.string.saturday,
-            R.string.sunday,
-        )
-        val days = repeatDays.indices
-            .filter { repeatDays[it] }
-            .map { MainActivity.ui!!.getString(dayResources[it]) }
-            .joinToString(", ")
-        tvRepeatDays.text =
-            MainActivity.ui!!.getString(R.string.autocopy_days) + ": " + days.lowercase(Locale.getDefault())
+        tvRepeatDays.text = MainActivity.ui!!.getString(R.string.recurrence) + ": " +
+            RecurrenceFrequencyUi.summary(model!!.frequency)
     }
 
     @SuppressLint("SetTextI18n")
@@ -60,11 +45,15 @@ class RepeatableTaskDialog : TaskDialog<RepeatableTaskModel>(R.layout.repeatable
 
     @SuppressLint("SetTextI18n")
     fun setTvNextDateCreate() {
-        val timeMaster = TimeMaster()
-        timeMaster.timeInMillis =
-            MainActivity.core!!.repeatableTasksLogic.getNextDateCreate(model!!)
-        tvNextDateCreate.text =
-            MainActivity.ui!!.getString(R.string.next_in) + ": " + timeMaster.timeDateText
+        val nextDate = MainActivity.core!!.repeatableTasksLogic.getNextDateCreate(model!!)
+        if (nextDate < 0) {
+            tvNextDateCreate.text = MainActivity.ui!!.getString(R.string.next_never)
+        } else {
+            val timeMaster = TimeMaster()
+            timeMaster.timeInMillis = nextDate
+            tvNextDateCreate.text =
+                MainActivity.ui!!.getString(R.string.next_in) + ": " + timeMaster.timeDateText
+        }
     }
 
     companion object {

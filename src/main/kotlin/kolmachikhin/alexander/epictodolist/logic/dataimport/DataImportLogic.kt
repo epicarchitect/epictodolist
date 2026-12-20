@@ -26,7 +26,7 @@ class DataImportLogic(core: Core) : Logic(core) {
                 applyJson(json)
                 runOnMainThread { callback.onCompleted() }
             } catch (expected: Throwable) {
-                core.restartLogic.checkAll()
+                core.restartLogic.restoreSystemState()
                 runOnMainThread { callback.onError(expected) }
             }
         }
@@ -42,7 +42,7 @@ class DataImportLogic(core: Core) : Logic(core) {
                 applyJson(json)
                 runOnMainThread { callback.onCompleted() }
             } catch (expected: Throwable) {
-                core.restartLogic.checkAll()
+                core.restartLogic.restoreSystemState()
                 runOnMainThread { callback.onError(expected) }
             }
         }

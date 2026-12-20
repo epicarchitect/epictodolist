@@ -64,13 +64,13 @@
     <string name="learn_copy_task_maker_message">Questa è la finestra per creare una nuova missione ricorrente.</string>
 
     <string-array name="learn_copy_task_maker_questions">
-        <item>Cosa sono i giorni ad autocreazione?</item>
+        <item>Cos\'è la ricorrenza?</item>
         <item>Cosa sono le ore ad autocreazione?</item>
     </string-array>
 
     <string-array name="learn_copy_task_maker_answers">
-        <item>Sono i giorni in cui le missioni ricorrenti appariranno.</item>
-        <item>Sono le ore in cui le missioni ricorrenti appariranno.</item>
+        <item>La ricorrenza imposta la frequenza con cui appare la missione.</item>
+        <item>Sono le ore in cui la missione appare nei giorni programmati.</item>
     </string-array>
 
     <!-- DIALOGO -->

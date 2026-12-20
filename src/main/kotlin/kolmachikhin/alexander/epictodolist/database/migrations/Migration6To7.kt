@@ -5,8 +5,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import kolmachikhin.alexander.epictodolist.database.BoolListConverter
 import kolmachikhin.alexander.epictodolist.database.challenges.ChallengeTaskListConverter
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
+import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RecurrenceFrequency
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 val MIGRATION_6_7 = object : Migration(6, 7) {
@@ -58,14 +60,17 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
                     cursor.getString(1),
                     cursor.getInt(2),
                     cursor.getInt(3),
-                    daysConverter.fromList(cursor.getString(4)),
+                    RecurrenceFrequency.fromLegacyDays(daysConverter.fromList(cursor.getString(4))),
                     cursor.getLong(5),
                     cursor.getInt(6) != 0,
-                )
+                ).apply {
+                    startEpochDay = LocalDate.now(zone).toEpochDay()
+                }
                 maxId = maxOf(maxId, rule.id)
+                val next = if (rule.frequency == null) null else rule.firstOccurrenceAfter(now, zone)
                 db.execSQL(
                     "UPDATE repeatable_tasks SET nextOccurrenceEpochDay = ? WHERE id = ?",
-                    arrayOf<Any?>(rule.firstOccurrenceAfter(now, zone), rule.id),
+                    arrayOf<Any?>(next, rule.id),
                 )
             }
         }

@@ -15,7 +15,7 @@ class RestartReceiver : BroadcastReceiver() {
     ) {
         val pendingResult = goAsync()
         Core.with(context) { core ->
-            core.restartLogic.checkAll { pendingResult.finish() }
+            core.restartLogic.restoreSystemState { pendingResult.finish() }
         }
     }
 }

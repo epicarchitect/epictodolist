@@ -28,6 +28,8 @@ import kolmachikhin.alexander.epictodolist.database.status.StatusRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.TaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
+import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RecurrenceFrequency
+import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RecurrenceFrequencyCodec
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
@@ -79,7 +81,7 @@ class AppStateLogic(core: Core) : Logic(core) {
         val state = try {
             AppStateImportNormalizer.normalize(
                 appStateFromJson(json),
-                legacy = readFormatVersion(json) < FORMAT_VERSION,
+                legacy = readFormatVersion(json) < 2,
             )
         } catch (expected: IllegalArgumentException) {
             throw expected
@@ -534,21 +536,44 @@ class AppStateLogic(core: Core) : Logic(core) {
         if (model == null) return json
         json.addProperty("copyTime", model.copyTime)
         json.addProperty("notCreateIfExists", model.notCreateIfExists)
-        addNullableLong(json, "nextOccurrenceEpochDay", model.nextOccurrenceEpochDay)
-        json.add("copyDays", JsonUtils.boolListToJsonArray(model.copyDays!!))
+        addNullableLong(json, "startEpochDay", model.startEpochDay)
+        val frequency = RecurrenceFrequencyCodec.encode(model.frequency)
+        if (frequency == null) json.add("frequency", JsonNull.INSTANCE) else json.addProperty("frequency", frequency)
         return json
     }
 
-    private fun repeatableTaskFromJson(json: JsonObject) = RepeatableTaskModel(
-        json.int("id"),
-        json.string("content"),
-        json.int("difficulty"),
-        json.int("skillId"),
-        JsonUtils.boolListFromJsonArray(json.array("copyDays")),
-        json.long("copyTime"),
-        json.boolean("notCreateIfExists"),
-    ).apply {
-        nextOccurrenceEpochDay = json.longOrNull("nextOccurrenceEpochDay")
+    private fun repeatableTaskFromJson(json: JsonObject): RepeatableTaskModel {
+        val frequency = parseRepeatableFrequency(json)
+        return RepeatableTaskModel(
+            json.int("id"),
+            json.string("content"),
+            json.int("difficulty"),
+            json.int("skillId"),
+            frequency,
+            json.long("copyTime"),
+            json.boolean("notCreateIfExists"),
+        ).apply {
+            startEpochDay = json.longOrNull("startEpochDay") ?: json.longOrNull("nextOccurrenceEpochDay")
+        }
+    }
+
+    private fun parseRepeatableFrequency(json: JsonObject): RecurrenceFrequency? {
+        val element = json.get("frequency")
+        return try {
+            when {
+                element == null -> RecurrenceFrequency.fromLegacyDays(
+                    JsonUtils.boolListFromJsonArray(json.array("copyDays")),
+                )
+
+                element.isJsonNull -> null
+
+                element.isJsonObject -> RecurrenceFrequencyCodec.fromJson(element.asJsonObject)
+
+                else -> RecurrenceFrequencyCodec.decode(element.asString)
+            }
+        } catch (expected: IllegalArgumentException) {
+            throw IllegalArgumentException(getString(R.string.import_error_invalid_file), expected)
+        }
     }
 
     private fun completedTaskToJson(model: CompletedTaskModel?): JsonObject {
@@ -664,7 +689,7 @@ class AppStateLogic(core: Core) : Logic(core) {
     }
 
     companion object {
-        private const val FORMAT_VERSION = 2
+        private const val FORMAT_VERSION = 4
 
         private val REQUIRED_SINGLETON_KEYS = listOf(
             "creator",

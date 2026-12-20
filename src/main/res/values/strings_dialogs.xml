@@ -9,8 +9,8 @@
     <string name="title">Title</string>
     <string name="to_do">To-do</string>
     <string name="done">Done</string>
-    <string name="autocopy_days">Autocreate days</string>
     <string name="autocopy_time">Autocreate time</string>
+    <string name="next_never">No next date</string>
     <string name="next_in">Next in</string>
     <string name="attribute">Attribute</string>
     <string name="got_it">Got it</string>

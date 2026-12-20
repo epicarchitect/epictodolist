@@ -75,11 +75,15 @@ class RepeatableTasksRVFragment(
         override fun setData(m: RepeatableTaskModel) {
             this.task = m
             val skill = MainActivity.core!!.skillsLogic.findById(task.skillId)
-            val timeMaster = TimeMaster()
-            timeMaster.timeInMillis =
-                MainActivity.core!!.repeatableTasksLogic.getNextDateCreate(task)
-            nextDateCreation.text =
-                MainActivity.ui!!.getString(R.string.next_in) + ": " + timeMaster.timeDateText
+            val nextDate = MainActivity.core!!.repeatableTasksLogic.getNextDateCreate(task)
+            if (nextDate < 0) {
+                nextDateCreation.text = MainActivity.ui!!.getString(R.string.next_never)
+            } else {
+                val timeMaster = TimeMaster()
+                timeMaster.timeInMillis = nextDate
+                nextDateCreation.text =
+                    MainActivity.ui!!.getString(R.string.next_in) + ": " + timeMaster.timeDateText
+            }
             content.text = task.content
             icon.setImageResource(skill.iconRes())
             icon.setBackgroundResource(skill.frameRes())

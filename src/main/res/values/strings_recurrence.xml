@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="recurrence">Recurrence</string>
+    <string name="recurrence_none">Add recurrence</string>
+    <string name="recurrence_settings">Recurrence settings</string>
+    <string name="recurrence_every">Every</string>
+    <string name="recurrence_type_day">Day</string>
+    <string name="recurrence_type_week">Week</string>
+    <string name="recurrence_type_month">Month</string>
+    <string name="recurrence_type_year">Year</string>
+    <string name="recurrence_from_start_date">From start date</string>
+    <string name="recurrence_on_day">On day</string>
+    <string name="recurrence_on_day_of_week">On day of week</string>
+    <string name="recurrence_day_of_month">Day of month</string>
+    <string name="recurrence_week_first">First</string>
+    <string name="recurrence_week_second">Second</string>
+    <string name="recurrence_week_third">Third</string>
+    <string name="recurrence_week_fourth">Fourth</string>
+    <string name="recurrence_week_fifth">Fifth</string>
+    <string name="recurrence_required">Select recurrence</string>
+    <string name="recurrence_every_day">Every day</string>
+    <plurals name="recurrence_every_n_days">
+        <item quantity="one">Every %1$d day</item>
+        <item quantity="other">Every %1$d days</item>
+    </plurals>
+    <string name="recurrence_every_week">Every week</string>
+    <plurals name="recurrence_every_n_weeks">
+        <item quantity="one">Every %1$d week</item>
+        <item quantity="other">Every %1$d weeks</item>
+    </plurals>
+    <string name="recurrence_weekdays">weekdays</string>
+    <string name="recurrence_weekends">weekends</string>
+    <string name="recurrence_on_start_day">on start day</string>
+    <string name="recurrence_every_month">Every month</string>
+    <plurals name="recurrence_every_n_months">
+        <item quantity="one">Every %1$d month</item>
+        <item quantity="other">Every %1$d months</item>
+    </plurals>
+    <string name="recurrence_every_year">Every year</string>
+    <plurals name="recurrence_every_n_years">
+        <item quantity="one">Every %1$d year</item>
+        <item quantity="other">Every %1$d years</item>
+    </plurals>
+    <string name="recurrence_with_details">%1$s, %2$s</string>
+    <string name="recurrence_day_of_month_detail">day %1$d</string>
+    <string name="recurrence_day_of_week_detail">%1$s %2$s</string>
+    <string name="recurrence_clear">Clear recurrence</string>
+
+</resources>

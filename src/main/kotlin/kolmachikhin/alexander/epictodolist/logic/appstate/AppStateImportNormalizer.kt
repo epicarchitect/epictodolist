@@ -2,7 +2,6 @@ package kolmachikhin.alexander.epictodolist.logic.appstate
 
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 
 object AppStateImportNormalizer {
@@ -25,7 +24,7 @@ object AppStateImportNormalizer {
         val zone = ZoneId.systemDefault()
         val today = now.atZone(zone).toLocalDate().toEpochDay()
         for (task in state.repeatableTasks) {
-            task.nextOccurrenceEpochDay = task.firstOccurrenceAfter(now, zone)
+            task.startEpochDay = today
         }
         val activeTaskIds = state.challenges
             .filter { it.isActive }
@@ -45,15 +44,9 @@ object AppStateImportNormalizer {
 
     private fun normalizeRepeatables(state: AppState) {
         for (rule in state.repeatableTasks) {
-            val hasDays = rule.copyDays!!.any { it }
-            if (!hasDays) {
-                require(rule.nextOccurrenceEpochDay == null) { "Cursor without schedule days" }
-                continue
+            if (rule.frequency != null) {
+                require(rule.startEpochDay != null) { "Repeatable task has no start day" }
             }
-            val cursor = rule.nextOccurrenceEpochDay
-            require(cursor != null) { "Repeatable task has no cursor" }
-            val dayIndex = LocalDate.ofEpochDay(cursor).dayOfWeek.value - 1
-            require(rule.copyDays!![dayIndex]) { "Cursor points to unselected day" }
         }
     }
 
@@ -99,7 +92,7 @@ object AppStateImportNormalizer {
 
     private fun validateChallengeLinks(state: AppState) {
         for (current in state.currentTasks) {
-            if (current.sourceType != CurrentTaskModel.SOURCE_CHALLENGE) continue
+            if (current.isDeleted || current.sourceType != CurrentTaskModel.SOURCE_CHALLENGE) continue
             val challenge = state.challenges.firstOrNull { candidate ->
                 candidate.isActive && candidate.tasks!!.any { it.id == current.sourceId }
             }

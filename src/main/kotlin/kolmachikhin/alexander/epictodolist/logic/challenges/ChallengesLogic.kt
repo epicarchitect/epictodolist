@@ -1,5 +1,6 @@
 package kolmachikhin.alexander.epictodolist.logic.challenges
 
+import kolmachikhin.alexander.epictodolist.App
 import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.AppDatabase
 import kolmachikhin.alexander.epictodolist.database.Model.Companion.isVoid
@@ -8,11 +9,11 @@ import kolmachikhin.alexander.epictodolist.database.challenges.ChallengeTaskMode
 import kolmachikhin.alexander.epictodolist.database.challenges.ChallengesRepository
 import kolmachikhin.alexander.epictodolist.database.notifications.NotificationModel
 import kolmachikhin.alexander.epictodolist.database.status.StatusRepository
-import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.logic.Observer
 import java.time.LocalDate
+import java.util.concurrent.Callable
 
 class ChallengesLogic(core: Core) : Logic(core) {
 
@@ -56,7 +57,6 @@ class ChallengesLogic(core: Core) : Logic(core) {
     fun create(challenge: ChallengeModel): ChallengeModel {
         validateChallenge(challenge)
         val today = LocalDate.now().toEpochDay()
-        val before = core.currentTasksLogic.currentTasks
         database.runInTransaction {
             challenge.id = statusRepository.nextIdInTransaction()
             challenge.isActive = true
@@ -64,18 +64,15 @@ class ChallengesLogic(core: Core) : Logic(core) {
             challenge.currentDayStartEpochDay = today
             challenge.tasks = prepareNewAttemptTasks(challenge.tasks!!)
             database.challengesDao().insert(challenge)
-            materializeToday(database, challenge, today)
-            database.challengesDao().update(challenge)
         }
         reload()
-        core.currentTasksLogic.syncAfterExternalMutation(before)
+        core.currentTasksLogic.reload()
         observer.notify(CHALLENGE_CHECK_DAY, challenge)
         return challenge
     }
 
     fun update(challenge: ChallengeModel): ChallengeModel {
         validateChallenge(challenge)
-        val before = core.currentTasksLogic.currentTasks
         database.runInTransaction {
             val stored = database.challengesDao().getById(challenge.id) ?: challenge
             if (stored.isActive && !isVoid(stored)) {
@@ -86,43 +83,36 @@ class ChallengesLogic(core: Core) : Logic(core) {
                 for (task in challenge.tasks!!) {
                     val original = storedTasks[task.id]
                         ?: throw IllegalArgumentException("Active challenge task cannot be changed")
-                    val originalTaskId = original.currentTask.id
-                    original.currentTask = task.currentTask
                     task.isCompleted = original.isCompleted
-                    task.currentTask.id = originalTaskId
+                    task.currentTask.id = original.currentTask.id
                 }
                 stored.title = challenge.title
                 stored.iconId = challenge.iconId
                 stored.tasks = challenge.tasks
-                stampCurrentTaskTemplates(database, stored)
                 database.challengesDao().update(stored)
                 challenge.currentDay = stored.currentDay
                 challenge.currentDayStartEpochDay = stored.currentDayStartEpochDay
                 challenge.isActive = stored.isActive
-                syncActiveTasks(database, stored)
             } else {
                 database.challengesDao().update(challenge)
             }
         }
         reload()
-        core.currentTasksLogic.syncAfterExternalMutation(before, forceUpdate = true)
+        core.currentTasksLogic.reload()
         observer.notify(CHALLENGE_CHECK_DAY, challenge)
         return challenge
     }
 
     fun delete(challenge: ChallengeModel) {
-        val before = core.currentTasksLogic.currentTasks
         database.runInTransaction {
-            deleteCurrentTasks(database, database.challengesDao().getById(challenge.id) ?: challenge)
             database.challengesDao().deleteById(challenge.id)
         }
         reload()
-        core.currentTasksLogic.syncAfterExternalMutation(before)
+        core.currentTasksLogic.reload()
         observer.notify(CHALLENGE_DELETED, challenge)
     }
 
     fun fail(challenge: ChallengeModel) {
-        val before = core.currentTasksLogic.currentTasks
         var changed = false
         database.runInTransaction {
             val fresh = database.challengesDao().getById(challenge.id)
@@ -131,31 +121,26 @@ class ChallengesLogic(core: Core) : Logic(core) {
                 fresh.countFails++
                 fresh.currentDayStartEpochDay = null
                 resetCompleted(fresh)
-                deleteCurrentTasks(database, fresh)
                 database.challengesDao().update(fresh)
                 changed = true
             }
         }
         if (!changed) return
         reload()
-        core.currentTasksLogic.syncAfterExternalMutation(before)
+        core.currentTasksLogic.reload()
         notifyChallenge(observer, CHALLENGE_FAILED, challenge)
     }
 
     fun restart(challenge: ChallengeModel) {
         val today = LocalDate.now().toEpochDay()
-        val before = core.currentTasksLogic.currentTasks
         var restarted = false
         database.runInTransaction {
             val fresh = database.challengesDao().getById(challenge.id)
             if (fresh != null) {
-                deleteCurrentTasks(database, fresh)
                 fresh.isActive = true
                 fresh.currentDay = 0
                 fresh.currentDayStartEpochDay = today
                 fresh.tasks = prepareNewAttemptTasks(fresh.tasks!!)
-                database.challengesDao().update(fresh)
-                materializeToday(database, fresh, today)
                 database.challengesDao().update(fresh)
                 challenge.tasks = fresh.tasks
                 challenge.currentDay = fresh.currentDay
@@ -166,11 +151,28 @@ class ChallengesLogic(core: Core) : Logic(core) {
         }
         if (!restarted) return
         reload()
-        core.currentTasksLogic.syncAfterExternalMutation(before)
+        core.currentTasksLogic.reload()
         observer.notify(CHALLENGE_CHECK_DAY, challenge)
     }
 
-    fun reconcileSession(
+    fun check(callback: () -> Unit = {}) {
+        App.runOnBackgroundThread {
+            try {
+                val today = LocalDate.now().toEpochDay()
+                val events = database.runInTransaction(Callable { checkDays(database, today) })
+                App.runOnMainThread {
+                    reload()
+                    core.currentTasksLogic.reload()
+                    notifyEvents(events)
+                    callback()
+                }
+            } catch (expected: Throwable) {
+                App.runOnMainThread { throw IllegalStateException("Challenge check failed", expected) }
+            }
+        }
+    }
+
+    private fun checkDays(
         database: AppDatabase,
         today: Long,
     ): ArrayList<Pair<Int, ChallengeModel>> {
@@ -181,10 +183,7 @@ class ChallengesLogic(core: Core) : Logic(core) {
                 if (challenge.currentDayStartEpochDay == null) {
                     challenge.currentDayStartEpochDay = today
                 }
-                closePastDays(database, challenge, today, events)
-                if (challenge.isActive && challenge.currentDayStartEpochDay == today) {
-                    materializeToday(database, challenge, today)
-                }
+                closePastDays(challenge, today, events)
             }
             dao.update(challenge)
         }
@@ -192,29 +191,26 @@ class ChallengesLogic(core: Core) : Logic(core) {
     }
 
     private fun closePastDays(
-        database: AppDatabase,
         challenge: ChallengeModel,
         today: Long,
         events: ArrayList<Pair<Int, ChallengeModel>>,
     ) {
         while (challenge.isActive && challenge.currentDayStartEpochDay!! < today) {
             if (challenge.tasks!!.all { it.isCompleted }) {
-                completePastDay(database, challenge, events)
+                completePastDay(challenge, events)
             } else {
-                failPastDay(database, challenge, events)
+                failPastDay(challenge, events)
             }
         }
     }
 
     private fun completePastDay(
-        database: AppDatabase,
         challenge: ChallengeModel,
         events: ArrayList<Pair<Int, ChallengeModel>>,
     ) {
         challenge.currentDay++
         challenge.currentDayStartEpochDay = challenge.currentDayStartEpochDay!! + 1
         resetCompleted(challenge)
-        deleteCurrentTasks(database, challenge)
         if (challenge.currentDay >= challenge.needDays) {
             challenge.isActive = false
             challenge.currentDayStartEpochDay = null
@@ -226,7 +222,6 @@ class ChallengesLogic(core: Core) : Logic(core) {
     }
 
     private fun failPastDay(
-        database: AppDatabase,
         challenge: ChallengeModel,
         events: ArrayList<Pair<Int, ChallengeModel>>,
     ) {
@@ -234,11 +229,10 @@ class ChallengesLogic(core: Core) : Logic(core) {
         challenge.currentDayStartEpochDay = null
         challenge.countFails++
         resetCompleted(challenge)
-        deleteCurrentTasks(database, challenge)
         events.add(CHALLENGE_FAILED to challenge)
     }
 
-    fun notifyEvents(events: List<Pair<Int, ChallengeModel>>) {
+    private fun notifyEvents(events: List<Pair<Int, ChallengeModel>>) {
         for ((event, challenge) in events) {
             notifyChallenge(observer, event, challenge)
         }
@@ -281,90 +275,9 @@ class ChallengesLogic(core: Core) : Logic(core) {
         for (task in challenge.tasks!!) task.isCompleted = false
     }
 
-    private fun materializeToday(
-        database: AppDatabase,
-        challenge: ChallengeModel,
-        today: Long,
-    ) {
-        if (!challenge.isActive || challenge.currentDayStartEpochDay != today) return
-        for (task in challenge.tasks!!) {
-            if (!task.isCompleted) materializeTask(database, task, today)
-        }
-        val completedIds = challenge.tasks!!.filter { it.isCompleted }.map { it.id }
-        if (completedIds.isNotEmpty()) {
-            database.currentTasksDao().deleteBySources(
-                CurrentTaskModel.SOURCE_CHALLENGE,
-                completedIds,
-            )
-        }
-        stampCurrentTaskTemplates(database, challenge)
-    }
-
-    private fun materializeTask(
-        database: AppDatabase,
-        task: ChallengeTaskModel,
-        today: Long,
-    ) {
-        val currentDao = database.currentTasksDao()
-        val completedDao = database.completedTasksDao()
-        val exists =
-            currentDao.findByOccurrence(CurrentTaskModel.SOURCE_CHALLENGE, task.id, today) != null ||
-                completedDao.findByOccurrence(CurrentTaskModel.SOURCE_CHALLENGE, task.id, today) != null
-        if (exists) return
-        val currentTask = CurrentTaskModel(task.currentTask)
-        currentTask.id = statusRepository.nextIdInTransaction()
-        currentTask.sourceType = CurrentTaskModel.SOURCE_CHALLENGE
-        currentTask.sourceId = task.id
-        currentTask.occurrenceEpochDay = today
-        currentTask.isDeleted = false
-        currentTask.notificationIds = ArrayList()
-        currentDao.insert(currentTask)
-    }
-
     private fun validateChallenge(challenge: ChallengeModel) {
         require(challenge.needDays > 0 && !challenge.tasks.isNullOrEmpty()) {
             getString(R.string.challenge_validation_error)
-        }
-    }
-
-    private fun stampCurrentTaskTemplates(
-        database: AppDatabase,
-        challenge: ChallengeModel,
-    ) {
-        val active = database.currentTasksDao().getActiveList()
-        for (task in challenge.tasks!!) {
-            val current = active.firstOrNull {
-                it.sourceType == CurrentTaskModel.SOURCE_CHALLENGE && it.sourceId == task.id
-            } ?: continue
-            task.currentTask.id = current.id
-        }
-    }
-
-    private fun syncActiveTasks(
-        database: AppDatabase,
-        challenge: ChallengeModel,
-    ) {
-        val currentDao = database.currentTasksDao()
-        val active = currentDao.getActiveList()
-        for (task in challenge.tasks!!) {
-            val current = active.firstOrNull {
-                it.sourceType == CurrentTaskModel.SOURCE_CHALLENGE && it.sourceId == task.id
-            } ?: continue
-            current.content = task.currentTask.content
-            current.difficulty = task.currentTask.difficulty
-            current.skillId = task.currentTask.skillId
-            currentDao.update(current)
-            task.currentTask.id = current.id
-        }
-    }
-
-    private fun deleteCurrentTasks(
-        database: AppDatabase,
-        challenge: ChallengeModel,
-    ) {
-        val ids = challenge.tasks?.map { it.id }?.filter { it != -1 } ?: emptyList()
-        if (ids.isNotEmpty()) {
-            database.currentTasksDao().deleteBySources(CurrentTaskModel.SOURCE_CHALLENGE, ids)
         }
     }
 

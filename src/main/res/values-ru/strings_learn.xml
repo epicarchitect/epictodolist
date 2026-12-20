@@ -64,13 +64,13 @@
     <string name="learn_copy_task_maker_message">Это окно создания нового повторяющегося задания.</string>
 
     <string-array name="learn_copy_task_maker_questions">
-        <item>Что такое дни автосоздания?</item>
+        <item>Что такое повтор?</item>
         <item>Что такое время автосоздания?</item>
     </string-array>
 
     <string-array name="learn_copy_task_maker_answers">
-        <item>Дни автосоздания - это дни, когда будут появляться новые задания.</item>
-        <item>Это время появления новых заданий в выбранные дни.</item>
+        <item>Повтор задаёт, как часто появляется задание.</item>
+        <item>Это время появления задания в запланированные дни.</item>
     </string-array>
 
     <!-- DIALOG -->

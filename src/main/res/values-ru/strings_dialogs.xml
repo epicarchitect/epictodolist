@@ -9,8 +9,8 @@
     <string name="title">Название</string>
     <string name="to_do">Что сделать</string>
     <string name="done">Готово</string>
-    <string name="autocopy_days">Дни автосоздания</string>
     <string name="autocopy_time">Время автосоздания</string>
+    <string name="next_never">Нет следующей даты</string>
     <string name="next_in">Следующее в</string>
     <string name="attribute">Атрибут</string>
     <string name="got_it">Понятно</string>

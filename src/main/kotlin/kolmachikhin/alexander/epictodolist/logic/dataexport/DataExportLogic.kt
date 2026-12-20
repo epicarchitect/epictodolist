@@ -21,7 +21,6 @@ class DataExportLogic(core: Core) : Logic(core) {
 
     fun exportData(callback: ExportDataCallback) = runOnBackgroundThread {
         try {
-            val reconcileResult = core.currentTasksLogic.reconcileData()
             val formattedDate =
                 DateFormat.getDateInstance(DateFormat.FULL).format(Calendar.getInstance().time)
 
@@ -50,10 +49,7 @@ class DataExportLogic(core: Core) : Logic(core) {
                 ),
             ).setType(URLConnection.guessContentTypeFromName(file.name)).startChooser()
 
-            runOnMainThread {
-                core.currentTasksLogic.applyReconcileResult(reconcileResult)
-                callback.onCompleted(file)
-            }
+            runOnMainThread { callback.onCompleted(file) }
         } catch (expected: Throwable) {
             Log.e("EpicTodoList", expected.message, expected)
             runOnMainThread { callback.onError(expected) }

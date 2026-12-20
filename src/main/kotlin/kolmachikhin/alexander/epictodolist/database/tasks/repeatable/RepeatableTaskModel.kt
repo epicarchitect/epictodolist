@@ -11,10 +11,10 @@ import java.time.ZoneId
 @Entity(tableName = "repeatable_tasks")
 class RepeatableTaskModel : TaskModel {
 
-    var copyDays: ArrayList<Boolean>? = ArrayList()
+    var frequency: RecurrenceFrequency? = null
     var copyTime: Long = 0
     var notCreateIfExists = true
-    var nextOccurrenceEpochDay: Long? = null
+    var startEpochDay: Long? = null
 
     @Ignore
     constructor(
@@ -22,28 +22,19 @@ class RepeatableTaskModel : TaskModel {
         content: String,
         difficulty: Int,
         skillId: Int,
-        copyDays: ArrayList<Boolean>,
+        frequency: RecurrenceFrequency?,
         copyTime: Long,
         notCreateIfExists: Boolean,
     ) : super(id, content, difficulty, skillId) {
+        this.frequency = frequency
         this.copyTime = copyTime
-        this.copyDays = copyDays
         this.notCreateIfExists = notCreateIfExists
-        normalizeDays()
     }
 
     @Ignore
-    constructor(task: TaskModel) : super(task) {
-        normalizeDays()
-    }
+    constructor(task: TaskModel) : super(task)
 
-    constructor() {
-        normalizeDays()
-    }
-
-    private fun normalizeDays() {
-        while (copyDays!!.size < 7) copyDays!!.add(false)
-    }
+    constructor()
 
     fun copyHour() = (copyTime / 1000 / 60 / 60).toInt()
 
@@ -58,50 +49,41 @@ class RepeatableTaskModel : TaskModel {
         return date.atTime(time).atZone(zone).toInstant()
     }
 
-    fun firstOccurrenceAfter(
-        now: Instant,
-        zone: ZoneId,
-    ): Long? = findOccurrence(now, zone, forward = true, includeNow = false)
-
     fun latestOccurrenceAtOrBefore(
         now: Instant,
         zone: ZoneId,
-    ): Long? = findOccurrence(now, zone, forward = false, includeNow = true)
+    ): Long? {
+        val startDay = startEpochDay
+        val recurrence = frequency
+        val date = if (startDay == null || recurrence == null) {
+            null
+        } else {
+            val startDate = LocalDate.ofEpochDay(startDay)
+            val today = now.atZone(zone).toLocalDate()
+            if (today < startDate) {
+                null
+            } else {
+                recurrence.previousOccurrenceOnOrBefore(today, startDate)
+            }
+        }
+        return date?.toEpochDay()
+    }
 
-    fun nextOccurrenceAfter(epochDay: Long): Long? = (1L..7L)
-        .map { epochDay + it }
-        .firstOrNull { isSelected(it) }
-
-    private fun findOccurrence(
+    fun firstOccurrenceAfter(
         now: Instant,
         zone: ZoneId,
-        forward: Boolean,
-        includeNow: Boolean,
     ): Long? {
-        if (copyDays == null) return null
-        val today = now.atZone(zone).toLocalDate().toEpochDay()
-        val offsets = if (forward) 0L..7L else 0L downTo -7L
-        return offsets
-            .map { today + it }
-            .firstOrNull { candidate ->
-                isSelected(candidate) && accepts(dueAt(candidate, zone), now, forward, includeNow)
-            }
-    }
-
-    private fun isSelected(epochDay: Long): Boolean {
-        val days = copyDays ?: return false
-        return days[LocalDate.ofEpochDay(epochDay).dayOfWeek.value - 1]
-    }
-
-    private fun accepts(
-        due: Instant,
-        now: Instant,
-        forward: Boolean,
-        includeNow: Boolean,
-    ): Boolean = when {
-        forward && includeNow -> !due.isBefore(now)
-        forward -> due.isAfter(now)
-        includeNow -> !due.isAfter(now)
-        else -> due.isBefore(now)
+        val startDay = startEpochDay
+        val recurrence = frequency
+        val date = if (startDay == null || recurrence == null) {
+            null
+        } else {
+            val startDate = LocalDate.ofEpochDay(startDay)
+            val nowDate = now.atZone(zone).toLocalDate()
+            val dueToday = dueAt(nowDate.toEpochDay(), zone)
+            val firstDate = if (dueToday.isAfter(now)) nowDate else nowDate.plusDays(1)
+            recurrence.nextOccurrenceOnOrAfter(maxOf(firstDate, startDate), startDate)
+        }
+        return date?.toEpochDay()
     }
 }

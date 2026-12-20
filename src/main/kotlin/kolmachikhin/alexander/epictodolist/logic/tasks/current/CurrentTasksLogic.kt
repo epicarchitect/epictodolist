@@ -1,39 +1,31 @@
 package kolmachikhin.alexander.epictodolist.logic.tasks.current
 
 import kolmachikhin.alexander.epictodolist.App
-import kolmachikhin.alexander.epictodolist.R
 import kolmachikhin.alexander.epictodolist.database.AppDatabase
 import kolmachikhin.alexander.epictodolist.database.challenges.ChallengeModel
-import kolmachikhin.alexander.epictodolist.database.notifications.NotificationModel
+import kolmachikhin.alexander.epictodolist.database.challenges.ChallengeTaskModel
+import kolmachikhin.alexander.epictodolist.database.challenges.ChallengesRepository
 import kolmachikhin.alexander.epictodolist.database.status.StatusRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTaskModel
+import kolmachikhin.alexander.epictodolist.database.tasks.completed.CompletedTasksRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTaskModel
 import kolmachikhin.alexander.epictodolist.database.tasks.current.CurrentTasksRepository
 import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTaskModel
+import kolmachikhin.alexander.epictodolist.database.tasks.repeatable.RepeatableTasksRepository
 import kolmachikhin.alexander.epictodolist.logic.Core
 import kolmachikhin.alexander.epictodolist.logic.Logic
 import kolmachikhin.alexander.epictodolist.logic.Observer
+import kolmachikhin.alexander.epictodolist.logic.challenges.ChallengesLogic
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.Callable
 
-internal data class ReconcileResult(
-    val challengeEvents: ArrayList<Pair<Int, ChallengeModel>>,
-    val createdRepeatables: ArrayList<CurrentTaskModel>,
-    val beforeCurrent: List<CurrentTaskModel>,
-    val afterCurrent: List<CurrentTaskModel>,
-)
-
-internal data class TaskCompleteResult(
-    val completedTask: CurrentTaskModel?,
-    val challengeEvents: ArrayList<Pair<Int, ChallengeModel>>,
-    val beforeCurrent: List<CurrentTaskModel>,
-    val afterCurrent: List<CurrentTaskModel>,
-)
-
 class CurrentTasksLogic(core: Core) : Logic(core) {
 
     private val repository by lazy { CurrentTasksRepository.getInstance(context) }
+    private val repeatableRepository by lazy { RepeatableTasksRepository.getInstance(context) }
+    private val completedRepository by lazy { CompletedTasksRepository.getInstance(context) }
+    private val challengesRepository by lazy { ChallengesRepository.getInstance(context) }
     private val database by lazy { AppDatabase.getInstance(context) }
     private val statusRepository by lazy { StatusRepository.getInstance(context) }
     private var tasks = ArrayList<CurrentTaskModel>()
@@ -50,182 +42,260 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
     override fun postInit() {}
 
     override fun attachRef() {
-        repository.liveList.observeForever { list ->
-            currentTasks = list
-        }
+        repository.liveList.observeForever { recompute() }
+        repeatableRepository.liveList.observeForever { recompute() }
+        completedRepository.liveList.observeForever { recompute() }
+        challengesRepository.liveList.observeForever { recompute() }
     }
 
     fun reload() {
-        currentTasks = ArrayList(database.currentTasksDao().getActiveList())
+        recompute()
     }
 
-    fun reconcile(callback: () -> Unit = {}) {
-        App.runOnBackgroundThread {
-            try {
-                val result = reconcileData()
-                App.runOnMainThread {
-                    applyReconcileResult(result)
-                    callback()
-                }
-            } catch (expected: Throwable) {
-                App.runOnMainThread { throw IllegalStateException("Task reconcile failed", expected) }
-            }
+    private fun recompute() {
+        val now = Instant.now()
+        val zone = ZoneId.systemDefault()
+        val newTasks = collectTasks(now, zone)
+        val changed = taskSignature(newTasks) != taskSignature(tasks)
+        currentTasks = newTasks
+        if (changed) {
+            observer.notify(UPDATE, tasks.firstOrNull() ?: CurrentTaskModel())
         }
     }
 
-    internal fun reconcileData(
-        now: Instant = Instant.now(),
-        zone: ZoneId = ZoneId.systemDefault(),
-    ): ReconcileResult {
+    private fun collectTasks(
+        now: Instant,
+        zone: ZoneId,
+    ): ArrayList<CurrentTaskModel> {
         val today = now.atZone(zone).toLocalDate().toEpochDay()
-        return database.runInTransaction(
-            Callable {
-                val before = database.currentTasksDao().getActiveList()
-                val challengeEvents = core.challengesLogic.reconcileSession(database, today)
-                val created = core.repeatableTasksLogic.reconcileSession(database, now, zone)
-                val after = database.currentTasksDao().getActiveList()
-                ReconcileResult(challengeEvents, created, before, after)
-            },
+        val persisted = database.currentTasksDao().getListIncludingDeleted()
+        val completedKeys = database.completedTasksDao().getList().mapNotNull {
+            occurrenceKey(it.sourceType, it.sourceId, it.occurrenceEpochDay)
+        }.toHashSet()
+        val occurrenceRows = HashMap<String, CurrentTaskModel>()
+        for (row in persisted) {
+            occurrenceKey(row.sourceType, row.sourceId, row.occurrenceEpochDay)
+                ?.let { occurrenceRows[it] = row }
+        }
+        val result = ArrayList<CurrentTaskModel>()
+        for (row in persisted) {
+            if (!row.isDeleted && row.sourceType == null) result.add(row)
+        }
+        addRepeatableTasks(
+            plans = database.repeatableTasksDao().getList().sortedBy { it.id },
+            occurrenceRows = occurrenceRows,
+            completedKeys = completedKeys,
+            now = now,
+            zone = zone,
+            result = result,
         )
+        addChallengeTasks(
+            challenges = database.challengesDao().getList().sortedBy { it.id },
+            occurrenceRows = occurrenceRows,
+            completedKeys = completedKeys,
+            today = today,
+            result = result,
+        )
+        return result
     }
 
-    internal fun applyReconcileResult(result: ReconcileResult) {
-        reload()
-        core.challengesLogic.reload()
-        core.repeatableTasksLogic.reload()
-        val beforeIds = result.beforeCurrent.mapTo(HashSet()) { it.id }
-        val afterIds = result.afterCurrent.mapTo(HashSet()) { it.id }
-        for (task in result.beforeCurrent) {
-            if (task.id !in afterIds) observer.notify(DELETE, task)
+    private fun addRepeatableTasks(
+        plans: List<RepeatableTaskModel>,
+        occurrenceRows: Map<String, CurrentTaskModel>,
+        completedKeys: Set<String>,
+        now: Instant,
+        zone: ZoneId,
+        result: ArrayList<CurrentTaskModel>,
+    ) {
+        for (plan in plans) {
+            val occurrence = plan.latestOccurrenceAtOrBefore(now, zone) ?: continue
+            val task = resolveRepeatableTask(plan, occurrence, occurrenceRows, completedKeys, result)
+            if (task != null) result.add(task)
         }
-        for (task in result.afterCurrent) {
-            if (task.id !in beforeIds) observer.notify(CREATE, task)
+    }
+
+    private fun resolveRepeatableTask(
+        plan: RepeatableTaskModel,
+        occurrence: Long,
+        occurrenceRows: Map<String, CurrentTaskModel>,
+        completedKeys: Set<String>,
+        result: List<CurrentTaskModel>,
+    ): CurrentTaskModel? {
+        val key = occurrenceKey(CurrentTaskModel.SOURCE_REPEATABLE, plan.id, occurrence)
+        val existing = key?.let { occurrenceRows[it] }
+        val unavailable = key == null || key in completedKeys || existing?.isDeleted == true
+        val blocked = plan.notCreateIfExists &&
+            result.any { it.content == plan.content && it.skillId == plan.skillId }
+        return when {
+            unavailable -> null
+            existing != null -> existing
+            blocked -> null
+            else -> plan.toDerivedTask(occurrence)
         }
-        if (core.settingsLogic.getSettings().showNewTaskNotification) {
-            for (task in result.createdRepeatables) {
-                core.notificationsLogic.sendNotification(
-                    NotificationModel(
-                        task.id,
-                        getString(R.string.new_task),
-                        task.content ?: "",
-                        0,
-                    ),
-                )
-            }
+    }
+
+    private fun RepeatableTaskModel.toDerivedTask(occurrence: Long) = CurrentTaskModel(this).apply {
+        id = derivedId(CurrentTaskModel.SOURCE_REPEATABLE, this@toDerivedTask.id)
+        sourceType = CurrentTaskModel.SOURCE_REPEATABLE
+        sourceId = this@toDerivedTask.id
+        occurrenceEpochDay = occurrence
+        notificationIds = ArrayList()
+        isDeleted = false
+    }
+
+    private fun addChallengeTasks(
+        challenges: List<ChallengeModel>,
+        occurrenceRows: Map<String, CurrentTaskModel>,
+        completedKeys: Set<String>,
+        today: Long,
+        result: ArrayList<CurrentTaskModel>,
+    ) {
+        for (challenge in challenges) {
+            if (!challenge.isActive || challenge.currentDayStartEpochDay != today) continue
+            challenge.tasks.orEmpty()
+                .sortedBy { it.id }
+                .filter { !it.isCompleted }
+                .mapNotNull { it.toAvailableDerivedTask(today, occurrenceRows, completedKeys) }
+                .forEach { result.add(it) }
         }
-        core.repeatableTasksLogic.repeatableTasks.firstOrNull()?.let { rule ->
-            core.repeatableTasksLogic.observer.notify(
-                kolmachikhin.alexander.epictodolist.logic.tasks.repeatable.RepeatableTasksLogic.UPDATE,
-                rule,
-            )
-        }
-        core.challengesLogic.notifyEvents(result.challengeEvents)
+    }
+
+    private fun ChallengeTaskModel.toAvailableDerivedTask(
+        today: Long,
+        occurrenceRows: Map<String, CurrentTaskModel>,
+        completedKeys: Set<String>,
+    ): CurrentTaskModel? {
+        val key = occurrenceKey(CurrentTaskModel.SOURCE_CHALLENGE, id, today)
+        val unavailable = key == null || key in completedKeys || occurrenceRows[key]?.isDeleted == true
+        return if (unavailable) null else toDerivedTask(today)
+    }
+
+    private fun ChallengeTaskModel.toDerivedTask(today: Long) = CurrentTaskModel(currentTask).apply {
+        id = derivedId(CurrentTaskModel.SOURCE_CHALLENGE, this@toDerivedTask.id)
+        sourceType = CurrentTaskModel.SOURCE_CHALLENGE
+        sourceId = this@toDerivedTask.id
+        occurrenceEpochDay = today
+        notificationIds = ArrayList(currentTask.notificationIds ?: emptyList())
+        isDeleted = false
+    }
+
+    private fun occurrenceKey(
+        sourceType: Int?,
+        sourceId: Int?,
+        occurrenceEpochDay: Long?,
+    ): String? {
+        if (sourceType == null || sourceId == null || occurrenceEpochDay == null) return null
+        return "$sourceType:$sourceId:$occurrenceEpochDay"
+    }
+
+    private fun derivedId(
+        sourceType: Int,
+        sourceId: Int,
+    ): Int = -(sourceId * 2 + sourceType)
+
+    private fun taskSignature(list: List<CurrentTaskModel>): List<String> = list.map {
+        "${it.id}|${it.sourceType}|${it.sourceId}|${it.occurrenceEpochDay}|" +
+            "${it.content}|${it.difficulty}|${it.skillId}|${it.notificationIds}"
     }
 
     fun complete(
         task: CurrentTaskModel,
         callback: (Boolean) -> Unit = {},
     ) {
-        val today = Instant.now().atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
         App.runOnBackgroundThread {
             try {
-                val result = completeInTransaction(task.id, today)
-                App.runOnMainThread { applyCompleteResult(task, result, callback) }
+                val completed = database.runInTransaction(
+                    Callable {
+                        if (task.id < 0) completeDerived(task) else completePersisted(task.id)
+                    },
+                )
+                App.runOnMainThread { applyCompleteResult(task, completed, callback) }
             } catch (expected: Throwable) {
                 App.runOnMainThread { throw IllegalStateException("Task completion failed", expected) }
             }
         }
     }
 
-    private fun completeInTransaction(
-        taskId: Int,
-        today: Long,
-    ): TaskCompleteResult {
-        var completedTask: CurrentTaskModel? = null
-        var challengeEvents = ArrayList<Pair<Int, ChallengeModel>>()
-        var before = emptyList<CurrentTaskModel>()
-        var after = emptyList<CurrentTaskModel>()
-        database.runInTransaction {
-            val currentDao = database.currentTasksDao()
-            before = currentDao.getActiveList()
-            val candidate = currentDao.getById(taskId)
-            if (candidate?.sourceType == CurrentTaskModel.SOURCE_CHALLENGE) {
-                challengeEvents = core.challengesLogic.reconcileSession(database, today)
-            }
-            val current = currentDao.getById(taskId)
-            completedTask = tryComplete(current, today)
-            after = currentDao.getActiveList()
+    private fun completeDerived(task: CurrentTaskModel): CurrentTaskModel? {
+        val sourceType = task.sourceType
+        val sourceId = task.sourceId
+        val occurrence = task.occurrenceEpochDay
+        val completedDao = database.completedTasksDao()
+        val existing = if (sourceType != null && sourceId != null && occurrence != null) {
+            completedDao.findByOccurrence(sourceType, sourceId, occurrence)
+        } else {
+            null
         }
-        return TaskCompleteResult(completedTask, challengeEvents, before, after)
+        var valid = existing == null && sourceType != null && sourceId != null && occurrence != null
+        var challenge: ChallengeModel? = null
+        if (valid && sourceType == CurrentTaskModel.SOURCE_CHALLENGE) {
+            challenge = findActiveChallenge(task)
+            valid = challenge != null
+        }
+        if (!valid) return null
+        if (challenge != null) {
+            val challengeTask = challenge.tasks!!.first { it.id == task.sourceId }
+            challengeTask.isCompleted = true
+            database.challengesDao().update(challenge)
+        }
+        val completed = CompletedTaskModel(task)
+        completed.id = statusRepository.nextIdInTransaction()
+        completedDao.insert(completed)
+        return task
     }
 
-    private fun tryComplete(
-        current: CurrentTaskModel?,
-        today: Long,
-    ): CurrentTaskModel? {
-        if (current == null || current.isDeleted) return null
-        val challenge =
-            if (current.sourceType == CurrentTaskModel.SOURCE_CHALLENGE) {
-                findActiveChallenge(current, today)
-            } else {
-                null
-            }
-        val validChallenge =
-            current.sourceType != CurrentTaskModel.SOURCE_CHALLENGE || challenge != null
-        val deleted = validChallenge && database.currentTasksDao().deleteActiveById(current.id) == 1
-        return if (!deleted) {
-            null
+    private fun completePersisted(taskId: Int): CurrentTaskModel? {
+        val currentDao = database.currentTasksDao()
+        val current = currentDao.getById(taskId)
+        val active = current?.takeIf { !it.isDeleted }
+        val challenge = if (active?.sourceType == CurrentTaskModel.SOURCE_CHALLENGE) {
+            findActiveChallenge(active)
         } else {
-            val completed = CompletedTaskModel(current)
+            null
+        }
+        val valid = active != null &&
+            (active.sourceType != CurrentTaskModel.SOURCE_CHALLENGE || challenge != null)
+        val completedTask = if (valid && currentDao.deleteActiveById(taskId) == 1) active else null
+        if (completedTask != null) {
+            val completed = CompletedTaskModel(completedTask)
             completed.id = statusRepository.nextIdInTransaction()
             database.completedTasksDao().insert(completed)
             if (challenge != null) {
-                val challengeTask = challenge.tasks!!.first { it.id == current.sourceId }
+                val challengeTask = challenge.tasks!!.first { it.id == completedTask.sourceId }
                 challengeTask.isCompleted = true
                 database.challengesDao().update(challenge)
             }
-            current
         }
+        return completedTask
     }
 
-    private fun findActiveChallenge(
-        current: CurrentTaskModel,
-        today: Long,
-    ): ChallengeModel? = database.challengesDao().getList().firstOrNull {
-        it.isActive &&
-            it.currentDayStartEpochDay == today &&
-            current.occurrenceEpochDay == it.currentDayStartEpochDay &&
-            it.tasks!!.any { task -> task.id == current.sourceId && !task.isCompleted }
+    private fun findActiveChallenge(task: CurrentTaskModel): ChallengeModel? {
+        val occurrence = task.occurrenceEpochDay ?: return null
+        return database.challengesDao().getList().firstOrNull {
+            it.isActive &&
+                it.currentDayStartEpochDay == occurrence &&
+                it.tasks!!.any { challengeTask ->
+                    challengeTask.id == task.sourceId && !challengeTask.isCompleted
+                }
+        }
     }
 
     private fun applyCompleteResult(
         original: CurrentTaskModel,
-        result: TaskCompleteResult,
+        completedTask: CurrentTaskModel?,
         callback: (Boolean) -> Unit,
     ) {
-        reload()
         core.completedTasksLogic.reload()
         core.challengesLogic.reload()
-        val beforeIds = result.beforeCurrent.mapTo(HashSet()) { it.id }
-        val afterIds = result.afterCurrent.mapTo(HashSet()) { it.id }
-        for (task in result.beforeCurrent) {
-            if (task.id !in afterIds && task.id != result.completedTask?.id) {
-                observer.notify(DELETE, task)
-            }
-        }
-        val currentTask = result.completedTask
-        if (currentTask != null) {
-            observer.notify(COMPLETE, currentTask)
-            observer.notify(DELETE, currentTask)
-            notifyChallengeTaskChanged(currentTask)
-        } else if (beforeIds == afterIds) {
+        recompute()
+        if (completedTask != null) {
+            observer.notify(COMPLETE, completedTask)
+            observer.notify(DELETE, completedTask)
+            notifyChallengeTaskChanged(completedTask)
+        } else {
             observer.notify(UPDATE, original)
         }
-        for (task in result.afterCurrent) {
-            if (task.id !in beforeIds) observer.notify(CREATE, task)
-        }
-        core.challengesLogic.notifyEvents(result.challengeEvents)
-        callback(currentTask != null)
+        callback(completedTask != null)
     }
 
     private fun notifyChallengeTaskChanged(task: CurrentTaskModel) {
@@ -233,28 +303,7 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
         val challenge = core.challengesLogic.getChallenges().firstOrNull {
             it.tasks!!.any { challengeTask -> challengeTask.id == task.sourceId }
         } ?: return
-        core.challengesLogic.observer.notify(
-            kolmachikhin.alexander.epictodolist.logic.challenges.ChallengesLogic.CHALLENGE_CHECK_DAY,
-            challenge,
-        )
-    }
-
-    fun syncAfterExternalMutation(
-        before: List<CurrentTaskModel>,
-        forceUpdate: Boolean = false,
-    ) {
-        reload()
-        val beforeIds = before.mapTo(HashSet()) { it.id }
-        val afterIds = tasks.mapTo(HashSet()) { it.id }
-        for (task in before) {
-            if (task.id !in afterIds) observer.notify(DELETE, task)
-        }
-        for (task in tasks) {
-            if (task.id !in beforeIds) observer.notify(CREATE, task)
-        }
-        if (forceUpdate && tasks.isNotEmpty()) {
-            observer.notify(UPDATE, tasks.first())
-        }
+        core.challengesLogic.observer.notify(ChallengesLogic.CHALLENGE_CHECK_DAY, challenge)
     }
 
     fun create(task: CompletedTaskModel) = create(CurrentTaskModel(task), true)
@@ -273,7 +322,7 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
             task.isDeleted = false
             database.currentTasksDao().insert(task)
         }
-        reload()
+        recompute()
         observer.notify(CREATE, task)
         return task
     }
@@ -281,37 +330,99 @@ class CurrentTasksLogic(core: Core) : Logic(core) {
     fun update(task: CurrentTaskModel): CurrentTaskModel {
         var updated: CurrentTaskModel? = null
         database.runInTransaction {
-            val fresh = database.currentTasksDao().getById(task.id)
-            if (fresh == null || fresh.isDeleted) return@runInTransaction
-            fresh.content = task.content
-            fresh.difficulty = task.difficulty
-            fresh.skillId = task.skillId
-            fresh.notificationIds = task.notificationIds
-            database.currentTasksDao().update(fresh)
-            updated = fresh
+            updated = if (task.id < 0) updateDerived(task) else updatePersisted(task)
         }
-        reload()
+        if (task.sourceType == CurrentTaskModel.SOURCE_CHALLENGE) core.challengesLogic.reload()
+        recompute()
         val updatedTask = updated ?: return task
         observer.notify(UPDATE, updatedTask)
         return updatedTask
     }
 
+    private fun updateDerived(task: CurrentTaskModel): CurrentTaskModel? = if (
+        task.sourceType == CurrentTaskModel.SOURCE_CHALLENGE
+    ) {
+        updateDerivedChallenge(task)
+    } else {
+        val override = CurrentTaskModel(task)
+        override.id = statusRepository.nextIdInTransaction()
+        override.isDeleted = false
+        database.currentTasksDao().insert(override)
+        override
+    }
+
+    private fun updateDerivedChallenge(task: CurrentTaskModel): CurrentTaskModel? {
+        val challenge = database.challengesDao().getList().firstOrNull {
+            it.tasks!!.any { challengeTask -> challengeTask.id == task.sourceId }
+        } ?: return null
+        val challengeTask = challenge.tasks!!.first { it.id == task.sourceId }
+        challengeTask.currentTask.content = task.content
+        challengeTask.currentTask.difficulty = task.difficulty
+        challengeTask.currentTask.skillId = task.skillId
+        challengeTask.currentTask.notificationIds = task.notificationIds
+        database.challengesDao().update(challenge)
+        return task
+    }
+
+    private fun updatePersisted(task: CurrentTaskModel): CurrentTaskModel? {
+        val fresh = database.currentTasksDao().getById(task.id)
+        return if (fresh == null || fresh.isDeleted) {
+            null
+        } else {
+            fresh.content = task.content
+            fresh.difficulty = task.difficulty
+            fresh.skillId = task.skillId
+            fresh.notificationIds = task.notificationIds
+            database.currentTasksDao().update(fresh)
+            fresh
+        }
+    }
+
     fun delete(task: CurrentTaskModel): CurrentTaskModel {
         var deleted = task
         database.runInTransaction {
-            val fresh = database.currentTasksDao().getById(task.id) ?: return@runInTransaction
-            if (fresh.isDeleted) return@runInTransaction
+            deleted = if (task.id < 0) deleteDerived(task) else deletePersisted(task)
+        }
+        recompute()
+        observer.notify(DELETE, deleted)
+        return deleted
+    }
+
+    private fun deleteDerived(task: CurrentTaskModel): CurrentTaskModel {
+        val sourceType = task.sourceType
+        val sourceId = task.sourceId
+        val occurrence = task.occurrenceEpochDay
+        val existing = if (sourceType != null && sourceId != null && occurrence != null) {
+            database.currentTasksDao().findByOccurrence(sourceType, sourceId, occurrence)
+        } else {
+            null
+        }
+        return if (existing != null) {
+            existing.isDeleted = true
+            database.currentTasksDao().update(existing)
+            existing
+        } else {
+            val tombstone = CurrentTaskModel(task)
+            tombstone.id = statusRepository.nextIdInTransaction()
+            tombstone.isDeleted = true
+            database.currentTasksDao().insert(tombstone)
+            tombstone
+        }
+    }
+
+    private fun deletePersisted(task: CurrentTaskModel): CurrentTaskModel {
+        val fresh = database.currentTasksDao().getById(task.id)
+        return if (fresh == null || fresh.isDeleted) {
+            task
+        } else {
             if (fresh.sourceType == null) {
                 database.currentTasksDao().deleteActiveById(fresh.id)
             } else {
                 fresh.isDeleted = true
                 database.currentTasksDao().update(fresh)
             }
-            deleted = fresh
+            fresh
         }
-        reload()
-        observer.notify(DELETE, deleted)
-        return deleted
     }
 
     companion object {

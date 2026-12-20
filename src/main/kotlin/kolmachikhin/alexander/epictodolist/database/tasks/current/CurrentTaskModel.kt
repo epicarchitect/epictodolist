@@ -47,6 +47,10 @@ class CurrentTaskModel : TaskModel {
     @Ignore
     constructor(task: CurrentTaskModel) : super(task) {
         notificationIds = ArrayList(task.notificationIds ?: emptyList())
+        isDeleted = task.isDeleted
+        sourceType = task.sourceType
+        sourceId = task.sourceId
+        occurrenceEpochDay = task.occurrenceEpochDay
     }
 
     constructor()

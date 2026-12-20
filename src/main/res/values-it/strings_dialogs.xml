@@ -9,8 +9,8 @@
     <string name="title">Titolo</string>
     <string name="to_do">Da fare</string>
     <string name="done">Completata</string>
-    <string name="autocopy_days">Imposta i giorni automaticamente</string>
     <string name="autocopy_time">Imposta l\'ora automaticamente</string>
+    <string name="next_never">Nessuna prossima data</string>
     <string name="next_in">Prossimo alle-il</string>
     <string name="attribute">Attributo.</string>
     <string name="got_it">Capito.</string>

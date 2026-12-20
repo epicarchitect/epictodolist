@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="recurrence">Повтор</string>
+    <string name="recurrence_none">Добавить повтор</string>
+    <string name="recurrence_settings">Настройки повтора</string>
+    <string name="recurrence_every">Каждые</string>
+    <string name="recurrence_type_day">День</string>
+    <string name="recurrence_type_week">Неделя</string>
+    <string name="recurrence_type_month">Месяц</string>
+    <string name="recurrence_type_year">Год</string>
+    <string name="recurrence_from_start_date">От даты начала</string>
+    <string name="recurrence_on_day">В день месяца</string>
+    <string name="recurrence_on_day_of_week">В день недели</string>
+    <string name="recurrence_day_of_month">День месяца</string>
+    <string name="recurrence_week_first">Первый</string>
+    <string name="recurrence_week_second">Второй</string>
+    <string name="recurrence_week_third">Третий</string>
+    <string name="recurrence_week_fourth">Четвёртый</string>
+    <string name="recurrence_week_fifth">Пятый</string>
+    <string name="recurrence_required">Выберите повтор</string>
+    <string name="recurrence_every_day">Каждый день</string>
+    <plurals name="recurrence_every_n_days">
+        <item quantity="one">Каждые %1$d день</item>
+        <item quantity="few">Каждые %1$d дня</item>
+        <item quantity="many">Каждые %1$d дней</item>
+        <item quantity="other">Каждые %1$d дня</item>
+    </plurals>
+    <string name="recurrence_every_week">Каждую неделю</string>
+    <plurals name="recurrence_every_n_weeks">
+        <item quantity="one">Каждые %1$d неделю</item>
+        <item quantity="few">Каждые %1$d недели</item>
+        <item quantity="many">Каждые %1$d недель</item>
+        <item quantity="other">Каждые %1$d недели</item>
+    </plurals>
+    <string name="recurrence_weekdays">по будням</string>
+    <string name="recurrence_weekends">по выходным</string>
+    <string name="recurrence_on_start_day">по дню старта</string>
+    <string name="recurrence_every_month">Каждый месяц</string>
+    <plurals name="recurrence_every_n_months">
+        <item quantity="one">Каждые %1$d месяц</item>
+        <item quantity="few">Каждые %1$d месяца</item>
+        <item quantity="many">Каждые %1$d месяцев</item>
+        <item quantity="other">Каждые %1$d месяца</item>
+    </plurals>
+    <string name="recurrence_every_year">Каждый год</string>
+    <plurals name="recurrence_every_n_years">
+        <item quantity="one">Каждые %1$d год</item>
+        <item quantity="few">Каждые %1$d года</item>
+        <item quantity="many">Каждые %1$d лет</item>
+        <item quantity="other">Каждые %1$d года</item>
+    </plurals>
+    <string name="recurrence_with_details">%1$s, %2$s</string>
+    <string name="recurrence_day_of_month_detail">%1$d числа</string>
+    <string name="recurrence_day_of_week_detail">%1$s %2$s</string>
+    <string name="recurrence_clear">Очистить повтор</string>
+
+</resources>

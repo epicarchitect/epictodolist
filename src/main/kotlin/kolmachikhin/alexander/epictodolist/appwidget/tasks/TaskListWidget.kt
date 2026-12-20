@@ -22,7 +22,7 @@ class TaskListWidget : AppWidgetProvider() {
     private lateinit var context: Context
     private lateinit var core: Core
 
-    private fun reconcileAndUpdate(
+    private fun updateWidgets(
         manager: AppWidgetManager,
         appWidgetIds: IntArray,
         onDone: () -> Unit = {},
@@ -30,12 +30,10 @@ class TaskListWidget : AppWidgetProvider() {
         Core.with(context) { core ->
             MainActivity.core = core
             this.core = core
-            core.currentTasksLogic.reconcile {
-                try {
-                    updateAllWidgets(manager, appWidgetIds)
-                } finally {
-                    onDone()
-                }
+            try {
+                updateAllWidgets(manager, appWidgetIds)
+            } finally {
+                onDone()
             }
         }
     }
@@ -211,7 +209,7 @@ class TaskListWidget : AppWidgetProvider() {
             super.onReceive(context, intent)
             manager.getAppWidgetIds(widget)
         }
-        reconcileAndUpdate(manager, ids) { pendingResult.finish() }
+        updateWidgets(manager, ids) { pendingResult.finish() }
     }
 
     companion object {
