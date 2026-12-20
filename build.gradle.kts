@@ -19,10 +19,10 @@ val signingStorePassword = secret("signing.storePassword")
 val signingKeyPassword = secret("signing.keyPassword")
 
 plugins {
-    id("com.android.application") version "9.4.1"
-    id("com.google.devtools.ksp") version "2.3.12"
-    id("io.appmetrica.analytics") version "2.1.0"
-    id("dev.detekt") version "2.0.0-alpha.7"
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.ksp)
+    alias(libs.plugins.appmetrica)
+    alias(libs.plugins.detekt)
 }
 
 kotlin {
@@ -118,21 +118,21 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.19.1")
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.room:room-runtime:2.8.5")
-    ksp("androidx.room:room-compiler:2.8.5")
-    implementation("com.google.code.gson:gson:2.14.0")
-    implementation("com.yandex.android:mobileads:8.6.0")
-    implementation("io.appmetrica.analytics:analytics:8.6.0")
-    implementation("com.github.devsideal:VectorChildFinder:1.0.0")
-    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
-    implementation("com.daimajia.swipelayout:library:1.2.0")
-    add("googleplayImplementation", "com.google.android.play:app-update:2.1.0")
-    add("googleplayImplementation", "com.google.android.play:review:2.0.2")
-    add("rustoreImplementation", "ru.rustore.sdk:appupdate:10.6.0")
-    add("rustoreImplementation", "ru.rustore.sdk:review:11.0.0")
-    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
+    implementation(libs.android.coreKtx)
+    implementation(libs.android.appcompat)
+    implementation(libs.android.roomRuntime)
+    ksp(libs.android.roomCompiler)
+    implementation(libs.gson)
+    implementation(libs.yandex.mobileads)
+    implementation(libs.appmetrica.analytics)
+    implementation(libs.vectorChildFinder)
+    implementation(libs.mpAndroidChart)
+    implementation(libs.swipeLayout)
+    "googleplayImplementation"(libs.google.play.appUpdate)
+    "googleplayImplementation"(libs.google.play.review)
+    "rustoreImplementation"(libs.rustore.appupdate)
+    "rustoreImplementation"(libs.rustore.review)
+    detektPlugins(libs.detekt.ktlintWrapper)
 }
 
 tasks.withType<Detekt>().configureEach {
