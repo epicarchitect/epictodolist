@@ -1,0 +1,35 @@
+# Reusable first-run + create-task template for the known English UI on Pixel 7 (1080x2400).
+# Copy into $AUDIT_OUT/flows before running; see
+# .agents/skills/android-emulator-qa/references/runtime-emulator.md.
+# Preconditions: Pixel 7 1080x2400, googleplay debug, English app/system locale, clean app data.
+# First launch shows the hero-creation tutorial, hero maker, after-hero tutorial and
+# current-tasks tutorial; dismiss each with "Got it" before creating the first task.
+appId: kolmachikhin.alexander.epicto_dolist
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Got it"
+- tapOn: "Got it"
+- assertVisible: "Creating a hero"
+- tapOn: "Enter your hero's name"
+- inputText: "Hero"
+- hideKeyboard
+- tapOn: "Continue"
+- assertVisible: "Got it"
+- tapOn: "Got it"
+- assertVisible: "Got it"
+- tapOn: "Got it"
+- assertVisible: "There are no current tasks."
+- assertVisible: "Add task"
+- tapOn: "Add task"
+- assertVisible: "Got it"
+- tapOn: "Got it"
+- assertVisible: "Creating"
+- assertVisible: "To-do"
+- tapOn: "To-do"
+- inputText: "Read a book"
+- hideKeyboard
+- assertVisible: "Done"
+- tapOn: "Done"
+- assertVisible: "Read a book"
+- takeScreenshot: create-task-saved

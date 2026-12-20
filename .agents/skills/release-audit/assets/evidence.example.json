@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "C1": {
+      "commands": ["maestro --udid emulator-5554 test --test-output-dir build/release-audit/<run-id>/maestro build/release-audit/<run-id>/flows/01-unlock.yaml"],
+      "artifacts": [
+        "screens/01-repeatable-locked.png",
+        "screens/02-product-dialog.png",
+        "ui/02-product-dialog.xml"
+      ]
+    },
+    "C2": {
+      "commands": ["AUDIT_OUT=build/release-audit/<run-id> .agents/skills/android-emulator-qa/scripts/device.sh ui product-font130"],
+      "artifacts": [
+        "screens/03-product-dialog-font130.png",
+        "ui/03-product-dialog-font130.xml"
+      ]
+    },
+    "C3": {
+      "commands": ["maestro --udid emulator-5554 test --test-output-dir build/release-audit/<run-id>/maestro build/release-audit/<run-id>/flows/03-unlock-all.yaml"],
+      "artifacts": [
+        "screens/04-repeatable-unlocked.png",
+        "logs/unlock-all-logcat-app.txt"
+      ]
+    }
+  },
+  "coverage": [
+    {
+      "change": "Разблокировка повторяющихся заданий в инвентаре",
+      "dimension": "Нехватка валюты и заблокированная функция",
+      "status": "COVERED",
+      "cases": ["C1"]
+    },
+    {
+      "change": "Разблокировка повторяющихся заданий в инвентаре",
+      "dimension": "Максимальный шрифт приложения",
+      "status": "COVERED",
+      "cases": ["C2"]
+    },
+    {
+      "change": "Разблокировка повторяющихся заданий в инвентаре",
+      "dimension": "Разблокировка с тестовой валютой",
+      "status": "COVERED",
+      "cases": ["C3"]
+    },
+    {
+      "change": "Разблокировка повторяющихся заданий в инвентаре",
+      "dimension": "Реальная рекламная выдача и начисление награды",
+      "status": "UNVERIFIED",
+      "reason": "Нужна сеть и реальный рекламный аккаунт; диалог согласия и офлайн-путь проверены отдельно"
+    }
+  ]
+}
